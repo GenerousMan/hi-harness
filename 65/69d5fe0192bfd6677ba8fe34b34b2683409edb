@@ -1,0 +1,38 @@
+.github/ISSUE_TEMPLATE/feature.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-20
+CODE_OF_CONDUCT.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-14,20-22,28-85
+  s_89da91b04d4cbc::t_6ba8a4bec6ecf1 15-19,23-27
+.github/ISSUE_TEMPLATE/bug.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-23
+.github/ISSUE_TEMPLATE/optimization.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-20
+README.md
+  s_89da91b04d4cbc::t_6ba8a4bec6ecf1 134-137
+README.zh-CN.md
+  s_89da91b04d4cbc::t_6ba8a4bec6ecf1 142-145
+.github/ISSUE_TEMPLATE/config.yml
+  s_89da91b04d4cbc::t_6ba8a4bec6ecf1 1-8
+.github/pull_request_template.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-16
+SECURITY.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-7
+CONTRIBUTING.md
+  s_89da91b04d4cbc::t_5061152e7ed6aa 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6569d5fe0192bfd6677ba8fe34b34b2683409edb",
+  "prompts": {},
+  "sessions": {
+    "s_89da91b04d4cbc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a234bf-ca7a-70b3-8cba-eaa7f03181ba",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
