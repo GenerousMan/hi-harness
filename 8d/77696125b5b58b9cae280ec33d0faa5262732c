@@ -1,0 +1,34 @@
+apps/desktop/src/renderer/chat.tsx
+  s_4323b485eb9edb::t_f7a094a08ba356 3,1309,2324
+apps/desktop/src/renderer/composer-draft.ts
+  s_4323b485eb9edb::t_f7a094a08ba356 33-36
+apps/desktop/dev/composer-prefill-acceptance.js
+  s_02ceb8edc86a4b::t_d8d4f111d5255c 31-32,67,86-88
+  s_02ceb8edc86a4b::t_f4dfebca9c43a2 5-6,33-39,68-75,89-99,203
+apps/desktop/src/renderer/composer-draft.unit.test.ts
+  s_4323b485eb9edb::t_f7a094a08ba356 4,87-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8d77696125b5b58b9cae280ec33d0faa5262732c",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    },
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

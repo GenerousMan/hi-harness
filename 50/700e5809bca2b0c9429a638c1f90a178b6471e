@@ -1,0 +1,59 @@
+apps/desktop/src/renderer/session-references.tsx
+  s_4323b485eb9edb::t_e3167bf670f921 42,44-46,554
+apps/desktop/dev/runtime-picker-acceptance.js
+  s_4323b485eb9edb::t_1aa0a32e645962 24,27,30,56-57
+tests/subagent-results.native.test.mjs
+  s_4323b485eb9edb::t_1aa0a32e645962 11,112,115-121,124,143-144,146-147,149,158,160,162
+apps/desktop/README.md
+  s_4323b485eb9edb::t_1aa0a32e645962 31
+  s_4323b485eb9edb::t_56b22b7d3b9b33 447
+apps/desktop/tests/renderer-localization.unit.test.mjs
+  s_4323b485eb9edb::t_1aa0a32e645962 22
+apps/desktop/native/DesktopAttachments.swift
+  s_4323b485eb9edb::t_1aa0a32e645962 196-197,200
+apps/desktop/src/renderer/composer-draft.ts
+  s_02ceb8edc86a4b::t_ebdeb77755ba29 9,12-14,17-19,21-30,32-34
+packages/harness-adapter/tests/conversations.native.test.mjs
+  s_4323b485eb9edb::t_1aa0a32e645962 108,313
+packages/conversations/src/runtime.ts
+  s_4323b485eb9edb::t_1aa0a32e645962 1638-1639
+apps/desktop/src/renderer/composer-draft.unit.test.ts
+  s_02ceb8edc86a4b::t_ebdeb77755ba29 3,5-7,17-18,20-22,26-28
+  s_4323b485eb9edb::t_1ef0bf5698878b 8-16,19,23
+apps/desktop/src/renderer/chat.tsx
+  s_4323b485eb9edb::t_e3167bf670f921 50,768-773,775-777,784,788,827-828,831,922-926,929-935,937-945,950,954-956,959-961,964,966-974,1286-1292,1294,1300-1302,1305,1308-1309,1314-1319,1321,1326,1794-1796,1869,1874,1898,1931-1932,1957-1964,1966-1968,1970,1972-1973,2347
+  s_4323b485eb9edb::t_6e4d7487ca1ca9 3,951-952,1320,1899-1900,2348,2352-2353
+  s_02ceb8edc86a4b::t_4c3cc25e154a28 774,1297-1298,1306,1829,1965
+  s_4323b485eb9edb::t_9701545a267c43 1293,1295-1296,1299,1303-1304,1307
+packages/harness-adapter/tests/codex.native.test.mjs
+  s_4323b485eb9edb::t_1aa0a32e645962 166,170-181,189
+apps/desktop/src/renderer/App.tsx
+  s_4323b485eb9edb::t_e3167bf670f921 874-877,1199-1200
+  s_4323b485eb9edb::t_1aa0a32e645962 54,1196
+  s_02ceb8edc86a4b::t_ebdeb77755ba29 31-32,732-737,870-873,893,997,1197-1198,1253,1284-1285
+  s_4323b485eb9edb::t_c4784336974414 878,880
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "50700e5809bca2b0c9429a638c1f90a178b6471e",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    },
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

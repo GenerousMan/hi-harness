@@ -1,0 +1,43 @@
+apps/desktop/src/renderer/decision-model-picker.tsx
+  s_dffdcafc53fc6b::t_a668b88241e1a0 1-6,13-26,29-41,43-47,50-71,73-121,123-129,131-192,194-341,343-405
+  s_dffdcafc53fc6b::t_f7aee360764d92 7-12,27-28,42,48-49,72,122,130,193,342,406
+apps/desktop/dev/accounts.mjs
+  s_dffdcafc53fc6b::t_73a1e1d4488ecb 389
+apps/desktop/src/renderer/onboarding-decision-settings.tsx
+  s_dffdcafc53fc6b::t_b713884639372f 40,46-47,82,87-88,152-154,168,279
+apps/desktop/src/renderer/styles.css
+  s_dffdcafc53fc6b::t_a668b88241e1a0 8673-8687,8689,8692-8693,8695-8937,8939-8966,8968-8974,8976-8991
+  s_dffdcafc53fc6b::t_522e7ace8d5419 8662-8670,8688,8691,8694,8938,8967,8975,8992
+  s_dffdcafc53fc6b::t_af931ec1b8882b 8671-8672,8690,8993-9007
+apps/desktop/native/DesktopWindow.swift
+  s_dffdcafc53fc6b::t_73a1e1d4488ecb 1205
+apps/desktop/src/renderer/setup-after-harness.tsx
+  s_dffdcafc53fc6b::t_b713884639372f 10,262-282
+apps/desktop/src/renderer/locale-messages.ts
+  s_dffdcafc53fc6b::t_522e7ace8d5419 889-908,3697-3717
+  s_dffdcafc53fc6b::t_a668b88241e1a0 847-885,3652-3693
+  s_dffdcafc53fc6b::t_5734b1abfcbb87 888,3696
+  s_dffdcafc53fc6b::t_ea4ad433d1a909 886-887,3694-3695
+apps/desktop/src/renderer/decision-settings.tsx
+  s_dffdcafc53fc6b::t_4ecb468a603c61 7-8,98,107,121,131,410-412
+  s_dffdcafc53fc6b::t_605427ea8243e5 2,214-219,221-229,242-256,258-266,270-283,285,295-296,299-302,313-320,369
+  s_dffdcafc53fc6b::t_b713884639372f 4,187
+  s_dffdcafc53fc6b::t_a668b88241e1a0 49-60,63-64,66,68-70,72-97,99-105,108-120,122-128,130,132-158,161-169,172,174,177-186,188-213,220,230-231,233-241,257,267-269,286-294,297-298,303-312,321-322,325-327,329,331,333-342,344,346-364,368,370-391
+  s_dffdcafc53fc6b::t_72c89befdfb5fe 3,106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "695c939a0edb0101a588a702fde411d11c2c3ff2",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

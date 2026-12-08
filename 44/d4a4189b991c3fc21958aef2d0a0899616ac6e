@@ -1,0 +1,79 @@
+apps/desktop/src/renderer/accounts.tsx
+  s_dffdcafc53fc6b::t_61c0476f438326 63,71-74,90-95,101
+apps/desktop/src/renderer/account-client.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 23-24,54-57
+  s_dffdcafc53fc6b::t_5443fd1b3002dc 22
+packages/contracts/src/errors.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 8
+packages/storage/README.md
+  s_dffdcafc53fc6b::t_61c0476f438326 19
+packages/storage/src/api.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 68-73
+packages/storage/src/sqlite/migrations/0035-local-guest.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 1-7
+packages/gateway/src/http.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 121,587-599,620-630
+packages/gateway/README.md
+  s_dffdcafc53fc6b::t_61c0476f438326 133-134
+packages/fs/src/local.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 219-229
+packages/storage/src/sqlite/accounts.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 1-2,32-38,40-99,218-273
+  s_dffdcafc53fc6b::t_20bddc7bfdddb4 274
+packages/storage/src/sqlite/migrate.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 1,80
+packages/storage/src/sqlite/database.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 139-141
+packages/fs/src/index.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 40
+apps/desktop/native/DesktopAccounts.swift
+  s_dffdcafc53fc6b::t_61c0476f438326 30,60-61,66,174
+apps/desktop/src/renderer/locale-messages.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 1439-1443,4312-4317
+packages/identity/README.md
+  s_dffdcafc53fc6b::t_61c0476f438326 9,18-19
+tests/event-index-upgrade.integration.test.mjs
+  s_dffdcafc53fc6b::t_61c0476f438326 24
+apps/desktop/native/DesktopCollector.swift
+  s_dffdcafc53fc6b::t_61c0476f438326 69
+apps/desktop/src/renderer/installed-setup.tsx
+  s_dffdcafc53fc6b::t_61c0476f438326 44,128,290,386-391
+packages/model-usage/tests/model-usage.integration.test.mjs
+  s_dffdcafc53fc6b::t_61c0476f438326 151,160
+tests/native-event-upgrade.platform.test.mjs
+  s_dffdcafc53fc6b::t_61c0476f438326 42
+apps/desktop/src/renderer/account-form.tsx
+  s_dffdcafc53fc6b::t_61c0476f438326 8-14,33,50,59,68,104,181,221,288-301,327,329,332,334,337,341-360,399-408
+packages/identity/src/accounts.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 20,25,51-54,159,171,177-178,197-198
+packages/identity/src/api.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 25,29
+apps/desktop/README.md
+  s_dffdcafc53fc6b::t_61c0476f438326 175-176
+tests/local-guest-transfer.e2e.test.mjs
+  s_dffdcafc53fc6b::t_61c0476f438326 1-149
+apps/runtime-service/src/bootstrap/application.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 38,314-326,364-373,377,417-421,427-428,491,1072,2368-2374,2449,2472-2475
+packages/gateway/src/api.ts
+  s_dffdcafc53fc6b::t_61c0476f438326 28
+apps/desktop/dev/accounts.mjs
+  s_dffdcafc53fc6b::t_61c0476f438326 434,501-506
+apps/desktop/src/renderer/styles.css
+  s_dffdcafc53fc6b::t_a5473ce5ccd928 9008-9030
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "44d4a4189b991c3fc21958aef2d0a0899616ac6e",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+README.md
+  s_e3a4d08130e080::t_89d0df6b5a9e4a 46
+README.zh-CN.md
+  s_e3a4d08130e080::t_f3eb7220d43191 46
+apps/desktop/README.md
+  s_e3a4d08130e080::t_99661fc9f9c2a7 167,175,177,530
+apps/desktop/native-windows/HH.Desktop.Windows/DesktopActions.cs
+  s_e3a4d08130e080::t_d5540170c137c6 280
+apps/desktop/src/renderer/host/desktop-bridge.ts
+  s_e3a4d08130e080::t_f46c35ae523a82 110
+apps/desktop/src/renderer/pages/chat/activity.unit.test.ts
+  s_e3a4d08130e080::t_18d5d88002b052 12
+distributions/public/README.md
+  s_e3a4d08130e080::t_644372d3aff400 13
+docs/developers/plugin.md
+  s_e3a4d08130e080::t_a233882727922d 35-36
+docs/zh/developers/plugin.md
+  s_e3a4d08130e080::t_7dc02fdb4ea5c3 35-36
+packages/channel-host/README.md
+  s_e3a4d08130e080::t_3e30547c21a022 25
+packages/credentials/README.md
+  s_e3a4d08130e080::t_a04e26c16f5f4c 7,13
+packages/prompts/README.md
+  s_e3a4d08130e080::t_0c5b4f56d7eb30 142
+scripts/build/compact-macos-runtime.mjs
+  s_e3a4d08130e080::t_6782ee71ffc379 60
+tests/channels/channel-authorization.integration.test.mjs
+  s_e3a4d08130e080::t_f79c67ac0c69c2 24,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "6897343cb5690be7c61194cd2b23596959d8a7e6",
+  "prompts": {},
+  "sessions": {
+    "s_e3a4d08130e080": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2536d-cda6-7353-9c69-17382305c82a",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

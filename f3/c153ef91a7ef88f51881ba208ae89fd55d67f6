@@ -1,0 +1,164 @@
+scripts/build/plugin-catalog.mjs
+  s_a31f7a25780523::t_73111272447da5 120-122
+plugins/channels/dingtalk/native/DingTalkConnector.swift
+  s_a31f7a25780523::t_73111272447da5 1-198
+apps/runtime-service/src/bootstrap/local-ingestion.ts
+  s_a31f7a25780523::t_73111272447da5 1,160-162,171-173,176-179,219-220,222
+apps/desktop/src/renderer/channel-settings.tsx
+  s_a31f7a25780523::t_73111272447da5 1-543
+distributions/public/package.json
+  s_a31f7a25780523::t_73111272447da5 31
+apps/desktop/src/renderer/App.tsx
+  s_a31f7a25780523::t_73111272447da5 3-8,521-524,1389-1398,1423
+apps/desktop/src/renderer/connections.tsx
+  s_a31f7a25780523::t_73111272447da5 6-8,10,12-13,16,24,108-111,132-137,139,160,181,183,199,201-202,204,220,249-251,298-304,309,313-321,338-564,567-645,647-674,676-677,695,707-726,730-748,751-825,827-835,837,839-882,884-924,926-947,949-974,976-989,991-1014,1016-1061,1063-1064
+packages/channel-host/src/api.ts
+  s_a31f7a25780523::t_73111272447da5 2-8,24-41,43-47
+apps/runtime-service/src/api.ts
+  s_a31f7a25780523::t_73111272447da5 320
+packages/gateway/src/server.ts
+  s_a31f7a25780523::t_73111272447da5 136
+plugins/channels/composio/src/catalog.ts
+  s_a31f7a25780523::t_73111272447da5 1-249
+packages/client-sdk/src/chat.ts
+  s_a31f7a25780523::t_73111272447da5 24-31,395-417,419,423
+plugins/channels/composio/src/project.ts
+  s_a31f7a25780523::t_73111272447da5 1-213
+packages/channel-host/src/host.ts
+  s_a31f7a25780523::t_73111272447da5 3-4,11,19,50-60,98-109,111,113,116-118,123,188-191,195-200,204-268,309,322,356,478,554,703-830,835,837-842,869,875-884,888,920,929-931,934-940,948,951-954,962,1026,1041,1053,1064,1101,1123,1254,1273,1285,1290-1292,1294,1297-1301,1304-1305,1307,1390-1391,1395-1398,1400-1427
+apps/desktop/src/renderer/settings-list-row.tsx
+  s_a31f7a25780523::t_73111272447da5 27
+plugins/channels/dingtalk/package.json
+  s_a31f7a25780523::t_73111272447da5 38-43,67-71
+  s_a31f7a25780523::t_744cd6ca4d5f23 37
+scripts/build/macos-distribution.mjs
+  s_a31f7a25780523::t_73111272447da5 13-31
+scripts/dev/desktop-native.mjs
+  s_a31f7a25780523::t_73111272447da5 16,63-64,75,176-180,225-226,229,233,247
+distributions/public/plugin-packages.json
+  s_a31f7a25780523::t_73111272447da5 27-30
+  s_a31f7a25780523::t_7aa022b77ed6f1 26
+packages/channel-host/src/ports.ts
+  s_a31f7a25780523::t_73111272447da5 16
+apps/runtime-service/src/bootstrap/application.ts
+  s_a31f7a25780523::t_73111272447da5 599-600,2028-2075,2418,2463
+apps/desktop/src/renderer/ego-lite-install.tsx
+  s_a31f7a25780523::t_73111272447da5 56-59,227
+distributions/public/tsconfig.json
+  s_a31f7a25780523::t_73111272447da5 46-48
+packages/gateway/src/route-template.ts
+  s_a31f7a25780523::t_73111272447da5 47-48,118-129
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledTransport.cs
+  s_a31f7a25780523::t_73111272447da5 204-215
+apps/desktop/native/DesktopWindow.swift
+  s_a31f7a25780523::t_73111272447da5 40-45,93,807-810,1203,1338
+packages/plugin-sdk/src/loader.ts
+  s_a31f7a25780523::t_73111272447da5 126,370,398
+plugins/channels/composio/tsconfig.json
+  s_a31f7a25780523::t_73111272447da5 1-22
+plugins/channels/macos-notifications/src/deployment.ts
+  s_a31f7a25780523::t_73111272447da5 1,22,29
+plugins/channels/composio/README.md
+  s_a31f7a25780523::t_73111272447da5 1-13
+plugins/channels/dingtalk/ui/accounts.js
+  s_a31f7a25780523::t_73111272447da5 1-285
+apps/desktop/src/renderer/connection-progress.tsx
+  s_a31f7a25780523::t_73111272447da5 1-4,6-10,12-14,16-23,26-49
+apps/desktop/native/CollectorApp.swift
+  s_a31f7a25780523::t_73111272447da5 8
+packages/plugin-sdk/src/index.ts
+  s_a31f7a25780523::t_73111272447da5 6
+tsconfig.json
+  s_a31f7a25780523::t_73111272447da5 104-105
+  s_a31f7a25780523::t_1dbee917d32a1e 103
+packages/gateway/src/routes.ts
+  s_a31f7a25780523::t_73111272447da5 4-11,262-317,334-343,345
+packages/tools/src/source-tools.ts
+  s_a31f7a25780523::t_73111272447da5 29-83,86,89-90,108-158,160
+plugins/channels/gmail/src/deployment.ts
+  s_a31f7a25780523::t_73111272447da5 1,52,73
+scripts/build/macos-collector.mjs
+  s_a31f7a25780523::t_73111272447da5 7,147-163,165-175,177-185
+plugins/channels/composio/src/index.ts
+  s_a31f7a25780523::t_73111272447da5 1-636
+tests/fixtures/channel-applications.mjs
+  s_a31f7a25780523::t_73111272447da5 1-101
+apps/desktop/src/renderer/channel-capabilities.tsx
+  s_a31f7a25780523::t_73111272447da5 1-223
+apps/desktop/src/renderer/plugin-ui.tsx
+  s_a31f7a25780523::t_73111272447da5 178-224
+apps/desktop/dev/accounts.mjs
+  s_a31f7a25780523::t_73111272447da5 374
+packages/contracts/src/channel.ts
+  s_a31f7a25780523::t_73111272447da5 1-2,20-66,68-69,88-90,134-137,150,214-217
+plugins/channels/dingtalk/ui/index.js
+  s_a31f7a25780523::t_73111272447da5 9,11,114
+tests/channel-applications.integration.test.mjs
+  s_a31f7a25780523::t_73111272447da5 1-233
+apps/desktop/package.json
+  s_a31f7a25780523::t_73111272447da5 35
+plugins/channels/dingtalk/src/account-adapter.ts
+  s_a31f7a25780523::t_73111272447da5 107,582-585
+plugins/channels/feishu/src/deployment.ts
+  s_a31f7a25780523::t_73111272447da5 1,35,194
+apps/desktop/src/renderer/channel-authorization.ts
+  s_a31f7a25780523::t_73111272447da5 5,9-10,28,42,47,54-59,61-62,67-74,76,86,92,95-100,104,123,156-163,177,184-185
+apps/desktop/src/renderer/settings.tsx
+  s_a31f7a25780523::t_73111272447da5 8,42-47,77,139-155,157,192-194
+plugins/channels/composio/scripts/catalog.mjs
+  s_a31f7a25780523::t_73111272447da5 1-17
+plugins/channels/dingtalk/src/index.ts
+  s_a31f7a25780523::t_73111272447da5 1,43,59,141
+packages/plugin-sdk/src/channel-deployment.ts
+  s_a31f7a25780523::t_73111272447da5 2-4,22-27,34,87-95,101-132,147,151
+plugins/channels/windows-notifications/src/index.ts
+  s_a31f7a25780523::t_73111272447da5 1,133,140
+plugins/channels/composio/package.json
+  s_a31f7a25780523::t_73111272447da5 1-31
+packages/plugin-sdk/src/browser.ts
+  s_a31f7a25780523::t_73111272447da5 47-51
+packages/plugin-sdk/README.md
+  s_a31f7a25780523::t_73111272447da5 98-103
+apps/desktop/src/renderer/styles.css
+  s_a31f7a25780523::t_73111272447da5 4266,4269,4275,4278,4282,4285,4288,4296,4299,4423,4428,4432,4439,4771-4807,4809-4813,4815-4853,4856-4864,7379-8516
+plugins/channels/dingtalk/src/accounts.ts
+  s_a31f7a25780523::t_73111272447da5 293-306
+scripts/build/audit-distribution.mjs
+  s_a31f7a25780523::t_73111272447da5 33-34
+plugins/channels/composio/tests/activity.unit.test.mjs
+  s_a31f7a25780523::t_73111272447da5 1-28
+apps/runtime-service/src/bootstrap/ingestion.ts
+  s_a31f7a25780523::t_73111272447da5 221-224,231,300
+apps/desktop/src/renderer/locale-messages.ts
+  s_a31f7a25780523::t_73111272447da5 2-101,883-885,887,889-890,893-894,1675,2605-2709,3568-3570,3572,3575,3578-3579,4451
+apps/desktop/src/renderer/computer-use-access.tsx
+  s_a31f7a25780523::t_73111272447da5 2,38,44-55,57-94
+packages/channel-host/README.md
+  s_a31f7a25780523::t_73111272447da5 43-47
+apps/desktop/src/renderer/channel-event-form.tsx
+  s_a31f7a25780523::t_73111272447da5 1-354
+plugins/channels/composio/src/activity.ts
+  s_a31f7a25780523::t_73111272447da5 1-63
+plugins/channels/composio/tests/project.unit.test.mjs
+  s_a31f7a25780523::t_73111272447da5 1-104
+apps/desktop/README.md
+  s_a31f7a25780523::t_73111272447da5 145,193-194,209,379
+pnpm-lock.yaml
+  s_a31f7a25780523::t_af8c045d90d047 43-45,96-98,1156-1176,1871,4136-4223,5664,6356-6403
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f3c153ef91a7ef88f51881ba208ae89fd55d67f6",
+  "prompts": {},
+  "sessions": {
+    "s_a31f7a25780523": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f66-ad47-7460-917a-ea176690dfdc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

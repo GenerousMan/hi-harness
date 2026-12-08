@@ -1,0 +1,26 @@
+apps/desktop/README.md
+  s_02ceb8edc86a4b::t_b240a3b2aeb0ff 211,222
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_e0eec05d6d2115 1940-1945
+  s_02ceb8edc86a4b::t_42ad0536a4e47a 972-973,975
+  s_02ceb8edc86a4b::t_25396eb28f57e9 1946
+  s_02ceb8edc86a4b::t_b240a3b2aeb0ff 951-957,1911,1975,1989
+  s_02ceb8edc86a4b::t_3fd2bbb3e1205b 1958
+  s_02ceb8edc86a4b::t_73f50c0e280b82 1883-1884
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "22865905bd20e3655fd9368298b054e202198145",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

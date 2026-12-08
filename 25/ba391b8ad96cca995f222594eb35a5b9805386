@@ -1,0 +1,94 @@
+apps/runtime-service/src/bootstrap/ingestion.ts
+  s_dffdcafc53fc6b::t_16df6560cad8a2 133-134
+  s_dffdcafc53fc6b::t_6c786377c79ee7 1,37,94,96-97,208,222
+apps/runtime-service/src/launch/managed-harnesses.ts
+  s_dffdcafc53fc6b::t_fb11920209d414 43
+apps/runtime-service/src/bootstrap/application.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 23,604,1155,1157-1158,1180-1181,2476,2522
+tests/decision-configuration.integration.test.mjs
+  s_dffdcafc53fc6b::t_3fc5dff08f81fb 161-178,180-239,244-251,359,361-456
+  s_dffdcafc53fc6b::t_525ae4aa91d21d 179,240-243
+  s_dffdcafc53fc6b::t_601308a2e9f514 89,142,252-327,331,343-344,346,349-350
+  s_dffdcafc53fc6b::t_6b84b2c3017ba2 85-88,102,138-141,328-330,332-342,345,347-348,351-358,360
+apps/runtime-service/package.json
+  s_dffdcafc53fc6b::t_1f6f3ba8bc8b62 45
+  s_dffdcafc53fc6b::t_7e09ac67faae37 34
+apps/runtime-service/src/bootstrap/decision-settings.ts
+  s_dffdcafc53fc6b::t_130bd237d5a341 6-8,19,37,45-68,71-72,98-107,148,153,156-157,162-169,184-186,220-280,282-285,294-301,303-329,339,341-342,355-394,396-427,429-430,433-434,533-534,550-551,555-570,583,592-599
+  s_dffdcafc53fc6b::t_c43f1f40f10351 281,286,484-486,489,491-514
+  s_dffdcafc53fc6b::t_c2f415085ddf99 330
+  s_dffdcafc53fc6b::t_16f805879e8d72 395,478,521-522
+  s_dffdcafc53fc6b::t_f7087539ce4af9 345-354
+  s_dffdcafc53fc6b::t_525ae4aa91d21d 302,428,524,552-554
+  s_dffdcafc53fc6b::t_41c8fa80370e6b 287-293,331-338,340,343-344,457-461,468,470-471,517,523,526-527
+apps/runtime-service/tsconfig.json
+  s_dffdcafc53fc6b::t_1f6f3ba8bc8b62 14-15
+  s_dffdcafc53fc6b::t_bc6543e1d0838f 13
+apps/runtime-service/decision/models/d1-2b-q8.json
+  s_dffdcafc53fc6b::t_35a9232e573c44 3,10-21
+apps/runtime-service/tests/decision-assets.unit.test.mjs
+  s_dffdcafc53fc6b::t_26a97e10ab1382 5,7,55-89,94-100,106-116,120-139
+  s_dffdcafc53fc6b::t_1def1a5b446b4b 140
+tests/packaged-runtime.platform.test.mjs
+  s_dffdcafc53fc6b::t_8285149c6a90d5 85-93
+apps/runtime-service/README.md
+  s_dffdcafc53fc6b::t_4d33bd25a2d341 48
+  s_dffdcafc53fc6b::t_8063972062f2fb 49-51
+packages/gateway/src/route-template.ts
+  s_dffdcafc53fc6b::t_73a1e1d4488ecb 25,94
+packages/gateway/src/runtime-routes.ts
+  s_dffdcafc53fc6b::t_73a1e1d4488ecb 96-101,103-106
+  s_dffdcafc53fc6b::t_97ee7d7b7bbc1f 2,102
+  s_dffdcafc53fc6b::t_a3b46b21784028 107
+apps/runtime-service/decision/models/d3-nano-q8.json
+  s_dffdcafc53fc6b::t_35a9232e573c44 3,10-17
+apps/runtime-service/src/launch/decision-worker.ts
+  s_dffdcafc53fc6b::t_fb11920209d414 1-3,5-21,23,25-26,28-34,37-41,46-58,60-62,64
+  s_dffdcafc53fc6b::t_3fc5dff08f81fb 22,24,35-36,59,63
+  s_dffdcafc53fc6b::t_d772d0e1e18824 4,27,42-45
+apps/runtime-service/src/launch/local-decision.ts
+  s_dffdcafc53fc6b::t_16f805879e8d72 211,238-240,249-252
+  s_dffdcafc53fc6b::t_fb11920209d414 1-2,4-26,29-43,57-85,91-109,114-152,155-173,177-190,192-194,196-208,212-219,223-226,235-237,241-246,253,255-265,267-281,283,295-330,346,348-358,360-361
+  s_dffdcafc53fc6b::t_f7087539ce4af9 47,49
+  s_dffdcafc53fc6b::t_130bd237d5a341 220-222
+  s_dffdcafc53fc6b::t_8d583dd13a5e12 3,266,347,359
+  s_dffdcafc53fc6b::t_b219790c791c8b 52-55,86-90
+  s_dffdcafc53fc6b::t_525ae4aa91d21d 27-28,44-46,48,50-51,56,113,153-154,174-176,191,195,209-210,227-234,282,284-286,288-294,331-345
+  s_dffdcafc53fc6b::t_555a83a2b7d249 110-112,247-248,254,287
+apps/runtime-service/src/launch/decision-assets.ts
+  s_dffdcafc53fc6b::t_35a9232e573c44 17-19,24,33,37-44,56-95,112,114-146,154-155,171-185,199-207,209-226,228-229,241-242,245,253-282,285-287
+  s_dffdcafc53fc6b::t_2bbcaa0d235c68 2-4,147-149,208,290,300-301,303-306,312
+packages/contracts/src/index.ts
+  s_dffdcafc53fc6b::t_97ee7d7b7bbc1f 41
+packages/contracts/src/decision-settings.ts
+  s_dffdcafc53fc6b::t_97ee7d7b7bbc1f 1,23-29
+  s_dffdcafc53fc6b::t_73a1e1d4488ecb 30-33,46-57,59-63,65-66
+  s_dffdcafc53fc6b::t_f7aee360764d92 40,45
+  s_dffdcafc53fc6b::t_d23baca96fe90b 34-39,41-44
+  s_dffdcafc53fc6b::t_b713884639372f 58
+packages/client-sdk/src/chat.ts
+  s_dffdcafc53fc6b::t_73a1e1d4488ecb 251-253
+  s_dffdcafc53fc6b::t_522e7ace8d5419 254-258
+apps/runtime-service/decision/icons/SOURCES.md
+  s_dffdcafc53fc6b::t_a7503892222fd5 1-8
+pnpm-lock.yaml
+  s_dffdcafc53fc6b::t_1b2ffb77d78825 340-342
+tests/windows-runtime.platform.test.mjs
+  s_dffdcafc53fc6b::t_ce6613c28daff9 60-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "25ba391b8ad96cca995f222594eb35a5b9805386",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

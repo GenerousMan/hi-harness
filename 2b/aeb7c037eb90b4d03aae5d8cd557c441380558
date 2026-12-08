@@ -1,0 +1,46 @@
+packages/events/src/service.ts
+  s_dffdcafc53fc6b::t_7b49a296e4d826 206-210,240-241,488-496
+  s_dffdcafc53fc6b::t_f144540999bce0 226-227
+packages/contracts/src/decision.ts
+  s_dffdcafc53fc6b::t_7b49a296e4d826 123
+packages/events/README.md
+  s_dffdcafc53fc6b::t_7b49a296e4d826 67-68
+apps/runtime-service/README.md
+  s_dffdcafc53fc6b::t_101f17c54540f9 48,53
+apps/runtime-service/decision/models/d1-2b-q8.json
+  s_dffdcafc53fc6b::t_0cf0c81a8bdd73 16-19
+apps/runtime-service/decision/models/d3-nano-q8.json
+  s_dffdcafc53fc6b::t_8bc3be358803b2 16-19
+apps/runtime-service/src/bootstrap/decision-settings.ts
+  s_dffdcafc53fc6b::t_28ee9df2b7902b 523-524,526,565-569
+apps/runtime-service/src/launch/decision-assets.ts
+  s_dffdcafc53fc6b::t_3fc5bb754c56ce 34,45,57-65,152-154,214,233-234
+apps/runtime-service/src/launch/decision-worker.ts
+  s_dffdcafc53fc6b::t_39af677d403c81 25,29,51,53,55
+apps/runtime-service/src/launch/local-decision.ts
+  s_dffdcafc53fc6b::t_1abe57f78ba66d 2,14,18-34,136-141,163-166,202-205,291-292,385-386
+apps/runtime-service/tests/decision-assets.unit.test.mjs
+  s_dffdcafc53fc6b::t_b043c0cef9ce2c 9-13,117-121
+packages/jev-client/src/providers.ts
+  s_dffdcafc53fc6b::t_d3aee6bfc7c5a1 51-54,58
+packages/plugin-sdk/src/decision-http.ts
+  s_dffdcafc53fc6b::t_c8bef75ddef1ab 43,78,85-88
+tests/event-acceptance.integration.test.mjs
+  s_dffdcafc53fc6b::t_50580d5041a91a 159-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2baeb7c037eb90b4d03aae5d8cd557c441380558",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

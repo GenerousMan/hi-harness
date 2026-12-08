@@ -1,0 +1,24 @@
+packages/plugin-sdk/src/browser.ts
+  s_7fb62a0411bca8::t_1778840d8a6697 40
+plugins/channels/feishu/ui/permissions.js
+  s_7fb62a0411bca8::t_1778840d8a6697 35,39-52,75-81,84,89-90,109-110
+apps/desktop/src/renderer/pages/plugins/plugin-ui.tsx
+  s_7fb62a0411bca8::t_1778840d8a6697 5,58-67,69-75,77-82,256
+  s_7fb62a0411bca8::t_798d40278aee41 68,76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0a6476e5fa8935201ae27d7c23f430e4759142a4",
+  "prompts": {},
+  "sessions": {
+    "s_7fb62a0411bca8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24a32-0ba5-7162-8825-a08a76a0d220",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

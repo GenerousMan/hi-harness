@@ -1,0 +1,33 @@
+packages/harness-driver-opencode/src/plugins/opencode.ts
+  s_62a575439d73ef::t_c6478a4c55c610 33-34,46-57,62,73
+  s_62a575439d73ef::t_47487774ca5fd6 9,12-17,20,74-81,110-111,123,139,146,152,170,182-196
+packages/harness-driver-opencode/tests/native-plugin.unit.test.mjs
+  s_62a575439d73ef::t_c6478a4c55c610 118,136-138
+  s_62a575439d73ef::t_4bbedc1f62c519 74,84-110,117
+apps/runtime-service/src/launch/managed-harnesses.ts
+  s_dffdcafc53fc6b::t_bee3e291db9d89 63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "60f8de1469aeb99c36f2ef6e6fd91037d8d7296e",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    },
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

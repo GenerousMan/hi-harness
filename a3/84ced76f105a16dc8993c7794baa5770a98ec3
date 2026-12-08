@@ -1,0 +1,22 @@
+apps/desktop/README.md
+  s_4323b485eb9edb::t_9bfa37918389a6 455-460
+  s_4323b485eb9edb::t_f2218eeaef519c 449,451
+apps/desktop/src/renderer/chat.tsx
+  s_4323b485eb9edb::t_4ee889f1b0bf39 937-941,943,950,1291-1297,1305,1674,1689
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a384ced76f105a16dc8993c7794baa5770a98ec3",
+  "prompts": {},
+  "sessions": {
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

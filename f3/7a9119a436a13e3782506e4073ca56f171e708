@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_231f985c62f7b0 984-985,1296,1907-1909,2287,3163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f37a9119a436a13e3782506e4073ca56f171e708",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

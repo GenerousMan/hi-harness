@@ -1,0 +1,21 @@
+apps/desktop/README.md
+  s_7fb62a0411bca8::t_ca726fa53f22bd 137,185,417,465,469
+apps/desktop/dev/onboarding-acceptance.js
+  s_7fb62a0411bca8::t_e812ab9b5befe6 117-120,142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "13fdc034e569d2485746efd6a48d32101e959789",
+  "prompts": {},
+  "sessions": {
+    "s_7fb62a0411bca8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24a32-0ba5-7162-8825-a08a76a0d220",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

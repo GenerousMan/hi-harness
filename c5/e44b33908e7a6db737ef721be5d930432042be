@@ -1,0 +1,69 @@
+plugins/channels/feishu/src/tools.ts
+  s_7fb62a0411bca8::t_19911c206bb860 1-42,44-201,205-208,211-230
+  s_7fb62a0411bca8::t_792bd28893dc35 43,202-204,209-210
+plugins/channels/feishu/src/permissions.ts
+  s_7fb62a0411bca8::t_739982776bd53e 1-17,23-35,41-42,51-52,65-68,70-87,89-93,105,107,109,112-118
+  s_7fb62a0411bca8::t_19911c206bb860 18-22,36-40,45-46,54,56,58-64,108
+  s_7fb62a0411bca8::t_b6162e35eda2bb 43-44,47-50,53,55,57,69,88,94-104,106,110-111
+plugins/channels/feishu/package.json
+  s_7fb62a0411bca8::t_19911c206bb860 39-48
+  s_7fb62a0411bca8::t_3cb502d943676c 38
+tests/fixtures/feishu-cli.mjs
+  s_7fb62a0411bca8::t_4a772b6d26ecea 39-40,42
+  s_7fb62a0411bca8::t_8ef05deae31f90 4,19-21,35-36,41,45,59-62,64-81,83,85,89,91-92,95-101,103-107
+  s_7fb62a0411bca8::t_b06aac2a41ffdf 63,82,84,86-88,90,93-94,102
+plugins/channels/feishu/src/deployment.ts
+  s_7fb62a0411bca8::t_19911c206bb860 9-11,29,52,55,65,68-72,76,82,87-91,96,103,109-172,174,177-186,194-195,209-220,222-225,236,241-242
+  s_7fb62a0411bca8::t_b548e25a77e5d0 175-176,221
+plugins/channels/feishu/src/authorization.ts
+  s_7fb62a0411bca8::t_4a772b6d26ecea 118,128-134,138-139,254-256,292,298,301,308-314,326
+  s_7fb62a0411bca8::t_19911c206bb860 119-127,135-137,140-201,203-207,209-224,226-228,230-236,251-252,285-289,291,299,302-307
+  s_7fb62a0411bca8::t_609fd6513627f4 208,237-247,253,257-258,290,293-297,300,374
+plugins/channels/feishu/src/collection-worker.ts
+  s_7fb62a0411bca8::t_19911c206bb860 4,10,14
+plugins/channels/feishu/src/settings.ts
+  s_7fb62a0411bca8::t_19911c206bb860 9,20,27-28,57-61
+plugins/channels/feishu/src/im.ts
+  s_7fb62a0411bca8::t_739982776bd53e 117-119,129-133,135,137-138,151,163-164
+  s_7fb62a0411bca8::t_19911c206bb860 120-128,134,136,139-150,152-162,268,362
+  s_7fb62a0411bca8::t_2cb76e65e17ebf 8
+plugins/channels/feishu/src/docs.ts
+  s_7fb62a0411bca8::t_19911c206bb860 104-106,109,118-123,125-129
+  s_7fb62a0411bca8::t_739982776bd53e 5,99-103,107-108,110-117,124,130-131,182,345
+plugins/channels/feishu/src/mail.ts
+  s_7fb62a0411bca8::t_739982776bd53e 1-7,17-19,27-29,41-42,46-47,54-62,66,71-73,77,80,82-87,89
+  s_7fb62a0411bca8::t_19911c206bb860 8-10,15-16,20-26,30-40,43-45,48-53,63-65,68-70,74-76,78-79,81,88
+  s_7fb62a0411bca8::t_6dbecb4ccc8d55 11-14,67
+docs/developers/plugin.md
+  s_7fb62a0411bca8::t_c513602a64406b 40
+docs/guides/sources.md
+  s_7fb62a0411bca8::t_8801a95439506c 26-33
+docs/zh/developers/plugin.md
+  s_7fb62a0411bca8::t_8ccd1133df1fd1 40
+docs/zh/guides/sources.md
+  s_7fb62a0411bca8::t_fdc48b7d155cbd 26-33
+plugins/channels/feishu/README.md
+  s_7fb62a0411bca8::t_8569d9cd989b0d 11,13-21
+plugins/channels/feishu/ui/index.js
+  s_7fb62a0411bca8::t_c7d297b495231c 2,64-65
+plugins/channels/feishu/ui/permissions.js
+  s_7fb62a0411bca8::t_5a15e7a732b2e6 1-103
+tests/channels/feishu-tools.integration.test.mjs
+  s_7fb62a0411bca8::t_4001f32b6b3738 1-263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c5e44b33908e7a6db737ef721be5d930432042be",
+  "prompts": {},
+  "sessions": {
+    "s_7fb62a0411bca8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24a32-0ba5-7162-8825-a08a76a0d220",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

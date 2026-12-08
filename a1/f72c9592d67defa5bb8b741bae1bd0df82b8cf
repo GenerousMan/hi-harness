@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_dd71594fe425ee 1963,1976
+apps/desktop/src/renderer/composer-draft.ts
+  s_02ceb8edc86a4b::t_dd71594fe425ee 47-49
+apps/desktop/src/renderer/composer-draft.unit.test.ts
+  s_02ceb8edc86a4b::t_dd71594fe425ee 26-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a1f72c9592d67defa5bb8b741bae1bd0df82b8cf",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

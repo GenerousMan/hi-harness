@@ -1,0 +1,29 @@
+apps/desktop/native/DesktopAttachments.swift
+  s_4323b485eb9edb::t_6e50222292ceea 196-200,203
+tests/native-attachments.swift
+  s_02ceb8edc86a4b::t_788239aec79881 16-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d6bfcca11bf67e24c9118027d18c9616588c7980",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    },
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

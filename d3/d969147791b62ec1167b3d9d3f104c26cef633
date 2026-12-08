@@ -1,0 +1,19 @@
+apps/desktop/dev/accounts.mjs
+  s_62a575439d73ef::t_8081aa1e67908d 73-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d3d969147791b62ec1167b3d9d3f104c26cef633",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

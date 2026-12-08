@@ -1,0 +1,63 @@
+apps/desktop/dev/accounts.mjs
+  s_a31f7a25780523::t_d0672631dabc77 382
+  s_a31f7a25780523::t_009e2b27e3e6e0 355,363-369,381
+scripts/build/macos-distribution.mjs
+  s_a31f7a25780523::t_d0672631dabc77 32
+  s_a31f7a25780523::t_449f76af10d93e 33-49
+apps/desktop/README.md
+  s_a31f7a25780523::t_5fa9a3c286bb36 55,67-68,473,485,497,542
+apps/desktop/native-windows/HH.Desktop.Windows/CompanionWindow.cs
+  s_a31f7a25780523::t_f347c23074b024 44,49,113-123,127,143,158-159,164-165,171-192,416,624
+apps/desktop/native-windows/HH.Desktop.Windows/PrivateStorage.cs
+  s_a31f7a25780523::t_b1a567ebe9aaf0 11-17,20-22,24
+apps/desktop/native-windows/HH.Desktop.Windows/Program.cs
+  s_a31f7a25780523::t_93b8e82bd46f6d 261
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsLinks.cs
+  s_a31f7a25780523::t_4be2dfa7c54c12 14,18-19
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsNotifications.cs
+  s_a31f7a25780523::t_211a1afd30c878 242
+apps/desktop/native-windows/Packaging/Setup/Setup.cs.in
+  s_a31f7a25780523::t_2354714823f8da 52,57-60,221,314-333,345,349,354-364,385
+apps/desktop/native/CollectorApp.swift
+  s_a31f7a25780523::t_736bcad1915507 240-244
+apps/desktop/src/host/monitoring-worker.ts
+  s_a31f7a25780523::t_5c80342c0d6eec 404,414
+distributions/public/README.md
+  s_a31f7a25780523::t_80e0c1975b5c20 13
+distributions/public/macos-install.md
+  s_a31f7a25780523::t_51641d1042df0a 3-4
+distributions/public/windows/Packaging/AppxManifest.xml
+  s_a31f7a25780523::t_ca99f30c903d3c 15,25
+packages/conversations/src/runtime.ts
+  s_a31f7a25780523::t_5760e8e1adef1d 9,1738-1757
+scripts/build/macos-app.mjs
+  s_a31f7a25780523::t_7b6c5732739385 25,71-74,196-197,199,217,301
+scripts/build/macos-collector.mjs
+  s_a31f7a25780523::t_6b858c0b59fbc2 6,14-16,114
+scripts/build/macos-distribution.unit.test.mjs
+  s_a31f7a25780523::t_85a10ae0761621 1-19
+tests/card-submission.integration.test.mjs
+  s_a31f7a25780523::t_01ce59d25f3858 109,117-121
+tests/conversation-runtime.integration.test.mjs
+  s_a31f7a25780523::t_bec6717f53d518 10,129-153
+tests/packaged-runtime.platform.test.mjs
+  s_a31f7a25780523::t_cdfdb4a36750fc 5,11,120-167
+tests/windows-runtime.platform.test.mjs
+  s_a31f7a25780523::t_4707cf35ad8eb4 3,5,27-86,162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "464e615dc8be298cd23927086c827ff57a59a983",
+  "prompts": {},
+  "sessions": {
+    "s_a31f7a25780523": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f66-ad47-7460-917a-ea176690dfdc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

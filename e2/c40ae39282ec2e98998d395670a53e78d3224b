@@ -1,0 +1,29 @@
+scripts/build/macos-collector.mjs
+  s_51f0294afbdffb::t_8f8fefb506624c 6-7,12-14,17,81-82
+apps/desktop/dev/accounts.mjs
+  s_51f0294afbdffb::t_8f8fefb506624c 384
+  s_51f0294afbdffb::t_2b1989217db940 357,365-371,383
+scripts/build/desktop.mjs
+  s_51f0294afbdffb::t_8f8fefb506624c 30-32,38
+apps/desktop/native/CollectorApp.swift
+  s_51f0294afbdffb::t_8f8fefb506624c 308,310
+  s_51f0294afbdffb::t_4d8b2694c8eea2 260-264
+tests/packaged-runtime.platform.test.mjs
+  s_51f0294afbdffb::t_629ac177321bf7 5,11,79-85,123-126,131-178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e2c40ae39282ec2e98998d395670a53e78d3224b",
+  "prompts": {},
+  "sessions": {
+    "s_51f0294afbdffb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f9a-fd91-7bb3-aa70-24306de77ca9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+apps/runtime-service/src/bootstrap/application.ts
+  s_a31f7a25780523::t_17276275c1121b 1184-1241,2077-2078
+apps/runtime-service/src/bootstrap/ingestion.ts
+  s_a31f7a25780523::t_0dad43b2f7fd26 157,159,220,225
+tests/channel-applications.integration.test.mjs
+  s_a31f7a25780523::t_93be926f7c737a 212-213,215-227,229,250-251,253-260,262
+tests/channel-tool-delivery.e2e.test.mjs
+  s_a31f7a25780523::t_dcb381159bc426 79,84-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "da44330f87b0a01478369deb043a63b6013fee6a",
+  "prompts": {},
+  "sessions": {
+    "s_a31f7a25780523": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f66-ad47-7460-917a-ea176690dfdc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

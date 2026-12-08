@@ -1,0 +1,19 @@
+packages/harness-driver-openclaw/src/adapters/openclaw.ts
+  s_62a575439d73ef::t_473aa621191e00 623-624
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "593ba5f1d1e0f9137bb445b377b3ce8c0829be80",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

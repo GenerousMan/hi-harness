@@ -1,0 +1,19 @@
+README.md
+  s_f56872ac1bb305::t_064f436b1644df 1,3,5,7,9,11,13-16,18,20-22,24,26,28,30,32-40,42-46,48,50-55,57,59,61,64-65,68-75,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1656549e96c6fcd9b3f742cdb730699b6065b2c4",
+  "prompts": {},
+  "sessions": {
+    "s_f56872ac1bb305": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22b34-6307-75c3-87f5-675dcc89af30",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

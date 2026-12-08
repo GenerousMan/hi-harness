@@ -1,0 +1,38 @@
+apps/desktop/src/renderer/session-references.tsx
+  s_4323b485eb9edb::t_0976fcd8ee8365 42,45-46,77-80,152,154-160,166,218,220,230,245,250,308,317,324-325,334-335
+packages/conversations/README.md
+  s_4323b485eb9edb::t_0976fcd8ee8365 200-201
+packages/harness-adapter/tests/conversations.native.test.mjs
+  s_4323b485eb9edb::t_0976fcd8ee8365 108,313
+packages/harness-adapter/tests/codex.native.test.mjs
+  s_4323b485eb9edb::t_0976fcd8ee8365 166,170-180
+apps/desktop/dev/runtime-picker-acceptance.js
+  s_4323b485eb9edb::t_0976fcd8ee8365 4,25-26,29-35,38,57-58,64,73-81
+packages/conversations/src/runtime.ts
+  s_4323b485eb9edb::t_0976fcd8ee8365 1638-1639
+tests/subagent-results.native.test.mjs
+  s_4323b485eb9edb::t_0976fcd8ee8365 1,12-14,34-36,76-85,98-105,136,138-144,146,149-160,163-189,206-210,212-213,215,217,225-229,231,233
+tests/conversation-runtime.integration.test.mjs
+  s_4323b485eb9edb::t_0976fcd8ee8365 264-341
+apps/desktop/src/renderer/chat.tsx
+  s_4323b485eb9edb::t_0976fcd8ee8365 21,762-768,775-776,778,818-819,821-822,907-955,972,975-976,1279,1281-1286,1289,1291-1292,1294,1298,1300,1853,1856,2279-2282
+  s_4323b485eb9edb::t_04965881272077 1682,1684
+apps/desktop/src/renderer/App.tsx
+  s_4323b485eb9edb::t_2a7cca60b33883 31,746,785-788,914,1167,1215-1218,1293,1313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2b17709637fecc1f6e5afded978bf472f8da2705",
+  "prompts": {},
+  "sessions": {
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

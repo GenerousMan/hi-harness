@@ -1,0 +1,27 @@
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_7d5923c8cb9bdd 1792-1793,1800,2715
+apps/desktop/src/renderer/composer-draft.unit.test.ts
+  s_02ceb8edc86a4b::t_aec492b8f72ab7 51-56,58-77,79-83
+  s_02ceb8edc86a4b::t_cf5032096b2336 57,78
+apps/desktop/README.md
+  s_02ceb8edc86a4b::t_aec492b8f72ab7 222
+apps/desktop/src/renderer/composer-draft.ts
+  s_02ceb8edc86a4b::t_7d5923c8cb9bdd 9,34,52-56,58
+  s_02ceb8edc86a4b::t_7170139bfc0eba 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3a2f75f1be8df02ed2e8cf08c54bef60ff28c3b8",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

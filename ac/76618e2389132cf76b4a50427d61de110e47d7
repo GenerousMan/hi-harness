@@ -1,0 +1,85 @@
+apps/desktop/README.md
+  s_7fb62a0411bca8::t_6b546a775dc72e 23,61,516,526
+apps/desktop/dev/accounts.mjs
+  s_7fb62a0411bca8::t_d884ab236b2c03 60,72,382,388-389
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledTransport.cs
+  s_7fb62a0411bca8::t_d1c6ef8e1d95b4 157,162,177,263
+apps/desktop/native-windows/HH.Desktop.Windows/Program.cs
+  s_7fb62a0411bca8::t_5538cc57d69f75 147-148
+apps/desktop/native/DesktopAccounts.swift
+  s_7fb62a0411bca8::t_3b4029bb103425 118-119,123,129,137
+apps/desktop/native/DesktopWindow.swift
+  s_7fb62a0411bca8::t_8e3f4fcc30e853 1194
+apps/desktop/native/InstalledSetup.swift
+  s_7fb62a0411bca8::t_63d5463553f33c 307,327,387,398-400
+apps/runtime-service/README.md
+  s_7fb62a0411bca8::t_acbe65c60148ca 188
+apps/runtime-service/src/bootstrap/application.ts
+  s_7fb62a0411bca8::t_a252a452dd1193 1057-1058,2074,2134
+apps/runtime-service/src/bootstrap/runtime.ts
+  s_7fb62a0411bca8::t_5c152ecfc6d152 31
+apps/runtime-service/src/main.ts
+  s_7fb62a0411bca8::t_ff43228f3a176b 168-169
+packages/contracts/src/background-budget.ts
+  s_eedde36d2f2f83::t_2d5493d4eada60 59,92
+packages/conversations/README.md
+  s_7fb62a0411bca8::t_1653c207e9c7a9 5,15,29,57,85,185
+packages/conversations/src/output-context.ts
+  s_eedde36d2f2f83::t_06f8d130f2e479 45
+packages/conversations/src/runtime.ts
+  s_7fb62a0411bca8::t_1ccb91bd556901 99,104,893,1210,2028,2032
+packages/conversations/src/service.ts
+  s_7fb62a0411bca8::t_e1a35bd519d1db 2,85,118,132,189-190,202,205,221,235-238,268,303,322,329-330,333,340,369,371,373,388-389,392-406,665,827-833,1114,1116,1814-1815,2294-2295,2444,2821
+packages/conversations/src/work-requests.ts
+  s_eedde36d2f2f83::t_caf92e81cf2d92 15
+packages/diagnostics/src/records.ts
+  s_eedde36d2f2f83::t_fc05005443af5e 35-48,50-53,55-61
+packages/storage/README.md
+  s_eedde36d2f2f83::t_b72adacf4baf72 21,69
+packages/storage/src/api.ts
+  s_7fb62a0411bca8::t_e9bc07f9d1c666 180
+packages/storage/src/sqlite/conversation-rows.ts
+  s_eedde36d2f2f83::t_83ccd78bf8a7f4 125,127,194-195,200-201,216,258
+packages/storage/src/sqlite/database.ts
+  s_7fb62a0411bca8::t_397f942a1ab315 3
+packages/storage/src/sqlite/history-worker.ts
+  s_eedde36d2f2f83::t_6639365680e9c6 170,184,273-278,345,349,352-356,360-361,376,462,480-482
+packages/storage/src/sqlite/migrate.ts
+  s_eedde36d2f2f83::t_2bebb650afb432 84,163,170-172
+packages/storage/src/sqlite/migrations/0027-conversation-rows.ts
+  s_eedde36d2f2f83::t_6813c48362a135 1-48,53-55
+packages/storage/src/sqlite/migrations/0028-diagnostic-time.ts
+  s_eedde36d2f2f83::t_43cb2e2038d6df 13,32-34
+packages/storage/src/sqlite/migrations/0031-event-queues.ts
+  s_eedde36d2f2f83::t_8d190d087b4f29 1
+packages/storage/src/sqlite/records.ts
+  s_7fb62a0411bca8::t_8b432694a6b52b 128,261,310
+scripts/native-observability/hh_store.py
+  s_eedde36d2f2f83::t_5fa5bc3e44511f 50-51
+scripts/native-observability/test_integration_hh_store.py
+  s_eedde36d2f2f83::t_08af4ca73905b4 25-28,32-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ac76618e2389132cf76b4a50427d61de110e47d7",
+  "prompts": {},
+  "sessions": {
+    "s_7fb62a0411bca8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24a32-0ba5-7162-8825-a08a76a0d220",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    },
+    "s_eedde36d2f2f83": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2324b-0866-7bd3-9638-917c5e3681e0",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

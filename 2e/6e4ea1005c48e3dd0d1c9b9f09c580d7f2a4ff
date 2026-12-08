@@ -1,0 +1,40 @@
+tests/event-acceptance.integration.test.mjs
+  s_dffdcafc53fc6b::t_16df6560cad8a2 6,126-157
+  s_dffdcafc53fc6b::t_631f8578d8016a 158
+apps/runtime-service/src/bootstrap/event-processing.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 137,144,176,300,303,306,320
+  s_dffdcafc53fc6b::t_16df6560cad8a2 304-305,325-332
+packages/events/src/records.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 8
+  s_dffdcafc53fc6b::t_16df6560cad8a2 9-10
+packages/events/src/api.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 71
+packages/events/README.md
+  s_dffdcafc53fc6b::t_8063972062f2fb 5
+packages/events/src/ports.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 18-19
+apps/runtime-service/src/bootstrap/memory-context.ts
+  s_dffdcafc53fc6b::t_16df6560cad8a2 145
+packages/events/src/service.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 66,90,93,96,164,167,172,177,205-206,230,238
+  s_dffdcafc53fc6b::t_8285149c6a90d5 229
+  s_dffdcafc53fc6b::t_16df6560cad8a2 91-92,94-95,219-225,231-237,483-486,491,499-507
+packages/contracts/src/decision.ts
+  s_dffdcafc53fc6b::t_6c786377c79ee7 124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "2e6e4ea1005c48e3dd0d1c9b9f09c580d7f2a4ff",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+scripts/build/audit-distribution.mjs
+  s_62a575439d73ef::t_c366650f5ee89b 56-61
+  s_62a575439d73ef::t_1535ef48ed9098 62-66
+scripts/dev/desktop-native.mjs
+  s_62a575439d73ef::t_044fa612c7690d 82,240
+scripts/dev/check-workspace.mjs
+  s_62a575439d73ef::t_f74f057e0b72d9 161-164
+apps/runtime-service/src/install/harness-tools.ts
+  s_62a575439d73ef::t_977165e51e1dc7 1-4,18-22,131,161-163,165-171,173-175,180-181,183-185,286-291,294-298,300-304,306-316,318-320,323-336,338-348
+  s_62a575439d73ef::t_f14a17e440df15 116-118,120,124-130,321-322
+  s_62a575439d73ef::t_579f0ab84fc276 186-187,189-197
+  s_62a575439d73ef::t_bc04afa1ada452 164,172,182,188,292-293,305,317,337
+apps/runtime-service/src/launch/control.ts
+  s_62a575439d73ef::t_044fa612c7690d 13
+apps/runtime-service/src/install/codex.ts
+  s_62a575439d73ef::t_044fa612c7690d 21-22,24,26,40-41,43,46,75,77,81,156,229,258,325,350,364-365,392,406,482,539,582
+  s_62a575439d73ef::t_977165e51e1dc7 1,770-812
+  s_62a575439d73ef::t_579f0ab84fc276 25,27-32,38-39,162-163,171
+packages/contracts/src/runtime.ts
+  s_62a575439d73ef::t_f14a17e440df15 292-293
+  s_62a575439d73ef::t_977165e51e1dc7 291,294-308
+apps/runtime-service/src/main.ts
+  s_62a575439d73ef::t_044fa612c7690d 197
+  s_62a575439d73ef::t_579f0ab84fc276 2,159-166,168-170
+  s_62a575439d73ef::t_6c5cf0911a9b0f 167
+packages/gateway/src/ports.ts
+  s_62a575439d73ef::t_977165e51e1dc7 34-37,39
+  s_62a575439d73ef::t_49f1da5ddccce0 38
+apps/desktop/dev/accounts.mjs
+  s_62a575439d73ef::t_977165e51e1dc7 370-372,374-376
+  s_62a575439d73ef::t_72f590e7242cc6 373
+packages/gateway/src/runtime-routes.ts
+  s_62a575439d73ef::t_f14a17e440df15 54-56
+  s_62a575439d73ef::t_977165e51e1dc7 48-51,53,57-60
+  s_62a575439d73ef::t_22230c4aefb335 35-40
+apps/desktop/native/InstalledSetup.swift
+  s_62a575439d73ef::t_df2b20b30a304d 130,197
+distributions/local-host/src/main.ts
+  s_62a575439d73ef::t_579f0ab84fc276 54-55
+  s_62a575439d73ef::t_044fa612c7690d 162
+  s_62a575439d73ef::t_4d45dd4a808bea 163-189
+apps/desktop/src/renderer/chat.tsx
+  s_62a575439d73ef::t_f14a17e440df15 1055
+  s_62a575439d73ef::t_ee624932461a1c 11
+packages/harness-driver-pi/src/adapters/pi-tool-output.ts
+  s_62a575439d73ef::t_f74f057e0b72d9 1-3,5,29,36
+  s_62a575439d73ef::t_a54e5c26ec64b9 4
+apps/runtime-service/src/bootstrap/application.ts
+  s_62a575439d73ef::t_977165e51e1dc7 2221-2229
+  s_62a575439d73ef::t_579f0ab84fc276 1-2,570-573,575
+  s_62a575439d73ef::t_f14a17e440df15 2201-2218
+  s_62a575439d73ef::t_e112d24e2692c2 574
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsCodex.cs
+  s_62a575439d73ef::t_044fa612c7690d 40,45,56-57,110-111,114
+  s_62a575439d73ef::t_e0ef626839aad3 148,154
+apps/runtime-service/src/bootstrap/runtime.ts
+  s_62a575439d73ef::t_579f0ab84fc276 206-207,210-211
+  s_62a575439d73ef::t_dc33d51cb0ecae 208-209
+apps/desktop/native/BundledRuntime.swift
+  s_62a575439d73ef::t_df2b20b30a304d 55,70-80,82-83,85-88,131-133,164,166-167
+  s_62a575439d73ef::t_3ee2fee39f7d3d 270
+apps/runtime-service/src/native-inference.ts
+  s_62a575439d73ef::t_579f0ab84fc276 83,93-96,98
+  s_62a575439d73ef::t_537f0d11b16491 89,97
+apps/desktop/src/renderer/harness-settings.tsx
+  s_62a575439d73ef::t_ef73271577197b 63,384,388,394,418,424-425,933-936,939-941,950-952,954
+  s_62a575439d73ef::t_f74f057e0b72d9 640
+  s_62a575439d73ef::t_85d7baf02648b0 937,944,949,953
+apps/desktop/src/renderer/onboarding.tsx
+  s_62a575439d73ef::t_f14a17e440df15 34
+  s_62a575439d73ef::t_ef73271577197b 28-32,37-43,45-47,218,248,296,327
+  s_62a575439d73ef::t_777799b764f2e5 33,35-36,44,328-329
+apps/desktop/native/DesktopWindow.swift
+  s_62a575439d73ef::t_df2b20b30a304d 931
+  s_62a575439d73ef::t_977165e51e1dc7 1122
+apps/desktop/native/CollectorApp.swift
+  s_62a575439d73ef::t_c366650f5ee89b 290
+  s_62a575439d73ef::t_044fa612c7690d 16
+distributions/local-host/src/supervisor.ts
+  s_62a575439d73ef::t_579f0ab84fc276 29,146
+packages/harness-adapter/package.json
+  s_62a575439d73ef::t_f74f057e0b72d9 36
+apps/desktop/src/renderer/installed-setup.tsx
+  s_62a575439d73ef::t_c366650f5ee89b 188
+packages/harness-driver-pi/src/adapters/pi-rpc.ts
+  s_62a575439d73ef::t_f74f057e0b72d9 61-62,65,73-84,133
+distributions/local-host/src/launch.ts
+  s_62a575439d73ef::t_579f0ab84fc276 3
+  s_62a575439d73ef::t_044fa612c7690d 97
+packages/harness-driver-pi/src/pi-extension.ts
+  s_62a575439d73ef::t_f74f057e0b72d9 21,35-37,105-108,118
+distributions/local-host/src/settings.ts
+  s_62a575439d73ef::t_e67e4d9eb57616 309
+packages/client-sdk/src/chat.ts
+  s_62a575439d73ef::t_977165e51e1dc7 328-333
+packages/harness-driver-pi/src/adapters/pi.ts
+  s_62a575439d73ef::t_19edd35466753d 107-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5c264b63bb96ac5a45749fadd3dccccc336962d2",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+apps/desktop/src/renderer/onboarding.css
+  s_51f0294afbdffb::t_d4c1c953a0948a 215-222
+apps/desktop/src/renderer/onboarding.tsx
+  s_51f0294afbdffb::t_d4c1c953a0948a 5,89-90,93,241,267-269,283-285,387,467-470,540-554
+apps/desktop/native/BundledRuntime.swift
+  s_51f0294afbdffb::t_d4c1c953a0948a 11,278,307,319-322,324,344,347-357
+apps/desktop/native/DesktopWindow.swift
+  s_51f0294afbdffb::t_d4c1c953a0948a 17,664-665
+apps/desktop/src/renderer/codex-account.tsx
+  s_51f0294afbdffb::t_d4c1c953a0948a 7-38,143-150,152-153,155-156
+distributions/local-host/src/main.ts
+  s_51f0294afbdffb::t_5aa5406fd7009a 129-130
+apps/desktop/native/InstalledSetup.swift
+  s_51f0294afbdffb::t_d4c1c953a0948a 594-595,608,627-630
+  s_51f0294afbdffb::t_1ee2db1abb7edf 631
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d3877d237264b04cbc50f2939199f59805cc8636",
+  "prompts": {},
+  "sessions": {
+    "s_51f0294afbdffb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f9a-fd91-7bb3-aa70-24306de77ca9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

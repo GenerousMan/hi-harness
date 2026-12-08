@@ -1,0 +1,407 @@
+tests/desktop-default-connection.e2e.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 1-898
+tests/sidechat-management.integration.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 31-32,71
+plugins/agent-definitions/local/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 5
+packages/conversations/src/service.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 1789
+apps/runtime-service/src/bootstrap/data-quality-schedule.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 17
+scripts/native-observability/workspace_store.py
+  s_a19010204f06ce::t_f115a1fe58f0be 1,25,50,138
+plugins/pets/classic/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1,9
+packages/harness-driver-codex/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 7,11
+  s_a19010204f06ce::t_7a1fd21541abdc 12
+apps/desktop/branding/blue-cat-sleep.prompt.txt
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+apps/desktop/dev/onboarding-acceptance.js
+  s_a19010204f06ce::t_f115a1fe58f0be 21
+packages/runtime/src/tool-extension.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 26
+apps/runtime-service/src/api.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 116-117,284
+scripts/build/macos-app.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 70
+plugins/channels/gmail/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 5
+plugins/channels/gmail/src/presentation.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 6,20
+plugins/channels/feishu/src/cli.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 60
+apps/desktop/src/renderer/components.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 34-35,46-47
+packages/contracts/src/harness-history.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 1,17
+packages/context/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 25,55,69
+packages/contracts/src/domain.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 125,146
+scripts/native-observability/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,11,17,23,43,45,47,49,51,53,59,63,65,69,73
+scripts/dev/check-workspace.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 40,47
+packages/harness-adapter/api.html
+  s_a19010204f06ce::t_f115a1fe58f0be 523-524,531-533,599,603-605,784,791-792,813,817-819
+packages/memory/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 27,31
+packages/tools/src/schedule-tools.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 34
+packages/prompts/skills/hh-pet-builder/SKILL.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,10
+apps/runtime-service/src/bootstrap/runtime.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 34-39,156,504,507-531,567,584,844,853-858,861-866,895-900
+apps/desktop/native/DesktopPets.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 34,149
+packages/context/src/decision.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 17
+apps/desktop/src/host/main.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 361
+packages/harness-adapter/src/api.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 374-375
+apps/runtime-service/src/plugins/ideas.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 171,173-176,211
+apps/desktop/src/renderer/pet-media.unit.test.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 5
+apps/desktop/native/DesktopUpdates.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 406,498,503,507,511,557,697,706,710,714,727,764,781,801
+apps/desktop/src/renderer/items-page.css
+  s_a19010204f06ce::t_f115a1fe58f0be 10-11,331,333-334,336-338
+packages/contracts/src/event.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+apps/desktop/native/InstalledSetup.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 146,261-262,403,422,499,598-600,605-628,643,645,691,694,725
+apps/desktop/branding/render-classic-pet.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 6,14,110-111,116
+apps/desktop/src/host/monitoring-worker.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 403
+packages/gateway/src/route-template.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 60
+apps/desktop/native/EgoLiteInstaller.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 185
+packages/gateway/src/runtime-routes.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 21,26,880-910
+packages/memory/tests/source-provenance.unit.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 55
+packages/conversations/src/runtime.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 90,1862,1875,1962-1968,1970-1974
+apps/desktop/src/renderer/onboarding.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 4,15,22-23,80-91,94-98,103-106,111,113-115,117-127,131-165,167-182,188-204,206-212,214-215,217-218,220,237-246,248-267,269-283,287,310,345-348,358-394,398,400-413,415-421,423,425-438,440-450,452,454-557,575,587,592-593,669-671
+packages/diagnostics/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 21-22
+apps/desktop/dev/select-overlay-acceptance.js
+  s_a19010204f06ce::t_f115a1fe58f0be 51
+plugins/channels/dingtalk/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,52,54
+packages/prompts/templates/output/review.v1.3.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-16
+packages/skills/builtin/hh-goal/SKILL.md
+  s_a19010204f06ce::t_f115a1fe58f0be 18
+scripts/native-observability/observer.py
+  s_a19010204f06ce::t_f115a1fe58f0be 102,219-220,230,271,371,410
+apps/desktop/native/DesktopWindow.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 19,34,36,117,655,670-671,907,913,916,1019-1021,1224
+packages/harness-driver-codex/src/contract.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 25-61,94-99
+scripts/native-observability/live.py
+  s_a19010204f06ce::t_f115a1fe58f0be 1,68,72,78,96,102
+apps/desktop/native/RuntimeLog.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 81,92
+apps/runtime-service/src/bootstrap/unified-output.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 21
+packages/context/src/memory.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 13
+apps/desktop/native/BundledRuntime.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 47,96,126,169,206,226-229,232,234-237,240-241,244,255-261,316,351,355-357,380-382,384-385,387-390,457-458,464,502
+apps/desktop/index.html
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+apps/desktop/src/renderer/styles.css
+  s_a19010204f06ce::t_f115a1fe58f0be 118-119,592,606-643,660-661,1287-1288,2478-2479,6005,6021,6044,6058,6063-6064,6078-6080,6101,6105-6109,6113-6114,6118-6139,6141-6180,6189,6217-6247,6327,6338-6339,6345-6346
+  s_a19010204f06ce::t_504b4a2993de30 6347
+packages/prompts/templates/memory/user.v1.0.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-32
+tests/desktop-companion-bubble.native.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 49
+packages/tools/src/context-read-tools.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 17
+packages/tools/src/skill-tools.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 10,23
+packages/harness-adapter/tests/codex-shell-environment.native.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 120
+apps/runtime-service/src/harnesses.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 11,19-20,72-76,117-126,173-189,200,203,215,218-221,280
+packages/prompts/skills/hh-pet-builder/references/package.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+apps/desktop/src/renderer/desktop-update.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 153
+packages/conversations/src/chat-api.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 70-75
+packages/harness-adapter/control/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 56
+apps/desktop/src/renderer/items-page.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 117,137,142,161,176,189,197,346,348-349,588
+apps/desktop/native/CompanionView.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 101,220
+packages/runtime/src/host.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 2,8-9,20,37-67,110,135-136,157-161,165,218,221-253,257-259,261-266,269-272,274-293,325,339,344-510,536-537,867,922-941,961,968-973,984-986,990-992,1004-1005
+scripts/native-observability/index.html
+  s_a19010204f06ce::t_f115a1fe58f0be 3,7,10,26,28,46,63,107,114,156,262,495,499,504,511,522,589,782,784,788
+apps/runtime-service/scripts/build-plugins.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 147,157
+tests/native-companion-transport.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 40-41,43,45-46,48,76,110,122
+apps/desktop/native/PetDefinition.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 257
+packages/skills/builtin/hh-goal/reference/entities.md
+  s_a19010204f06ce::t_f115a1fe58f0be 37,50,82
+plugins/pets/xiaohai/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+packages/client-sdk/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 78,101
+apps/desktop/branding/render-companion.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 118
+packages/execution/src/service.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 114-119
+apps/desktop/native/DesktopCompanion.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 134,151,157,178,347,412,416,495,549,561,564,610,661
+packages/prompts/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 15,55,59,75,133,137,140,164,174,200,215
+plugins/pets/classic/pet.json
+  s_a19010204f06ce::t_f115a1fe58f0be 3,7,12-13,76
+scripts/release/macos-signing-handoff/notarize-dmg.sh
+  s_a19010204f06ce::t_f115a1fe58f0be 43,45
+packages/harness-driver-openclaw/src/contract.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 18
+apps/desktop/src/host/codex-cli.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 27
+packages/runtime/src/api.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 36-39,79-95,129-133,202-216
+packages/harness-adapter/observability/scheduling-latency.md
+  s_a19010204f06ce::t_f115a1fe58f0be 54,56
+packages/tools/src/source-tools.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 14-18,26
+apps/desktop/src/renderer/memory-panel.css
+  s_a19010204f06ce::t_f115a1fe58f0be 52,55-75,162-174
+packages/skills/builtin/hh-goal/playbooks/schedule.md
+  s_a19010204f06ce::t_f115a1fe58f0be 41
+packages/conversations/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 61,125,143,149,151,153,155,157
+apps/desktop/public/hh-avatar.svg
+  s_a19010204f06ce::t_f115a1fe58f0be 1
+packages/harness-driver-codex/src/adapters/codex.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 1-5,33,247-264,272,288-293,329,472-484,486-491,493,502,507-509,511-512,515,519,521-522,524,526-537,539-624,715,724,765,863,872,887,906,933-937,1072-1073,1094,1098-1099,1104,1130,1212,1218-1219,1223,1250,1253-1254,1262-1263,1269-1270,1273-1278,1287-1288,1331-1332,1344,1379-1380,1535,1579,1597-1601,1605,1607-1608,1642-1646
+  s_a19010204f06ce::t_659c635f1bcfad 1647
+distributions/public/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+apps/desktop/native/CollectorApp.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 250,370
+scripts/native-observability/hh_store.py
+  s_a19010204f06ce::t_f115a1fe58f0be 1,3,16,19,125,127
+packages/prompts/templates/conversation/task-due.v1.6.2.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-7
+packages/identity/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+packages/runtime/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,11,15-17
+  s_a19010204f06ce::t_75eed7c2f950d5 18
+distributions/public/BUILD.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1
+packages/harness-driver-opencode/src/contract.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 12
+packages/skills/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 11,15,55,76,78
+apps/website/src/debug.html
+  s_a19010204f06ce::t_f115a1fe58f0be 6,13,190
+apps/desktop/src/host/settings.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 99,297
+plugins/channels/gmail/src/tools.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 23
+apps/runtime-service/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 18,30,86,115,119,131,135,137
+packages/harness-adapter/src/harness.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 1053-1054,1068-1069,1074
+apps/desktop/src/renderer/App.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 71,80-81,85-89,98,464,493,541,631-644,706,765,844,851,854-855,1143-1144,1180-1181,1292-1305,1307-1317,1384,1453,1503
+apps/desktop/src/renderer/chat.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 792-793,831-832,894-898,987-988,1009-1011,1015,1036,1043-1047,1049-1050,1075-1089,1091-1104,1107-1123,1127-1129,1132-1138,1140-1152,1154,1202-1208,1249,1254,2221-2231,2264-2271,2333,2597
+apps/desktop/native/DesktopLanguage.swift
+  s_a19010204f06ce::t_f115a1fe58f0be 21,23,71,81,86-87
+packages/contracts/src/schedule.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 23
+packages/harness-adapter/tests/models.native.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 11
+packages/harness-driver-codex/src/adapters/rpc.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 8,24-28,45-47,53,57-65,68,76,121,124,126,129,132-142,144,160-165,176,206-212,214
+packages/prompts/templates/goal/delta.v1.2.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-9
+apps/runtime-service/src/harnesses-api.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 21-29,49
+packages/prompts/templates/decision/role.v1.1.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-3
+packages/gateway/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 61,95
+packages/client-sdk/src/chat.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 303-311,616
+packages/prompts/skills/hh-pet-builder/references/assets.md
+  s_a19010204f06ce::t_f115a1fe58f0be 22
+packages/gateway/src/routes.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 23-30
+packages/plugin-sdk/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 54
+plugins/channels/feishu/src/authorization.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 59,199
+apps/desktop/tests/renderer-localization.unit.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 22
+packages/harness-adapter/extension-adapter/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 98
+packages/contracts/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 80,92,108,128
+packages/gateway/src/nest-context.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 12-17
+packages/harness-adapter/tests/models-openclaw.native.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 13
+packages/prompts/skills/hh-pet-builder-v2/scripts/pet_pack.py
+  s_a19010204f06ce::t_f115a1fe58f0be 2
+apps/runtime-service/src/bootstrap/task-nudge.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 419
+apps/desktop/hh-companion.prompt.txt
+  s_a19010204f06ce::t_f115a1fe58f0be 1,8,20,30
+packages/harness-driver-opencode/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+packages/model-usage/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 67
+distributions/public/macos-install.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1
+packages/prompts/templates/conversation/restored.v1.1.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-7
+packages/tools/src/artifact-tools.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 30
+plugins/pets/xiaohai/pet.json
+  s_a19010204f06ce::t_f115a1fe58f0be 4,12
+apps/desktop/src/renderer/memory-page.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 7,168,241-248,255-269,271-287,299,302,313,321,326-364,451
+plugins/channels/feishu/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,6,8,10,16,18
+apps/desktop/src/index.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+apps/desktop/src/renderer/harness-settings.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 66,74,130,145-146,158-159,209,226-230,237,247-251,260-268,434-447,463-483,554-562,614-630,657-668
+  s_a19010204f06ce::t_af77172ce83dd4 669
+apps/desktop/src/renderer/locale.unit.test.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 60-61
+apps/desktop/src/renderer/locale-messages.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 95-98,102-103,120,190,195,203,234,259,264,327,552,555,558,560-561,563,574-575,629,658,753,755,760,765,767,791-792,801-802,1138,1177-1178,1222-1223,1282-1283,1344,1369,1376,1381,1386,1390,1405-1406,1408-1411,1418-1419,1428,1430,1494,1538,1593,1617,1654-1655,1689,1691-1692,1702,1711-1712,1715,1748-1753,1869-1870,1872,1875,1882-1884,2129,2510,2617-2621,2626-2627,2644,2716-2717,2723,2731,2766,2791,2796-2797,2849,2864,3079,3120,3127,3129,3131,3133,3145,3206,3236,3238,3344,3346,3351-3352,3357,3359,3387,3400,3512,3766,3813,3866,3872,3886,3901,3988,4002-4003,4030,4032-4033,4041-4042,4047,4052,4056,4073,4075-4078,4085-4086,4095,4097,4165,4177,4217,4280,4283,4307,4348-4349,4386,4388-4389,4399,4408-4409,4411,4414,4441,4447-4452,4571,4573,4575,4578,4586-4588,4858,5266
+packages/context/src/conversation.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 170,172,446,472,657-658,778,790,816,886
+packages/prompts/skills/hh-pet-builder/scripts/pet_pack.py
+  s_a19010204f06ce::t_f115a1fe58f0be 2
+packages/credentials/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 11
+packages/identity/src/agents.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 44,111-113
+packages/context/src/enterprise-context.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 26
+packages/prompts/templates/conversation/context-updated.v1.2.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-5
+scripts/build/macos-collector.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 111
+packages/tools/src/goal-definitions.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 259
+packages/skills/builtin/hh-goal/reference/workspace.md
+  s_a19010204f06ce::t_f115a1fe58f0be 17
+scripts/build/memory-model.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 87
+tests/account-model-settings.e2e.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 10
+packages/harness-driver-openclaw/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+apps/runtime-service/src/native-runtime.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 162
+apps/desktop/src/renderer/goal-updates.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 149,252
+packages/execution/src/harness-runtime.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 30,184,186-189
+packages/gateway/src/http.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 72,74,83-90,644
+packages/prompts/skills/hh-pet-builder-v2/scripts/preview.html
+  s_a19010204f06ce::t_f115a1fe58f0be 4
+apps/desktop/dev/onboarding-acceptance.html
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+apps/desktop/src/renderer/installed-setup.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 73,79,331
+plugins/agent-definitions/local/src/index.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 141-142
+packages/tools/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 21,55,73,75
+apps/desktop/src/renderer/accounts.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 180
+packages/prompts/skills/hh-pet-builder-v2/SKILL.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,8,10
+packages/skills/tests/installed-skill-access.unit.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 164
+plugins/pets/blue-cat/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 11
+apps/website/src/debug.css
+  s_a19010204f06ce::t_f115a1fe58f0be 97,99,103
+apps/desktop/src/renderer/onboarding.css
+  s_a19010204f06ce::t_f115a1fe58f0be 6,11,48-87,98-99,178-214
+packages/skills/builtin/hh-goal/playbooks/start.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3
+packages/prompts/skills/hh-pet-builder-v2/references/package.md
+  s_a19010204f06ce::t_f115a1fe58f0be 3,67
+packages/harness-adapter/driver-api.html
+  s_a19010204f06ce::t_f115a1fe58f0be 980-981,985-986,1074,1082-1084,1360,1365-1366
+packages/harness-driver-codex/tests/account-token.integration.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 25,48,54,62-76
+apps/runtime-service/src/bootstrap/application.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 842
+packages/prompts/src/manifest.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 167,169-173,181-187,420-426,500-506,664-670,715-721,729-735,750-756,835-839,841
+  s_a19010204f06ce::t_f5373ceca46b54 168,840
+packages/contracts/src/chat.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 9-17
+apps/desktop/public/hh-companion-wave.svg
+  s_a19010204f06ce::t_f115a1fe58f0be 1
+packages/harness-driver-pi/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+packages/contracts/src/sidechats.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 7
+packages/skills/src/index.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 184,187,247,545
+packages/runtime/src/capabilities.ts
+  s_a19010204f06ce::t_f115a1fe58f0be 4
+tests/codex-sidechat-provider.platform.test.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 1-114
+packages/prompts/templates/conversation/task-board.v1.5.2.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-12
+scripts/dev/local-config.mjs
+  s_a19010204f06ce::t_f115a1fe58f0be 73
+apps/desktop/src/renderer/user-question-preview.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 166
+packages/prompts/skills/hh-pet-builder-v2/references/assets.md
+  s_a19010204f06ce::t_f115a1fe58f0be 29
+apps/desktop/README.md
+  s_a19010204f06ce::t_f115a1fe58f0be 35,39,57,59,61,63,67,73,81,111,151,171,205,212,222,224,230,234,241,273,307,331,353,373,389,393,423
+packages/prompts/templates/conversation/restored.v1.2.1.md
+  s_a19010204f06ce::t_f115a1fe58f0be 1-7
+apps/desktop/src/renderer/memory-panel.tsx
+  s_a19010204f06ce::t_f115a1fe58f0be 11,963,967,969-977,1018-1028,1070,1102-1104,1107-1118,1162-1163,1166-1174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "489c40a01df22e9ff9c1416b85288c392afc18fb",
+  "prompts": {},
+  "sessions": {
+    "s_a19010204f06ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a93-1650-77b3-a84a-f99124c26193",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

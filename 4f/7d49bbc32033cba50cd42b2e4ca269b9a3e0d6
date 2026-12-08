@@ -1,0 +1,34 @@
+apps/runtime-service/src/bootstrap/decision-settings.ts
+  s_dffdcafc53fc6b::t_78b3f120a66099 563-566
+tests/decision-configuration.integration.test.mjs
+  s_dffdcafc53fc6b::t_78b3f120a66099 3,177,187,237-241,243-247,249-250
+  s_dffdcafc53fc6b::t_9d62e8a88860f2 242,248
+apps/runtime-service/src/launch/local-decision.ts
+  s_dffdcafc53fc6b::t_78b3f120a66099 178-179,187-189
+apps/desktop/src/renderer/App.tsx
+  s_dffdcafc53fc6b::t_4a982ea7f353b6 761,1504-1515
+apps/desktop/src/renderer/decision-model-picker.tsx
+  s_dffdcafc53fc6b::t_9506386273fc7b 75,88-99,117-118,351-355,360-362
+apps/desktop/src/renderer/decision-settings.tsx
+  s_dffdcafc53fc6b::t_63c73538101b83 53,61,95-97,102,105,111,113,115,117-120,203-217,226,258
+apps/desktop/src/renderer/locale-messages.ts
+  s_dffdcafc53fc6b::t_c7c8c2fd3ac651 886-889,3696-3700
+apps/runtime-service/README.md
+  s_dffdcafc53fc6b::t_fb7cd3884d2936 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4f7d49bbc32033cba50cd42b2e4ca269b9a3e0d6",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

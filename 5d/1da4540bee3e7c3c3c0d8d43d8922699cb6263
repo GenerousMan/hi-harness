@@ -1,0 +1,115 @@
+apps/desktop/README.md
+  s_7fb62a0411bca8::t_215057e51845d0 15,23,35,51,57,71,77,87,93,115,135,147,173-175,189,195,217-219,222,224,244,257-259,297,299,301,325,335,337,343,351,435,439,447,449,451,453,463-465,467,479,481,487,542
+apps/desktop/dev/accounts.mjs
+  s_7fb62a0411bca8::t_dfcb6093758aec 401,467-472
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledRuntime.cs
+  s_7fb62a0411bca8::t_0a82a3b817aea7 97
+apps/desktop/native/CompanionView.swift
+  s_7fb62a0411bca8::t_878c9ca0ca4c8a 71,195,339
+apps/desktop/native/DesktopAccounts.swift
+  s_7fb62a0411bca8::t_a7d43244e31806 30,60-61,66,84-86,148
+apps/desktop/native/DesktopCollector.swift
+  s_7fb62a0411bca8::t_070c6420f660fc 69
+apps/desktop/native/DesktopCommand.swift
+  s_eedde36d2f2f83::t_c240520d4c745b 18
+apps/desktop/native/DesktopCompanion.swift
+  s_7fb62a0411bca8::t_29164bb7f5fcb2 154
+apps/desktop/native/DesktopPets.swift
+  s_eedde36d2f2f83::t_f6b8cdb522c991 34,38,57,128,133-134
+apps/desktop/native/DesktopUpdates.swift
+  s_eedde36d2f2f83::t_f1f38750bc4e2c 103-105,110
+apps/desktop/native/DesktopWindow.swift
+  s_7fb62a0411bca8::t_2bed5c686289bc 5,158-167,176-180,186,1078
+apps/desktop/native/InstalledSetup.swift
+  s_7fb62a0411bca8::t_439a2c8c45e9eb 295,672
+apps/desktop/public/composio.svg
+  s_eedde36d2f2f83::t_74b8ce09635bb6 1-266
+apps/runtime-service/src/bootstrap/application.ts
+  s_7fb62a0411bca8::t_9162c99738a607 37,312-324,327-336,340,380-384,390-391,454,1030,2313-2319,2394,2417-2420
+distributions/public/macos-install.md
+  s_7fb62a0411bca8::t_d876a52a4c1064 7-8
+packages/contracts/README.md
+  s_eedde36d2f2f83::t_ab2bab7cba593f 36-37
+packages/contracts/src/errors.ts
+  s_eedde36d2f2f83::t_10a319ca87d4e0 8
+packages/contracts/src/runtime.ts
+  s_7fb62a0411bca8::t_12cc35dbf630a5 74-75
+packages/conversations/README.md
+  s_7fb62a0411bca8::t_7051526cee4ee4 93
+packages/conversations/src/api.ts
+  s_7fb62a0411bca8::t_524d76284fc26a 112
+packages/conversations/src/runtime.ts
+  s_7fb62a0411bca8::t_47cc84e98275f2 1662-1701,1719-1725,1767,1771-1775,1951-1958
+packages/conversations/src/service.ts
+  s_7fb62a0411bca8::t_a13690d8105098 1432,1444
+packages/fs/src/index.ts
+  s_eedde36d2f2f83::t_f1dae8263dc40f 40
+packages/fs/src/local.ts
+  s_7fb62a0411bca8::t_ae1f662559ae3d 219-229
+packages/gateway/README.md
+  s_7fb62a0411bca8::t_d3e38f6363bef3 131-132
+packages/gateway/src/api.ts
+  s_eedde36d2f2f83::t_f4563ce40f0914 28
+packages/gateway/src/http.ts
+  s_7fb62a0411bca8::t_bd3bb5adbae51c 120,540-552,573-583
+packages/harness-adapter/README.md
+  s_eedde36d2f2f83::t_816f0186b1665e 77-78
+packages/harness-adapter/src/api.ts
+  s_7fb62a0411bca8::t_92995c9fab6c7e 299
+packages/harness-driver-codex/src/adapters/codex-history.ts
+  s_eedde36d2f2f83::t_3d660958251b82 105-106,162-169
+packages/harness-driver-codex/src/adapters/codex.ts
+  s_7fb62a0411bca8::t_b9187edc67e88d 995
+packages/harness-driver-pi/src/adapters/pi.ts
+  s_7fb62a0411bca8::t_88035be0e3e46c 149,151,158,177
+packages/harness-driver-pi/tests/conversation.integration.test.mjs
+  s_7fb62a0411bca8::t_f0b64fa8966ef0 206
+packages/identity/README.md
+  s_7fb62a0411bca8::t_cce07fe0c9d8c1 9,18-19
+packages/identity/src/accounts.ts
+  s_eedde36d2f2f83::t_9b753b6fa10ac8 20,25,51-54,159,171,177-178,197-198
+packages/identity/src/api.ts
+  s_7fb62a0411bca8::t_bfa53a7d245db3 25,29
+packages/model-usage/tests/model-usage.integration.test.mjs
+  s_eedde36d2f2f83::t_cc2e3e533a2ecd 151,160
+packages/skills/tests/installed-skill-access.unit.test.mjs
+  s_eedde36d2f2f83::t_36d2f2d3c3cfa8 209
+packages/storage/README.md
+  s_eedde36d2f2f83::t_724ff47b358bd1 19
+packages/storage/src/api.ts
+  s_7fb62a0411bca8::t_9ad05b876fb4e3 66-71
+packages/storage/src/sqlite/accounts.ts
+  s_eedde36d2f2f83::t_65c853100de7c3 1-2,32-38,40-99,218-274
+packages/storage/src/sqlite/database.ts
+  s_7fb62a0411bca8::t_b4f1ee58e5604f 87-89
+packages/storage/src/sqlite/migrate.ts
+  s_eedde36d2f2f83::t_e1f08d5feacd25 1,80
+packages/storage/src/sqlite/migrations/0035-local-guest.ts
+  s_eedde36d2f2f83::t_84a781b075e586 1-7
+plugins/channels/dingtalk/ui/accounts.js
+  s_7fb62a0411bca8::t_34a7d19b8a9f0e 17-35,265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5d1da4540bee3e7c3c3c0d8d43d8922699cb6263",
+  "prompts": {},
+  "sessions": {
+    "s_7fb62a0411bca8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24a32-0ba5-7162-8825-a08a76a0d220",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    },
+    "s_eedde36d2f2f83": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2324b-0866-7bd3-9638-917c5e3681e0",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

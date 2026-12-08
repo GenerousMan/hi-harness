@@ -1,0 +1,21 @@
+README.md
+  s_f56872ac1bb305::t_b72f98a80b772b 1-2
+README.zh-CN.md
+  s_f56872ac1bb305::t_b72f98a80b772b 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7d3cb24f761900c1952b3724500355a31528d931",
+  "prompts": {},
+  "sessions": {
+    "s_f56872ac1bb305": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22b34-6307-75c3-87f5-675dcc89af30",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

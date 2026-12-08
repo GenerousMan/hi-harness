@@ -1,0 +1,38 @@
+apps/runtime-service/src/launch/embedding-component.ts
+  s_dffdcafc53fc6b::t_92042d83e794f9 1
+apps/runtime-service/src/launch/decision-assets.ts
+  s_dffdcafc53fc6b::t_f7d0190e73ef92 8,109-119
+  s_dffdcafc53fc6b::t_7e09ac67faae37 36-43,136
+  s_dffdcafc53fc6b::t_e9df8ec9c0c916 1-7,9-35,44-108,120-135,137-169
+packages/fs/src/index.ts
+  s_dffdcafc53fc6b::t_92042d83e794f9 58-64
+apps/runtime-service/src/launch/download-asset.ts
+  s_dffdcafc53fc6b::t_92042d83e794f9 1-103
+apps/runtime-service/tests/decision-assets.unit.test.mjs
+  s_dffdcafc53fc6b::t_8e02895bb53146 1-67
+packages/fs/src/private-stream.ts
+  s_dffdcafc53fc6b::t_92042d83e794f9 2-3,29-32,35-40,43-55
+  s_dffdcafc53fc6b::t_4e428da2461138 33-34,41-42
+apps/runtime-service/decision/engines.json
+  s_dffdcafc53fc6b::t_529b24f8e85182 1-46
+apps/runtime-service/decision/models/d1-2b-q8.json
+  s_dffdcafc53fc6b::t_739fe2f20857f3 1-11
+apps/runtime-service/decision/models/d3-nano-q8.json
+  s_dffdcafc53fc6b::t_4a27cce3bbd7bf 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "14405c77ba6064e78bfe3e8b4a30623ba2c6a9fc",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

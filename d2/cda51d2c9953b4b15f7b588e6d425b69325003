@@ -1,0 +1,318 @@
+apps/desktop/README.md
+  s_eedde36d2f2f83::t_f4597801364cdd 15,23,35,51,57,71,77,87,93,115,135,147,173-175,189,195,217-219,222,224,244,257-259,297,299,301,325,335,337,343,351,435,439,447,449,451,453,463-465,467,479,481,487,542
+  s_7fb62a0411bca8::t_215057e51845d0 15,23,35,51,57,71,77,87,93,115,135,147,173-175,189,195,217-219,222,224,244,257-259,297,299,301,325,335,337,343,351,435,439,447,449,451,453,463-465,467,479,481,487,542
+apps/desktop/dev/accounts.mjs
+  s_eedde36d2f2f83::t_a1fe7cc19d4b49 401,467-472
+  s_7fb62a0411bca8::t_dfcb6093758aec 401,467-472
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledRuntime.cs
+  s_eedde36d2f2f83::t_348768110209fb 97
+  s_7fb62a0411bca8::t_0a82a3b817aea7 97
+apps/desktop/native/CompanionView.swift
+  s_eedde36d2f2f83::t_83747242574234 71,195,339
+  s_7fb62a0411bca8::t_878c9ca0ca4c8a 71,195,339
+apps/desktop/native/DesktopAccounts.swift
+  s_eedde36d2f2f83::t_f53ac925998777 30,60-61,66,84-86,148
+  s_7fb62a0411bca8::t_a7d43244e31806 30,60-61,66,84-86,148
+apps/desktop/native/DesktopCollector.swift
+  s_eedde36d2f2f83::t_3814fc04564e1a 69
+  s_7fb62a0411bca8::t_070c6420f660fc 69
+apps/desktop/native/DesktopCommand.swift
+  s_eedde36d2f2f83::t_24adbd2d7d04f7 18
+  s_eedde36d2f2f83::t_c240520d4c745b 18
+apps/desktop/native/DesktopCompanion.swift
+  s_eedde36d2f2f83::t_515ee4f69af882 154
+  s_7fb62a0411bca8::t_29164bb7f5fcb2 154
+apps/desktop/native/DesktopPets.swift
+  s_eedde36d2f2f83::t_7e4ef22168f2c6 34,38,57,128,133-134
+  s_eedde36d2f2f83::t_f6b8cdb522c991 34,38,57,128,133-134
+apps/desktop/native/DesktopUpdates.swift
+  s_eedde36d2f2f83::t_142468d0c29305 103-105,110
+  s_eedde36d2f2f83::t_f1f38750bc4e2c 103-105,110
+apps/desktop/native/DesktopWindow.swift
+  s_eedde36d2f2f83::t_8b7b94a492732a 5,158-167,176-180,186,1078
+  s_7fb62a0411bca8::t_2bed5c686289bc 5,158-167,176-180,186,1078
+apps/desktop/native/InstalledSetup.swift
+  s_eedde36d2f2f83::t_1cf77feb274d20 295,672
+  s_7fb62a0411bca8::t_439a2c8c45e9eb 295,672
+apps/desktop/public/composio.svg
+  s_eedde36d2f2f83::t_54f5f5dcd5f4ca 1-266
+  s_eedde36d2f2f83::t_74b8ce09635bb6 1-266
+apps/desktop/src/renderer/App.tsx
+  s_eedde36d2f2f83::t_20835fbc098b95 413-416,421,431-433,739-744,1386,1417-1421,1424,1442-1445,1483,1494,1502-1503,1510,1553-1554,1559-1565,1622,1790,1794
+apps/desktop/src/renderer/account-client.ts
+  s_eedde36d2f2f83::t_515b104988d4de 21-23,29-36,44,53-56
+apps/desktop/src/renderer/account-form.tsx
+  s_eedde36d2f2f83::t_6fe7405d851523 1,8-14,18-23,33,48,50,59,68,71-78,85,104,158,179,181-182,220-224,238,288-301,325-411
+apps/desktop/src/renderer/accounts.tsx
+  s_eedde36d2f2f83::t_51010feb219f85 1-3,23,29-30,36-43,47,49-52,54-55,62-63,71-74,87-113,115-125,134,174,210,213,236,241,246,249-256,285-491,505,507-508,510-511,513-516,518-531,533-534,536,539-549,552-560,562-568,570-576,578,580-583,585-586,588-593,595-596,598-602,604-607,610-632,641-644,647-652,654-661,663-666,668-733,831
+apps/desktop/src/renderer/archive-document-content.ts
+  s_eedde36d2f2f83::t_abf50896a709d8 35
+apps/desktop/src/renderer/artifact-cards.tsx
+  s_eedde36d2f2f83::t_6abf4ff00101c0 8,187-191
+apps/desktop/src/renderer/background-budget.tsx
+  s_eedde36d2f2f83::t_0d3bd4bc676862 1-2,7,54-74,84,86,97-99,124,136,156-178,183-188,191-196,208,338-346,348,355-370
+apps/desktop/src/renderer/build-info.tsx
+  s_eedde36d2f2f83::t_5cb007e859ed36 49-54,57,72-96,98-99,104,106-109,112-117,119-152,154-205
+apps/desktop/src/renderer/channel-settings.tsx
+  s_eedde36d2f2f83::t_d59c32945a4023 41,47,125-126,165-169,171-175
+apps/desktop/src/renderer/chat-run-attachments.css
+  s_eedde36d2f2f83::t_9feed757c80c2c 68
+apps/desktop/src/renderer/chat.tsx
+  s_eedde36d2f2f83::t_131ed6c12a8d23 17,92,884,905-907,909-912,1088,1143-1155,2105,2132,2134-2135,2141,2418,2421-2429,2477-2491,2497-2503,2511,2530,2825-2833,2835-2848,3458,3508-3511
+apps/desktop/src/renderer/codex-account.css
+  s_eedde36d2f2f83::t_a7c5204472ffff 14-15,17-18,20-21,27-28,31-64,107,110-115,117-118,120-122,124-129,131-133,135-151,153-173,175-190,192-193,197-209
+apps/desktop/src/renderer/codex-account.tsx
+  s_eedde36d2f2f83::t_026b3ac9bbc3f4 4,48,55,64,111-158,205-212
+apps/desktop/src/renderer/codex-isolation.tsx
+  s_eedde36d2f2f83::t_66f5429d6693b5 1,5,24-25,30,55,63-67,71,82,106-107,109,111-120,125-129,132-148,155
+apps/desktop/src/renderer/components.tsx
+  s_eedde36d2f2f83::t_5e407942350d11 15,18,25-26,33,64,108-127,156
+apps/desktop/src/renderer/computer-use-access.tsx
+  s_eedde36d2f2f83::t_1927282de180e0 49-60,90
+apps/desktop/src/renderer/connections.tsx
+  s_eedde36d2f2f83::t_03445de37ae583 108,113,122-123,144,154,156-185,187-189,194-196,205-238,381,388-417,638,648-657,662,725-771,773-778,780
+apps/desktop/src/renderer/decision-settings.tsx
+  s_eedde36d2f2f83::t_b36da2313630a8 12-13,41-46,50-54,56-57,64-66,68,74-216,218-219,223,227,236,243,245-248,254-260,262-280,282-334,337-343
+apps/desktop/src/renderer/developer-tools.css
+  s_eedde36d2f2f83::t_3509b0e8ab2e29 75,208-217
+apps/desktop/src/renderer/developer-tools.tsx
+  s_eedde36d2f2f83::t_5247ebbe8b4bae 1,565-569
+apps/desktop/src/renderer/diagnostics.tsx
+  s_eedde36d2f2f83::t_92d6a4fe5259c3 5,307-309,314
+apps/desktop/src/renderer/embedding-settings.tsx
+  s_eedde36d2f2f83::t_072ffea37694c7 1,12,19-23,25-31,83-84,97-98,103,108-112,119-121,125,130-131,134-138,144,149-170,199,204,209,225,229,231,289,322-335,337-347,358,367,379,381,383,385-393,395-426,428,430-431,433,435,445,448,454
+apps/desktop/src/renderer/followups.css
+  s_eedde36d2f2f83::t_8ee4288ecc674a 4,6-8,11-15,17-22,141-143,325-357,455-469,486,500-508,578-579,582-583,585-587
+apps/desktop/src/renderer/goal-page.css
+  s_eedde36d2f2f83::t_dd19a5adeb60f5 10,14-15,17,19,30,37,40-46,202,273,275-276
+apps/desktop/src/renderer/goal-page.tsx
+  s_eedde36d2f2f83::t_cdf7153b7a699f 5,154-162,176-180,203,263
+apps/desktop/src/renderer/goal-updates.tsx
+  s_eedde36d2f2f83::t_da01ff6d08911d 7,148-156,165,169
+apps/desktop/src/renderer/gpt-model-import.tsx
+  s_eedde36d2f2f83::t_f017fbe52219d6 5,78-88,94,148-150,152-153
+apps/desktop/src/renderer/harness-settings.tsx
+  s_eedde36d2f2f83::t_1f61abf1919db9 7,18,21,145-175,281-285,618,625-643,863-873,875-876,878,880-883,885-887,891,894-1017,1082,1086-1095,1097-1102,1105,1136-1139,1149-1160,1162-1171
+apps/desktop/src/renderer/hover-popover.tsx
+  s_eedde36d2f2f83::t_0c706f765af139 1-174
+apps/desktop/src/renderer/ideas.tsx
+  s_eedde36d2f2f83::t_556b8806c4aece 37,131-135,143,145-148
+apps/desktop/src/renderer/ingestion.tsx
+  s_eedde36d2f2f83::t_ff6f1509e33c47 30,88,294-297,299-304,308-312,325,332,334-337,351,353-381,383-385,387,389-392,394-400,402-403,405-432
+apps/desktop/src/renderer/installed-setup.tsx
+  s_eedde36d2f2f83::t_b7fb80780c0868 1,12,14,44,128,197-198,206,290,338-339,374,378,385-391,393
+apps/desktop/src/renderer/items-page.css
+  s_eedde36d2f2f83::t_1331693b1924d8 5,40,101-107,109-118,120-121,124-125,127-130,132-133,135,140,144,146,149-151,187-188,248-255,303,312-320,323
+apps/desktop/src/renderer/items-page.tsx
+  s_eedde36d2f2f83::t_c32c55d6cf67ff 93,101,285-303,305-324,327-328,352,358-361,570
+apps/desktop/src/renderer/language-settings.tsx
+  s_eedde36d2f2f83::t_421dba988a1e67 81
+apps/desktop/src/renderer/locale-messages.ts
+  s_eedde36d2f2f83::t_d15670afcfd133 2-28,138-140,320,350,358,381,392,403,482,495,508,515,517,519,521-522,525,532,537-538,573,605,780-781,783,808-810,825,846-856,861-862,866,879-880,888-889,932-933,937-938,970-975,1016,1273,1276-1277,1355-1360,1376,1379,1387-1392,1409-1410,1414,1416,1419,1482,1561,1566,1571,1717,1721-1722,1745,1821,2231,2264-2267,2371,2653-2681,2796-2798,2986,3019,3027,3053-3054,3077,3161,3189,3267,3498-3499,3501,3530-3532,3547,3573-3583,3588-3589,3594,3607-3608,3616-3617,3666-3667,3671-3672,3708-3715,3762-3763,4041,4045-4046,4137-4143,4159,4162,4171-4177,4196,4201,4203,4207,4280,4366,4372,4377,4548,4571,4654,5129-5132,5244-5245
+apps/desktop/src/renderer/memory-page.tsx
+  s_eedde36d2f2f83::t_5467b885feb050 122,140,145
+apps/desktop/src/renderer/memory-panel.css
+  s_eedde36d2f2f83::t_43e87ef59c232a 406-407
+apps/desktop/src/renderer/memory-panel.tsx
+  s_eedde36d2f2f83::t_b208472821547b 11,1005-1009,1039-1041,1044
+apps/desktop/src/renderer/memory-settings.tsx
+  s_eedde36d2f2f83::t_46f4c4849347b9 301,304,571
+apps/desktop/src/renderer/model-picker.css
+  s_eedde36d2f2f83::t_02e1c534ef4291 154,163-170
+apps/desktop/src/renderer/model-picker.tsx
+  s_eedde36d2f2f83::t_6de7ca56ec0671 268
+apps/desktop/src/renderer/model-settings.tsx
+  s_eedde36d2f2f83::t_a8a595fc7f2cee 1,3-6,24-119,132-134,136-137,149-165,170-173,175,179,188,190,205,212,227,232-234,239-242,244-251,253,256-266,268-273,275-277,280,282-284,286-292,294-295,297-301,304-315,339-359,361-367,369,393,405,417,436
+apps/desktop/src/renderer/model-usage.css
+  s_eedde36d2f2f83::t_eae617691a0841 25,27,35,175,220-235,284,517-518,522-524,554,607-611,646,661-668
+apps/desktop/src/renderer/model-usage.tsx
+  s_eedde36d2f2f83::t_6280b5e0774639 1,6,9,424-440,467,504,514,524,529,535,537,547-548,569-571,573,590-591,603-604,629-633,635-640,642-652,654,656-657,674-694,696-699,701-738,740-753
+apps/desktop/src/renderer/onboarding-decision-settings.tsx
+  s_eedde36d2f2f83::t_597e2c7e118c06 1-295
+apps/desktop/src/renderer/onboarding-state.ts
+  s_eedde36d2f2f83::t_a0933936e0e06a 3-10,28-29
+apps/desktop/src/renderer/onboarding.css
+  s_eedde36d2f2f83::t_670a024be02b0e 79,119,136,150,156,163-164,166-168,171-176,178-179,181-188,191-195,199,201,205,207-208,210-217,219-225,232-236,238-239,241-243
+apps/desktop/src/renderer/onboarding.tsx
+  s_eedde36d2f2f83::t_a9713768fa3d3e 16,18,24-25,37-38,62-75,80-84,92,96-97,133,207,373,375,432-434,464,477-481,496,610,612,670,678-688,695-729,771-772,776-800
+apps/desktop/src/renderer/output-rules-settings.tsx
+  s_eedde36d2f2f83::t_103361540bae1d 1,7,25,32,35-41,89-90,95-97,118-130,135,144-148,153-155,157-172,174-175,177-198,200-201,204-213,216,223,225,230-232,236-240,247-252,255,262-322,324-329
+apps/desktop/src/renderer/overlay-presence.tsx
+  s_eedde36d2f2f83::t_3a106bf0849a05 9-10,14,18-25,35
+apps/desktop/src/renderer/partner-archive.css
+  s_eedde36d2f2f83::t_00e368ec602502 27,60-61,105-106,121-125,175,180,191-213,221,240-241,245-246,250-251,253-256,258,261-270,272-275,277-298,302-314,316-317
+apps/desktop/src/renderer/partner-archive.tsx
+  s_eedde36d2f2f83::t_0dd0a21fb532f2 13,36,65,108,132,137,217-224,227,255,274,287-290,294,298-313,318,321,323-324,328,330-331,333-337,343-344,366,379-402,415,427,430-431,444-453,466
+apps/desktop/src/renderer/pet-library-tools.tsx
+  s_eedde36d2f2f83::t_c3d0722b48e356 13,437-439,454
+apps/desktop/src/renderer/pet-preview.tsx
+  s_eedde36d2f2f83::t_8eb0a8f0089a9d 2,8-18,22,26,34-38,51-82
+apps/desktop/src/renderer/pets.css
+  s_eedde36d2f2f83::t_742f73ddfdfaeb 52-58,326-350,376
+apps/desktop/src/renderer/plugins.tsx
+  s_eedde36d2f2f83::t_d526607b958f8f 3-4,7,32,59,62,73-97,99-100,110-145,148-199,201-209,211-250
+apps/desktop/src/renderer/questionnaire-card.css
+  s_eedde36d2f2f83::t_4a921b6e106fc1 76
+apps/desktop/src/renderer/result-toast.tsx
+  s_eedde36d2f2f83::t_116c039eb4df16 1-62
+apps/desktop/src/renderer/runtime-trace.css
+  s_eedde36d2f2f83::t_979b98ef62ad3d 11,13-14,17-19
+apps/desktop/src/renderer/session-references.css
+  s_eedde36d2f2f83::t_08acc8bfddd7a4 294,400
+apps/desktop/src/renderer/settings-form-dialog.css
+  s_eedde36d2f2f83::t_874b53df97fe6f 1-140
+apps/desktop/src/renderer/settings-form-dialog.tsx
+  s_eedde36d2f2f83::t_59e702251783c8 1-109
+apps/desktop/src/renderer/setup-after-harness.css
+  s_eedde36d2f2f83::t_f531aeeb1f33d5 1-259
+apps/desktop/src/renderer/setup-after-harness.tsx
+  s_eedde36d2f2f83::t_e5ded9e027fff2 1-338
+apps/desktop/src/renderer/setup-frame.tsx
+  s_eedde36d2f2f83::t_e046b7dbe73295 1-87
+apps/desktop/src/renderer/sidechats.css
+  s_eedde36d2f2f83::t_c91c5b70252008 117-122,277-320
+apps/desktop/src/renderer/sidechats.tsx
+  s_eedde36d2f2f83::t_473619bfe1da25 232-233,245,460,492-495,497-513
+apps/desktop/src/renderer/storage-space.css
+  s_eedde36d2f2f83::t_b03b6abe99e40d 70,77-87,89,95-112,114-119,133-135,138,140
+apps/desktop/src/renderer/storage-space.tsx
+  s_eedde36d2f2f83::t_3b4e860a523e84 6,118,132-133,165-180,182-198,200-201,208-225
+apps/desktop/src/renderer/styles.css
+  s_eedde36d2f2f83::t_05c43318d9bd85 10,42-77,105,109,124-132,714,763,863,1848,1853,1855-1900,2395-2397,2399-2400,2532-2540,2542-2543,2546-2547,2579-2580,2582-2585,2589-2599,2601,2603-2623,2625,2628-2629,2631-2634,2637-2638,2641,2667-2684,2708-2709,2874-2876,2886,4076-4077,4081,4084-4085,4125-4138,4170-4171,4213-4214,4418-4421,4423-4428,4433,4694,4696-4698,4704-4706,4708-4709,4711-4719,4721-4722,4724-4725,4727-4730,4732-4735,4737-4743,4745-4784,4944,4947,4953,4958-4961,4963-4964,4973-4979,4985,4992-4997,5006,5017-5023,5040,5107,5116,5119,5128-5141,5143-5148,5230-5240,5614-5616,5618-5623,5625-5631,5633,5635-5638,5640-5643,5645-5646,5648-5651,5653,5655-5670,5688-5701,5723,5836,5843,5853,5855,5857,5863-5870,5872-5877,5879-5880,5882-5884,5886-5887,5889-5894,5897-5920,5931-5939,5941-5942,5944-5948,5999-6000,6439,6473,6560-6562,6660-6662,6666-6668,6674,6687-6702,6969-6972,6974-6975,6980-6981,6983,6986-6989,6991-6992,6996,6999-7001,7004-7011,7026,7046,7081-7082,7087-7088,7090,7098-7104,7107-7108,7114-7115,7117,7122-7127,7187,7213,7364,7425-7426,7428-7430,7433-7435,7443,7448-7462,7469,7509-7510,7513-7536,7540-7544,7549-7550,8662-8684
+apps/desktop/src/renderer/ui-refinement.css
+  s_eedde36d2f2f83::t_7b1c0a4c1b5657 22-41,146,153-224,227-232,234-282,285-312,314-331,335,349-351,355-358,361-368,370-405,407-419,448-449,451-452,454-462,464-471,473-475,477-480,483,485-491,503-504,508-509,511-513,515-522,524-526,528-536,538-539,541-543,545-547,549-551,553-563,565-566,568-577,580-582,584-586,588-592,594,597-598,600,603-607,609-610,612-617,619-621,623-629,631-632,636-638,640-644,646-656,658-665,667-695,698-699,744-748,750-751,753-756,758-770,774-794,796,799-810,814,816,820,823-824,826,828-830,835-837,839-845,847,849-851,853,857-861,863-869,871-873,875-876,879-882,884-893,1157,1359-1360,1368-1401
+apps/runtime-service/src/bootstrap/application.ts
+  s_eedde36d2f2f83::t_e6e1389107e099 37,312-324,327-336,340,380-384,390-391,454,1030,2313-2319,2394,2417-2420
+  s_7fb62a0411bca8::t_9162c99738a607 37,312-324,327-336,340,380-384,390-391,454,1030,2313-2319,2394,2417-2420
+distributions/public/macos-install.md
+  s_eedde36d2f2f83::t_fac17fd5ead349 7-8
+  s_7fb62a0411bca8::t_d876a52a4c1064 7-8
+packages/contracts/README.md
+  s_eedde36d2f2f83::t_efbd481db3a98c 36-37
+  s_eedde36d2f2f83::t_ab2bab7cba593f 36-37
+packages/contracts/src/errors.ts
+  s_eedde36d2f2f83::t_5008b20ce25274 8
+  s_eedde36d2f2f83::t_10a319ca87d4e0 8
+packages/contracts/src/runtime.ts
+  s_eedde36d2f2f83::t_c4ea7c5597efae 74-75
+  s_7fb62a0411bca8::t_12cc35dbf630a5 74-75
+packages/conversations/README.md
+  s_eedde36d2f2f83::t_43a6e318cdf7e3 93
+  s_7fb62a0411bca8::t_7051526cee4ee4 93
+packages/conversations/src/api.ts
+  s_eedde36d2f2f83::t_98936de90b5983 112
+  s_7fb62a0411bca8::t_524d76284fc26a 112
+packages/conversations/src/runtime.ts
+  s_eedde36d2f2f83::t_0fc259444a2335 1662-1701,1719-1725,1767,1771-1775,1951-1958
+  s_7fb62a0411bca8::t_47cc84e98275f2 1662-1701,1719-1725,1767,1771-1775,1951-1958
+packages/conversations/src/service.ts
+  s_eedde36d2f2f83::t_3648dd952e8616 1432,1444
+  s_7fb62a0411bca8::t_a13690d8105098 1432,1444
+packages/fs/src/index.ts
+  s_eedde36d2f2f83::t_ae3aaa53e23863 40
+  s_eedde36d2f2f83::t_f1dae8263dc40f 40
+packages/fs/src/local.ts
+  s_eedde36d2f2f83::t_d03d7482f2bf74 219-229
+  s_7fb62a0411bca8::t_ae1f662559ae3d 219-229
+packages/gateway/README.md
+  s_eedde36d2f2f83::t_20ac5eeeccdccb 131-132
+  s_7fb62a0411bca8::t_d3e38f6363bef3 131-132
+packages/gateway/src/api.ts
+  s_eedde36d2f2f83::t_701e0986193442 28
+  s_eedde36d2f2f83::t_f4563ce40f0914 28
+packages/gateway/src/http.ts
+  s_eedde36d2f2f83::t_45b10fd680a0bf 120,540-552,573-583
+  s_7fb62a0411bca8::t_bd3bb5adbae51c 120,540-552,573-583
+packages/harness-adapter/README.md
+  s_eedde36d2f2f83::t_a2637526c787c0 77-78
+  s_eedde36d2f2f83::t_816f0186b1665e 77-78
+packages/harness-adapter/src/api.ts
+  s_eedde36d2f2f83::t_920eb84474804d 299
+  s_7fb62a0411bca8::t_92995c9fab6c7e 299
+packages/harness-driver-codex/src/adapters/codex-history.ts
+  s_eedde36d2f2f83::t_342ab733b3d7ef 105-106,162-169
+  s_eedde36d2f2f83::t_3d660958251b82 105-106,162-169
+packages/harness-driver-codex/src/adapters/codex.ts
+  s_eedde36d2f2f83::t_1c978b8dcf918b 995
+  s_7fb62a0411bca8::t_b9187edc67e88d 995
+packages/harness-driver-pi/src/adapters/pi.ts
+  s_eedde36d2f2f83::t_604f1c0634012e 149,151,158,177
+  s_7fb62a0411bca8::t_88035be0e3e46c 149,151,158,177
+packages/harness-driver-pi/tests/conversation.integration.test.mjs
+  s_eedde36d2f2f83::t_1c4023403ee329 206
+  s_7fb62a0411bca8::t_f0b64fa8966ef0 206
+packages/identity/README.md
+  s_eedde36d2f2f83::t_471736dd4fa21e 9,18-19
+  s_7fb62a0411bca8::t_cce07fe0c9d8c1 9,18-19
+packages/identity/src/accounts.ts
+  s_eedde36d2f2f83::t_197ed904f56fcd 20,25,51-54,159,171,177-178,197-198
+  s_eedde36d2f2f83::t_9b753b6fa10ac8 20,25,51-54,159,171,177-178,197-198
+packages/identity/src/api.ts
+  s_eedde36d2f2f83::t_abcc1639e7dd64 25,29
+  s_7fb62a0411bca8::t_bfa53a7d245db3 25,29
+packages/model-usage/tests/model-usage.integration.test.mjs
+  s_eedde36d2f2f83::t_aab0e0dccfd670 151,160
+  s_eedde36d2f2f83::t_cc2e3e533a2ecd 151,160
+packages/skills/tests/installed-skill-access.unit.test.mjs
+  s_eedde36d2f2f83::t_f387615409596b 209
+  s_eedde36d2f2f83::t_36d2f2d3c3cfa8 209
+packages/storage/README.md
+  s_eedde36d2f2f83::t_692da8c8bf2fa5 19
+  s_eedde36d2f2f83::t_724ff47b358bd1 19
+packages/storage/src/api.ts
+  s_eedde36d2f2f83::t_43cdf165983056 66-71
+  s_7fb62a0411bca8::t_9ad05b876fb4e3 66-71
+packages/storage/src/sqlite/accounts.ts
+  s_eedde36d2f2f83::t_e2c311332ffa28 1-2,32-38,40-99,218-274
+  s_eedde36d2f2f83::t_65c853100de7c3 1-2,32-38,40-99,218-274
+packages/storage/src/sqlite/database.ts
+  s_eedde36d2f2f83::t_1130bb531e7a05 87-89
+  s_7fb62a0411bca8::t_b4f1ee58e5604f 87-89
+packages/storage/src/sqlite/migrate.ts
+  s_eedde36d2f2f83::t_0705a8c918a13c 1,80
+  s_eedde36d2f2f83::t_e1f08d5feacd25 1,80
+packages/storage/src/sqlite/migrations/0035-local-guest.ts
+  s_eedde36d2f2f83::t_5da17f92ad3b02 1-7
+  s_eedde36d2f2f83::t_84a781b075e586 1-7
+plugins/channels/dingtalk/ui/accounts.js
+  s_eedde36d2f2f83::t_db106b4caa0db1 17-35,265
+  s_7fb62a0411bca8::t_34a7d19b8a9f0e 17-35,265
+plugins/pets/xiaohai/pet.json
+  s_eedde36d2f2f83::t_0f9185b6a50266 18,23-24,27-29,35-37,40-42,48-49,52-54,60-61,64-66,72-73,76-78,84-85,88-89,95-96,99-100,106-107,110-111,117-119,122-124
+tests/codex-sidechat-provider.platform.test.mjs
+  s_eedde36d2f2f83::t_a88918b836c0de 64-69
+tests/conversation-runtime.integration.test.mjs
+  s_eedde36d2f2f83::t_4f030ddd3725f4 152-159
+tests/event-index-upgrade.integration.test.mjs
+  s_eedde36d2f2f83::t_08c2bd8ca44b48 9
+tests/local-guest-transfer.e2e.test.mjs
+  s_eedde36d2f2f83::t_a4ab5bd3dc3077 1-149
+tests/native-desktop-updates.swift
+  s_eedde36d2f2f83::t_47d35189abf6c3 48-50
+tests/sidechat-management.integration.test.mjs
+  s_eedde36d2f2f83::t_8b2c38b40585a1 17,31-34,46-47,62,136-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d2cda51d2c9953b4b15f7b588e6d425b69325003",
+  "prompts": {},
+  "sessions": {
+    "s_7fb62a0411bca8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24a32-0ba5-7162-8825-a08a76a0d220",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    },
+    "s_eedde36d2f2f83": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2324b-0866-7bd3-9638-917c5e3681e0",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

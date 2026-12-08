@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_a19010204f06ce::t_7f0d287e6ec07e 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e3cf223fc5f7eec17987e615ea23653216918c56",
+  "prompts": {},
+  "sessions": {
+    "s_a19010204f06ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a93-1650-77b3-a84a-f99124c26193",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

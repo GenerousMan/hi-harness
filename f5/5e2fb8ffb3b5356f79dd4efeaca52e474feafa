@@ -1,0 +1,160 @@
+packages/harness-adapter/src/harness.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 1053-1054,1068-1069,1074
+tests/codex-sidechat-provider.platform.test.mjs
+  s_02ceb8edc86a4b::t_fa3459331f1655 1-114
+packages/runtime/src/api.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 36-39,79-95,129-133,202-216
+packages/harness-driver-codex/tests/account-token.integration.test.mjs
+  s_02ceb8edc86a4b::t_fa3459331f1655 25,48,54,62-76
+scripts/native-observability/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 45
+plugins/pets/classic/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 1
+packages/gateway/src/routes.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 23-30
+packages/harness-driver-codex/src/adapters/rpc.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 8,24-28,45-47,53,57-65,68,76,121,124,126,129,132-142,144,160-165,176,206-212,214
+apps/runtime-service/src/bootstrap/runtime.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 34-39,156,504,507-531,567,584,844,853-858,861-866,895-900
+README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 1
+apps/desktop/dev/onboarding-acceptance.html
+  s_02ceb8edc86a4b::t_fa3459331f1655 7
+packages/conversations/src/chat-api.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 70-75
+apps/desktop/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 35,39,57,61,81,111,212
+packages/harness-driver-codex/src/adapters/codex.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 1-5,33,247-264,272,288-293,329,472-484,486-491,493,502,507-509,511-512,515,519,521-522,524,526-537,539-624,715,724,765,863,872,887,906,933-937,1072-1073,1094,1098-1099,1104,1130,1212,1218-1219,1223,1250,1253-1254,1262-1263,1269-1270,1273-1278,1287-1288,1331-1332,1344,1379-1380,1535,1579,1597-1601,1605,1607-1608,1642-1646
+  s_02ceb8edc86a4b::t_88300d40c2b797 1647
+apps/desktop/src/renderer/memory-panel.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 11,963,967,969-977,1018-1028,1070,1102-1104,1107-1118,1162-1163,1166-1174
+apps/desktop/src/renderer/harness-settings.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 66,74,130,145-146,158-159,209,226-230,237,247-251,260-268,434-447,463-483,554-562,614-630,657-668
+  s_02ceb8edc86a4b::t_f0fe4c18d182e3 669
+apps/desktop/src/renderer/installed-setup.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 73,79,331
+apps/desktop/src/renderer/memory-page.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 7,168,241-248,255-269,271-287,299,302,313,321,326-364,451
+apps/desktop/native/DesktopWindow.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 19,34,36,117,655,670-671,1019-1021,1224
+scripts/native-observability/index.html
+  s_02ceb8edc86a4b::t_fa3459331f1655 3,7,10,26,28,46,63,107,114,156,262,495,499,504,511,522,589,782,784,788
+apps/desktop/native/CollectorApp.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 250
+apps/runtime-service/src/api.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 116-117
+packages/gateway/src/route-template.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 60
+packages/contracts/src/chat.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 9-17
+apps/desktop/src/renderer/memory-panel.css
+  s_02ceb8edc86a4b::t_fa3459331f1655 52,55-75,162-174
+apps/desktop/native/DesktopUpdates.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 406,498,503,507,511,557,697,706,710,714,727,764,781,801
+apps/desktop/native/CompanionView.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 101,220
+distributions/public/macos-install.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 1
+apps/desktop/native/InstalledSetup.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 146,261-262,422,499,598-600,605-628,643,645,691,694
+apps/desktop/src/renderer/styles.css
+  s_02ceb8edc86a4b::t_fa3459331f1655 118-119,592,606-643,660-661,1287-1288,2478-2479,6005,6021,6044,6058,6063-6064,6078-6080,6101,6105-6109,6113-6114,6118-6139,6141-6180,6189,6217-6247,6327,6338-6339,6345-6346
+  s_02ceb8edc86a4b::t_476d3731057a44 6347
+packages/prompts/skills/hh-pet-builder-v2/scripts/preview.html
+  s_02ceb8edc86a4b::t_fa3459331f1655 4
+apps/desktop/native/DesktopLanguage.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 86-87
+apps/desktop/native/BundledRuntime.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 47,96,169,206,226-229,232,234-237,240-241,244,255-261,316,351,355-357,380-382,384-385,387-390,457-458,464,502
+apps/desktop/src/host/main.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 361
+apps/desktop/src/renderer/onboarding.css
+  s_02ceb8edc86a4b::t_fa3459331f1655 6,11,48-87,98-99,178-214
+apps/desktop/src/renderer/desktop-update.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 153
+apps/runtime-service/src/harnesses.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 11,19-20,72-76,117-126,173-189,200,203,215,218-221,280
+packages/conversations/src/runtime.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 1962-1968,1970-1974
+packages/execution/src/service.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 114-119
+packages/gateway/src/runtime-routes.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 21,26,880-910
+apps/desktop/src/renderer/goal-updates.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 149,252
+packages/conversations/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 149
+packages/runtime/src/host.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 2,8-9,20,37-67,110,135-136,157-161,165,218,221-253,257-259,261-266,269-272,274-293,325,339,344-510,536-537,867,922-941,968-973,984-986,990-992,1004-1005
+tests/desktop-default-connection.e2e.test.mjs
+  s_02ceb8edc86a4b::t_fa3459331f1655 1-898
+apps/desktop/src/renderer/components.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 34-35,46-47
+packages/harness-adapter/src/api.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 374-375
+apps/desktop/src/renderer/App.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 72,81-82,86-90,99,465,494,542,632-645,707,762,845,852,855-856,1145-1146,1182-1183,1301-1314,1316-1326,1393,1462,1512
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 803-804,844-845,906-910,1058-1059,1080-1082,1086,1107,1114-1118,1120-1121,1146-1160,1162-1175,1178-1194,1198-1200,1203-1209,1211-1223,1225,1273-1279,1330,1335,2308-2318,2351-2358,2420,2684
+packages/execution/src/harness-runtime.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 184,186-189
+apps/runtime-service/src/bootstrap/application.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 842
+packages/gateway/src/nest-context.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 12-17
+distributions/public/BUILD.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 1
+packages/diagnostics/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 21-22
+packages/harness-driver-codex/src/contract.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 25-61,94-99
+packages/runtime/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 15-18
+apps/desktop/native/DesktopCompanion.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 134,151,157,178,412,416,495,549,564,610,661
+packages/gateway/src/http.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 72,74,83-90
+apps/desktop/src/host/codex-cli.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 27
+apps/desktop/src/renderer/user-question-preview.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 166
+apps/website/src/debug.css
+  s_02ceb8edc86a4b::t_fa3459331f1655 97,99,103
+apps/desktop/native/DesktopPets.swift
+  s_02ceb8edc86a4b::t_fa3459331f1655 34
+apps/runtime-service/src/harnesses-api.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 21-29,49
+packages/gateway/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 61
+apps/desktop/src/renderer/onboarding.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 4,15,22-23,80-91,94-98,103-106,111,113-115,117-127,131-165,167-182,188-204,206-212,214-215,217-218,220,237-246,248-267,269-283,287,310,345-348,358-394,398,400-413,415-421,423,425-438,440-450,452,454-557,575,587,592-593,669-671
+packages/client-sdk/src/chat.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 303-311
+apps/website/src/debug.html
+  s_02ceb8edc86a4b::t_fa3459331f1655 6,13,190
+packages/harness-driver-codex/README.md
+  s_02ceb8edc86a4b::t_fa3459331f1655 11-12
+apps/desktop/src/renderer/items-page.tsx
+  s_02ceb8edc86a4b::t_fa3459331f1655 117,137,142,161,176,189,197,346,348-349,588
+apps/desktop/src/renderer/locale-messages.ts
+  s_02ceb8edc86a4b::t_fa3459331f1655 95-98,102-103,120,190,195,203,234,259,264,327,552,555,558,560-561,563,574-575,629,658,753,755,760,765,767,791-792,801-802,1138,1177-1178,1222-1223,1282-1283,1344,1369,1376,1381,1386,1390,1405-1406,1408-1411,1418-1419,1428,1430,1494,1538,1593,1617,1654-1655,1689,1691-1692,1702,1711-1712,1715,1748-1753,1869-1870,1872,1875,1882-1884,2129,2510,2617-2621,2626-2627,2644,2716-2717,2723,2731,2766,2791,2796-2797,2849,2864,3079,3120,3127,3129,3131,3133,3145,3206,3236,3238,3344,3346,3351-3352,3357,3359,3387,3400,3512,3766,3813,3866,3988,4002-4003,4030,4032-4033,4041-4042,4047,4052,4056,4073,4075-4078,4085-4086,4095,4097,4165,4177,4217,4283,4307,4348-4349,4386,4388-4389,4399,4408-4409,4411,4414,4441,4447-4452,4571,4573,4575,4578,4586-4588,4858
+apps/desktop/src/renderer/items-page.css
+  s_02ceb8edc86a4b::t_fa3459331f1655 10-11,333-334,336-338
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f55e2fb8ffb3b5356f79dd4efeaca52e474feafa",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

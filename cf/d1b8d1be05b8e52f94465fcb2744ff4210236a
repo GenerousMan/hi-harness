@@ -1,0 +1,30 @@
+apps/runtime-service/src/install/harness-tools.ts
+  s_62a575439d73ef::t_7d59c092d37854 17
+  s_62a575439d73ef::t_d1507cba69ad8a 190,194,267
+  s_62a575439d73ef::t_5b9983c8c64cdf 192-193
+apps/runtime-service/src/install/codex.ts
+  s_62a575439d73ef::t_d1507cba69ad8a 4,588,593-594,596-600,603,608-612,615,621-624,696
+  s_62a575439d73ef::t_7d59c092d37854 326-330,332-336,338,340-341,348,601-602,604-606,625-684,686-687,689
+  s_62a575439d73ef::t_5b9983c8c64cdf 331,337,339
+apps/runtime-service/src/main.ts
+  s_62a575439d73ef::t_d1507cba69ad8a 6,172
+  s_62a575439d73ef::t_48dab80ec63483 173-174
+packages/harness-adapter/tests/codex.native.test.mjs
+  s_62a575439d73ef::t_7d59c092d37854 166,170-173,175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "cfd1b8d1be05b8e52f94465fcb2744ff4210236a",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

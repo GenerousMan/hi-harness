@@ -1,0 +1,897 @@
+apps/desktop/tests/renderer-localization.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 22
+apps/desktop/src/renderer/ingestion.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,12-13,15,30,32-41,43-53,88,190,193,200-201,219,232,243,294,300,319-324,348-350,375,407-408,437,600,613
+packages/contracts/src/schedule.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 23,62-64
+apps/desktop/src/renderer/artifact-cards.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,8,32,38,50,145,150,169,171-174,207-210
+  s_4323b485eb9edb::t_210a1cb72022f4 211
+packages/notifications/src/output-service.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 33,36,38,44-45,52,56-79,91,102-103,140,168,173-174,176,184-187,207-243,250-252,273-283,373-384,386-403,431-433,452-527,532,554-564,585-604,614-617,667-682,754-771,782,785-884,890-927,929,934,938,996-1000,1004-1009,1011-1020,1035-1053,1055-1077,1089,1096-1099,1105-1114,1119,1133,1166,1178-1192,1201,1204-1205,1207-1216,1230-1234,1242-1248,1254,1267-1275,1285,1287-1317,1322-1325,1329-1355,1370,1431-1457,1481,1546-1549,1575-1580,1605,1609,1685-1694,1711-1716,1734,1743-1747,1757-1761,1763-1784,1790-1796,1799,1820,1842,1874-1878,1888-1892
+apps/runtime-service/src/plugins/ideas.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 171,173-176,211
+packages/client-sdk/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,79,102
+packages/skills/builtin/hh-goal/playbooks/start.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+docs/zh/developers/contribute.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-23
+.gitignore
+  s_02ceb8edc86a4b::t_af259b8bdc579c 42-43
+docs/zh/guides/runtime-model.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-23
+packages/tools/src/conversation-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4-6,35-37,51-52
+packages/conversations/src/runtime.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 9,91,1293,1397-1403,1700-1702,1870,1883
+scripts/native-observability/test_integration_workspace_store.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,44,91
+packages/tools/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 21,55,73,75,96-99
+packages/memory/src/service.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,7-8,48,58,215-224,264-268,270,317,319,321,324-333,348-350
+apps/desktop/native-windows/HH.Desktop.Windows/LocalPetArchive.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-62
+docs/guides/sources.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-25
+apps/desktop/src/renderer/pet-archive.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,30-46
+apps/runtime-service/src/bootstrap/task-nudge.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 419
+packages/runtime/src/host.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 961
+scripts/dev/runtime.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4,10,46-48,68,73,75-79
+packages/prompts/skills/hh-pet-builder/scripts/pet_pack.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2
+apps/desktop/src/renderer/composer-draft.unit.test.ts
+  s_02ceb8edc86a4b::t_13569ee2655454 22,24,27,32-33
+apps/desktop/src/renderer/pets.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,6,9,24-28,76,146,237-239,250,276,290-293,311-317
+packages/prompts/templates/output/action-window.v1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-4
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledRuntime.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-260
+plugins/channels/feishu/src/authorization.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 12-18,65,156-183,217
+apps/desktop/native-windows/Packaging/Setup/setup.manifest.in
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-5
+apps/desktop/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+plugins/channels/windows-notifications/package.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-27
+apps/desktop/src/renderer/reference-preview.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,23
+apps/desktop/native-windows/HH.Desktop.Windows/StartupPetCache.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-68
+packages/credentials/src/dpapi.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-22
+apps/desktop/hh-companion.prompt.txt
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,8,20,30
+apps/desktop/src/renderer/channel-authorization.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,58-64,66,88-89
+plugins/channels/dingtalk/src/desktop-accounts.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-506
+packages/notifications/output-source-recheck.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-64
+apps/runtime-service/src/bootstrap/device-environment.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 68-69
+apps/desktop/dev/windows-ready.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-39
+config/desktop-embedding-windows.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-17
+apps/desktop/src/renderer/artifact-menu.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,13,21,118,212
+apps/desktop/src/host/settings.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 99,297,302,306-309,312,314
+apps/desktop/src/renderer/codex-isolation.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,8
+packages/context/src/decision.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 17
+apps/desktop/native/InstalledSetup.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 403,725
+docs/troubleshooting/no-reply.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-15
+docs/zh/developers/adapter.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+apps/desktop/src/renderer/default-edition-messages.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1
+apps/desktop/tests/local-memory-configuration.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 64
+apps/runtime-service/src/main.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 27-33
+docs/reference/sdk.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-41
+docs/zh/troubleshooting/no-reply.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-15
+packages/conversations/src/api.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 84-88,239-243
+packages/events/src/delivery.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-6,107
+packages/execution/src/harness-runtime.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 30
+packages/prompts/templates/output/review.v1.3.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-16
+packages/tools/src/goal-definitions.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 259
+packages/tools/src/skill-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 10,23
+scripts/build/macos-collector.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 111
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsChatFiles.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-45
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsCodex.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-190
+scripts/dev/local-config.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 73
+tests/support/private-permissions.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-31
+website/controls/controls.css
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-76
+packages/client-sdk/src/ingestion.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,4,13,22-31,58-59
+packages/conversations/src/service.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 12-16,67-81,102,244-246,249-256,311,318,742-770,1384,1846,2125-2128,2274-2277,2286,2302-2303,2877-2888
+  s_4323b485eb9edb::t_6da73a30ddedd7 2889-2890
+packages/skills/builtin/hh-goal/reference/workspace.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 17
+website/assets/home.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-88
+apps/desktop/native/EgoLiteInstaller.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 185
+website/controls/controls.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-71
+apps/desktop/branding/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 13-14
+website/icons.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-91
+apps/runtime-service/tests/artifact-preview.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 27-29
+docs/guides/first-goal.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-43
+apps/desktop/src/renderer/chat-client.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,4,15,27,50-54,68
+packages/prompts/templates/goal/delta.v1.2.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-9
+tests/native-companion-transport.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 40-41,43,45-46,48,76,110,122
+docs/zh/developers/plugin.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-35
+packages/runtime/src/capabilities.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4
+tests/support/codex-package.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-22
+.prettierignore
+  s_02ceb8edc86a4b::t_af259b8bdc579c 19-21
+docs/zh/guides/sources.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-25
+packages/context/src/enterprise-context.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 26
+tests/native-sync.platform.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 6
+packages/gateway/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 95
+packages/runtime/src/tool-extension.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 26
+apps/runtime-service/src/bootstrap/conversation-prompts.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,15-29,41,44,160,164,167,171
+apps/desktop/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 35,59,61,63,67,73,81,151,171,189-190,207,224,226,232,236,243-245,277,311,335,341,357,377,393,397,427,431,461-540
+  s_4323b485eb9edb::t_838aa742c58dac 541
+apps/desktop/src/renderer/account-client.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,16-19,46,56-59,62-63,71,95
+packages/fs/src/workspace-read.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 33-34,50-74
+plugins/pets/classic/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 9
+packages/channel-host/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3-4
+apps/desktop/src/renderer/codex-account.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 12,18,29,82-88
+packages/harness-adapter/observability/scheduling-latency.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 54,56
+packages/scheduler/src/service.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,6-8,44,46-50,54,56-59,71,184-187,408,511-513,540-549,551-557,561,563-567,569,571-582,593,595-598,601-608
+tests/event-index-upgrade.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,15-16,21,58
+apps/desktop/native-windows/Packaging/Setup/Setup.cs.in
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-363
+plugins/pets/blue-cat/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11
+tests/desktop-companion-bubble.native.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 49
+apps/desktop/src/renderer/composer-draft.ts
+  s_02ceb8edc86a4b::t_13569ee2655454 44-48
+apps/desktop/src/renderer/App.tsx
+  s_02ceb8edc86a4b::t_13569ee2655454 769-770,1501
+  s_4323b485eb9edb::t_ffe9125ecd6dd9 768
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,121,442,449-482,537-538,586,597,662,1066-1069,1168,1177,1198,1434,1496-1500,1502-1508
+apps/desktop/native/BundledRuntime.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 126
+plugins/channels/windows-notifications/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-141
+tests/support/FixtureCli.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-67
+scripts/native-observability/test_integration_observer.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,27,35,83
+distributions/public/plugin-packages.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 53-55,88-92
+docs/zh/guides/memory.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+packages/events/src/service.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,174,247
+apps/desktop/src/renderer/memory-panel.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 81
+packages/fs/src/private-stream.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,17
+docs/guides/schedules.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-19
+packages/prompts/skills/hh-pet-builder-v2/scripts/pet_pack.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2
+packages/harness-adapter/tests/models-openclaw.native.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 13
+packages/skills/tests/installed-skill-access.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,165,188-195,202-211
+apps/desktop/src/renderer/harness-settings.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,7,25-31,61,147,170-195,249-250,376,382,401,418,424,463,570-579,680-684,768-774,815,819,823,842-885,916-920,1019-1025,1031,1037,1044-1048,1103
+packages/plugin-sdk/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3-4,56
+docs/zh/guides/first-goal.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-43
+packages/prompts/skills/hh-pet-builder-v2/SKILL.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,8,10
+scripts/build/macos-app.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 70
+tests/goal-persistence.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,18-19
+tests/feishu-watched-document.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2-4,19-26
+apps/desktop/src/renderer/locale.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,4,14-15,28-29,52,55-56
+website/assets/home.css
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-1745
+apps/desktop/src/renderer/model-settings.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 95
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsUpdate.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-105
+scripts/native-observability/hh_store.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,3,16,19,125,127
+apps/desktop/index.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7
+tests/sidechat-management.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 31-32,71
+apps/desktop/native-windows/HH.Desktop.Windows/RuntimeLog.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-90
+tests/support/test-directory.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-16
+packages/memory/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 27,31
+plugins/channels/windows-notifications/tsconfig.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-18
+docs/site/docs.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-67
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11,25,1045,1727,1742-1745,2166-2168,2322,2717,2721-2736,2933,3001,3040,3053
+  s_02ceb8edc86a4b::t_13569ee2655454 930-938,2718-2720
+packages/harness-adapter/driver-api.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 980-981,985-986,1074,1082-1084,1360,1365-1366
+scripts/native-observability/live.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,68,72,78,96,102
+docs/developers/source-dev.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-39
+apps/desktop/native/RuntimeLog.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 81,92
+tests/native-attachments.platform.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,8-10,12-65
+website/build.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-59
+package.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 38-43,55-56
+docs/developers/request.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-33
+apps/desktop/dev/select-overlay-acceptance.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 51
+apps/desktop/src/renderer/items-page.css
+  s_02ceb8edc86a4b::t_af259b8bdc579c 331
+packages/prompts/templates/decision/role.v1.1.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-3
+website/assets/demo.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-415
+website/controls/render.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-14
+packages/fs/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 17,51
+plugins/pets/xiaohai/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+packages/context/src/conversation.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 170,172,446,472,657-658,778,790,816,886
+apps/desktop/public/hh-avatar.svg
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1
+packages/harness-adapter/extension-adapter/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 98
+packages/notifications/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 18-21
+packages/prompts/templates/conversation/restored.v1.1.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-7
+plugins/channels/feishu/src/cli.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,14-19,23,30-35,73,77-85
+plugins/channels/gmail/src/presentation.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 6,20
+apps/desktop/src/renderer/background-budget.unit.test.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-102
+tests/windows-update.platform.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-31
+tests/support/file-symlink.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-18
+apps/desktop/src/renderer/onboarding.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,78
+apps/desktop/native-windows/HH.Desktop.Windows/RuntimeWorker.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-89
+apps/desktop/src/renderer/plugin-ui.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,27
+distributions/public/windows/Packaging/Setup/SetupEdition.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-5
+packages/prompts/templates/output/review.v1.4.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-18
+apps/desktop/src/renderer/diagnostics.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,108,121,127,138-152,236-260
+apps/desktop/src/renderer/locale-messages.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 35-38,189-190,193-194,327-332,409,544-545,605-606,612-613,650-652,1000-1001,1003,1129,1354-1355,2197-2198,2295,2314,2587-2590,2748-2749,2752-2753,2897-2903,2990,3146-3147,3209-3211,3217-3218,3262-3265,3656-3657,3659,3790,3934,3948,3963,4044-4045,4344,4962-4963,5068,5087,5335
+plugins/channels/gmail/src/deployment.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4,36
+packages/skills/builtin/hh-goal/reference/entities.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 37,50,82
+packages/model-usage/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 56,67
+apps/runtime-service/src/bootstrap/application.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 40,107,313,316-317,326-327,329-337,339-343,544-552,573,767,856-857,1052,1061-1064,1111-1113,1131-1132,1252
+apps/desktop/dev/sync-proxy.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,8,18,27-121
+tests/plugin-callback-grants.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,24-25
+docs/guides/runtime-model.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-23
+tests/desktop-default-connection.e2e.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 452-456
+apps/desktop/src/renderer/file-menu-items.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,8,14,19,33
+docs/zh/guides/goals.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-19
+tests/file-credentials.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-2,4-7,13,17-54,100-103
+packages/contracts/src/chat.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 102-104
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsStorage.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-83
+apps/desktop/src/renderer/runtime-models.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 16,24,26,31,33-53,59,61,63,78-85,88-89,114-116
+apps/runtime-service/src/bootstrap/ingestion.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11,43,94-96
+plugins/agent-definitions/local/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 141-142
+tests/task-dependencies.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,16
+packages/contracts/src/domain.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 125,146
+apps/desktop/native/DesktopCompanion.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 347,561
+apps/desktop/src/renderer/items-page.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,201
+apps/desktop/native/DingTalkConnector.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7,10,27-30,36,45-50,52-54,58-65,77,169
+docs/site/build.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-129
+apps/desktop/src/renderer/pet-media.unit.test.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5
+apps/desktop/src/renderer/dingtalk-connector.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,5,48-50,80-149,168,181-187,250-251,256-267,309-315
+packages/credentials/src/file.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,6-7,19-23,26,31-41,45-51,54-60,63-64,69
+packages/contracts/src/sidechats.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7
+packages/prompts/skills/hh-pet-builder/SKILL.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,10
+packages/prompts/templates/output/independent-actions.v1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-3
+packages/prompts/templates/output/mention-recheck.v1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-3
+apps/desktop/branding/render-classic-pet.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 6,14,110-111,116
+apps/desktop/native-windows/installed-service.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-126
+apps/desktop/src/host/main.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 8,38-39,106,110-121,218-239,258-260,303,317-323,340,358,429,432,434-435,442,449,456-459,462-463,518-525
+apps/desktop/src/renderer/windows-desktop-bridge.unit.test.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-60
+packages/harness-driver-pi/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7
+packages/fs/src/private-files.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 8,42-50,80-83,95-96,98,101
+packages/plugin-sdk/src/channel-deployment.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 10-11,36-40
+packages/skills/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 184,187,247,545
+plugins/pets/classic/pet.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,7,12-13,76
+apps/desktop/src/renderer/accounts.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 153-159,185
+plugins/channels/dingtalk/ui/index.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 19,30-47,51-66,68-95,97-102,125
+packages/contracts/src/event.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+packages/conversations/src/ports.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 139,163
+packages/prompts/skills/hh-pet-builder/references/package.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+plugins/channels/dingtalk/src/settings-plugin.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 24-29
+plugins/channels/windows-notifications/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-5
+scripts/dev/test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 53-55,59
+tests/account-model-settings.e2e.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 10
+tests/generated-memory-projection.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1
+.gitattributes
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1
+apps/runtime-service/src/bootstrap/runtime.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 31-34,151-155,187,614-625,842
+apps/desktop/dev/windows.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-201
+packages/harness-adapter/tests/models.native.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11
+scripts/build/windows-app.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-354
+website/template.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-12
+docs/site/layout.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-55
+docs/site/navigation.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-23
+tests/windows-runtime.platform.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-239
+apps/runtime-service/src/api.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 284
+packages/scheduler/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 19
+packages/skills/builtin/hh-goal/playbooks/schedule.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 41
+docs/zh/developers/source-dev.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-39
+plugins/channels/gmail/src/tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 23
+apps/desktop/native/CollectorApp.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 370
+docs/guides/memory.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+scripts/native-observability/observer.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 102,219-220,230,271,371,410
+apps/desktop/src/renderer/connections.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,13-17,33,48,157-167,197-200,231-232,241-244,250,274,348,374,406-407,491-514,693-697,753,776
+docs/developers/contribute.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-23
+apps/desktop/native-windows/HH.Desktop.Windows/Program.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-712
+apps/desktop/native-windows/HH.Desktop.Windows/app.manifest
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-14
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsLinks.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-65
+apps/desktop/src/renderer/schedules.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 94-96,126,132-134,167
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsEgoLite.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-112
+apps/desktop/src/host/harnesses.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,128-134,253-256
+docs/troubleshooting/startup.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-15
+docs/site/overview.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-60
+docs/guides/approvals.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+apps/desktop/src/renderer/build-info.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 122-126,187
+packages/prompts/templates/conversation/task-due.v1.6.2.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-7
+docs/reference/runtimes.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-22
+packages/prompts/templates/conversation/restored.v1.2.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-7
+apps/desktop/src/host/embedding-component.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 85-95,138
+packages/tools/src/context-read-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 17
+packages/context/src/memory.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 13
+packages/memory/tests/source-provenance.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 55
+apps/desktop/vite.config.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 37-41,50,56,75-80,109,135-136
+apps/desktop/src/renderer/monitoring.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,8,19
+packages/scheduler/tsconfig.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 15-16
+  s_4323b485eb9edb::t_3c4d4e912fdbf7 14
+plugins/channels/dingtalk/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,3,8,41,45,127,131-133,139
+scripts/build/copy-assets.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 34-36
+  s_4323b485eb9edb::t_9b88fee376fea1 33
+packages/prompts/src/manifest.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 167,169-173,181-187,420-426,500-506,664-670,715-721,729-735,750-756,835-855,863-869,877-897
+  s_4323b485eb9edb::t_eeb16cb931182c 168
+docs/zh/guides/approvals.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+apps/desktop/native-windows/HH.Desktop.Windows/CompanionWindow.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-598
+packages/contracts/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 80,92,108,128
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledTransport.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-294
+packages/skills/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11,15,55,76,78
+plugins/channels/feishu/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,6,8,10-11,17,19
+scripts/dev/check-workspace.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 40,47
+scripts/dev/watch.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4,7,17-25,131-160,285-291
+packages/events/src/ports.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 14
+website/workspace.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-199
+apps/runtime-service/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3-4,20,26-27,34,90,119,123,135,139,141,188-190
+apps/desktop/src/setup-api.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 14-15
+distributions/public/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+packages/contracts/src/conversation.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 76
+packages/harness-adapter/tests/codex-shell-environment.native.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 120
+docs/guides/install.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-25
+docs/zh/troubleshooting/startup.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-15
+apps/desktop/src/renderer/pet-library-tools.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11-12,94
+apps/desktop/dev/onboarding-acceptance.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 21
+docs/developers/plugin.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-35
+apps/desktop/src/renderer/attachments.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,3,18-41,46,49-85,88,94-98,106,126-146,149-150,181,221-226,232-236,244
+packages/context/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 25,55,69
+tests/support/runtime-process.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-8
+website/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-25
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsNotifications.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-409
+docs/zh/guides/schedules.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-19
+apps/desktop/native-windows/pet-sheet.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-11
+tests/conversation-runtime.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,19-20
+packages/events/src/inbox.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,17
+packages/prompts/skills/hh-pet-builder-v2/references/assets.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 29
+apps/desktop/native/DesktopLanguage.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 21,23,71,81
+distributions/public/package.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 30-34
+apps/desktop/native-windows/HH.Desktop.Windows/PrivateStorage.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-72
+docs/site/docs.css
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-706
+packages/tools/src/artifact-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 30
+apps/desktop/branding/render-companion.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 118
+docs/zh/troubleshooting/no-event.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-15
+apps/desktop/src/renderer/styles.css
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2909-2910,2918-2925,4381-4436,5246,5254,5261-5265
+packages/prompts/templates/conversation/task-board.v1.5.2.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-12
+apps/desktop/native-windows/HH.Desktop.Windows/HH.Desktop.Windows.csproj
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-20
+apps/desktop/dev/windows-attachments.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-109
+packages/contracts/src/background-budget.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 50-98
+README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,3,5-41,44-59,61-63,66-67,70-77,79,81,83
+docs/zh/guides/install.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-25
+website/demo-page.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+packages/conversations/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 61,125,143,149,151,153,155,157,191,195
+packages/memory/src/sqlite/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 65
+packages/credentials/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11-13
+packages/harness-driver-codex/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7-9
+apps/desktop/src/renderer/locale.unit.test.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 60-61,69-97
+  s_4323b485eb9edb::t_5f9807605d580c 98
+packages/memory/src/sqlite/memory.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5,189,219,223,765-772
+  s_4323b485eb9edb::t_50254cef1d9457 773-775
+tsconfig.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 144-146
+apps/desktop/branding/blue-cat-sleep.prompt.txt
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3
+packages/contracts/src/output.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7-38,40-43,93-104,163-173
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsEdition.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-10
+packages/skills/builtin/hh-goal/SKILL.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 18
+packages/harness-driver-codex/src/adapters/rpc.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 215-216
+packages/fs/src/private-install.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-2,4,7-42,48,73,79,83
+docs/developers/adapter.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-21
+distributions/public/tsconfig.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 43-45
+packages/gateway/src/http.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 644
+apps/desktop/src/renderer/language-settings.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,25
+packages/fs/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3-8
+plugins/channels/dingtalk/src/accounts.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 12,93
+plugins/pets/xiaohai/pet.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4,12
+packages/channel-host/src/host.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 838-850,867-869
+packages/prompts/skills/hh-pet-builder/references/assets.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 22
+packages/channel-host/src/api.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 23-28
+plugins/channels/dingtalk/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3-5,54,56
+apps/desktop/src/renderer/message-markdown.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,16,87,99,105-109,202-213,216-219,249,307-308,327
+packages/contracts/src/harness-history.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,17
+apps/runtime-service/tests/turn-budget.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 64-66,84-85
+distributions/public/windows/Packaging/AppxManifest.xml
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-29
+docs/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-43
+packages/prompts/templates/conversation/context-updated.v1.2.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-5
+README.zh-CN.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-83
+scripts/build/harness-adapter.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,122-125
+apps/desktop/src/renderer/reference-composer.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 250
+packages/harness-adapter/api.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 523-524,531-533,599,603-605,784,791-792,813,817-819
+apps/desktop/src/renderer/launch-content.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,6-30
+packages/prompts/templates/output/suppression-proof.v1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-4
+packages/tools/src/schedule-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 34
+apps/desktop/native-windows/Packaging/Setup/New-Setup.ps1
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-113
+docs/reference/config.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-16
+apps/desktop/native-windows/HH.Desktop.Windows/PetAppearance.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-135
+packages/plugin-sdk/src/loader.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,247
+docs/zh/reference/sdk.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-41
+tests/output-claim-delivery.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 11-12,48,118-750
+packages/context/tests/transcript-atomicity.unit.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 54-55
+apps/runtime-service/src/bootstrap/data-quality-schedule.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 17
+packages/prompts/skills/hh-pet-builder-v2/references/package.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,67
+apps/desktop/src/renderer/desktop-bridge.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-157
+packages/harness-driver-openclaw/src/contract.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 18
+apps/desktop/native/DesktopPets.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 149
+apps/desktop/dev/windows-worker-gate.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-13
+apps/runtime-service/src/bootstrap/memory-processing.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5-6,157,286-291,293,378
+plugins/channels/feishu/src/desktop.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 9-29,34,49-54,59,73,75,91-100
+apps/desktop/native-windows/Packaging/Install-HH.ps1
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-46
+website/copy.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-266
+website/weekly-reports.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-341
+apps/desktop/src/renderer/embedding-settings.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 8,40-44,48,74-79
+packages/fs/src/open-regular.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-19
+scripts/native-observability/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,11,17,23,43,47,49,51,53,59,63,65,69,73
+packages/fs/src/rename.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-20
+apps/runtime-service/scripts/build-plugins.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 147,157
+apps/desktop/src/renderer/ego-lite-install.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,18-23,52-64,177-181
+apps/desktop/src/host/codex-cli.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,26-32,34-36,105,252,256,276,299,334-378,397-399,417,428-432,435,440,483,490,498-500,503,510,527,531,619,624,626,692-698,773-776,778,802,973,994,1027,1032-1033,1041-1045
+docs/zh/developers/request.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-33
+docs/site/strings.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-118
+apps/desktop/src/renderer/pet-client.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,17-26,29
+docs/zh/reference/config.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-16
+apps/desktop/native-windows/installed-entry.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-3
+apps/desktop/src/renderer/message-quote.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,122,132,185,228,238-242,316,321,334-335,346,376,396-406
+packages/contracts/src/channel.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 143-147
+packages/fs/src/log-window.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2-3,163
+packages/model-usage/src/budget.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7,66-75,140-145,180-191,198-210,273-306,309-310,312,315
+apps/desktop/native/PetDefinition.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 257
+packages/prompts/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 15,55,59,75,133,137,140,164,174,200,215
+apps/desktop/src/host/bundle.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 78-82
+apps/desktop/public/hh-companion-wave.svg
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1
+packages/harness-driver-opencode/src/contract.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 12
+plugins/channels/gmail/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5-7
+scripts/build/memory-model.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 87
+scripts/native-observability/test_integration_hh_store.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,16
+plugins/agent-definitions/local/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsPets.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-339
+docs/guides/goals.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-19
+packages/harness-driver-codex/tests/computer-use.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,13,44-45
+packages/harness-driver-openclaw/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7
+scripts/native-observability/workspace_store.py
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,4,26,51,62,139
+tests/windows-update-check.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-75
+website/index.html
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-302
+docs/troubleshooting/no-event.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-15
+packages/identity/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7
+tests/support/cli-fixture.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-32
+tests/installed-plugin-localization.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,4,22
+apps/desktop/src/renderer/event-reference.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,12
+packages/harness-driver-opencode/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 7
+apps/desktop/native/DesktopWindow.swift
+  s_02ceb8edc86a4b::t_af259b8bdc579c 808,810-817,820,823,825,901,907,910
+packages/prompts/templates/memory/user.v1.0.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-32
+scripts/release/macos-signing-handoff/notarize-dmg.sh
+  s_02ceb8edc86a4b::t_af259b8bdc579c 43,45
+packages/harness-adapter/control/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 56
+tests/release-data-migration.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,5,13-14
+packages/credentials/src/index.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 5
+apps/desktop/src/host/monitoring-worker.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 403
+apps/desktop/dev/accounts.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,10-21,23,35,42,60,65,73,76-81,93,101-102,108,113-173,175-178,180-279,281-348,350-351,353-356,358-404,406-527
+apps/desktop/src/host/harness-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 10-21
+apps/desktop/src/renderer/desktop-update.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,19-20,31,43,61-72,74,109,114-115,117-126,183-189
+apps/desktop/src/renderer/desktop-presentation.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 4-5,12,22-23,26
+apps/runtime-service/src/bootstrap/unified-output.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 21,26-27,30,86-193,235-244,262-267,285-301,308-309,311,316-424,426-429,437-439,445-446,453,465-502,504,506,515
+apps/runtime-service/src/native-runtime.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 162
+packages/runtime/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 3,11
+packages/model-usage/tests/background-budget.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 132-133,135-146,171-202
+  s_4323b485eb9edb::t_39c8bde7166e2b 203
+website/assets/signature.js
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-403
+packages/tools/src/source-tools.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 14-18,26
+apps/desktop/src/renderer/installed-setup.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2,55
+packages/model-usage/tests/model-usage.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,136
+packages/prompts/templates/output/mention-recheck.v1.1.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-4
+tests/runtime-incremental-build.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 19,37,110,115,120,123-127,202
+apps/desktop/src/renderer/storage-space.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,47-57,59,311-314
+packages/conversations/src/chat-api.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 142
+packages/identity/src/agents.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 44,111-113
+apps/desktop/src/renderer/background-budget.tsx
+  s_02ceb8edc86a4b::t_af259b8bdc579c 2-6,10-38,42-47,104,159,197-198
+docs/zh/reference/runtimes.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-22
+apps/desktop/native-windows/HH.Desktop.Windows/DesktopActions.cs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-324
+packages/harness-adapter/tests/file-session-bindings.integration.test.mjs
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-2,5,22-23,39
+packages/scheduler/package.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 21
+packages/memory/src/memory-api.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 128,216-217
+apps/desktop/src/renderer/native-channels.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1,4,9,19-23,28,45,50-58,60,71,80,88,96
+packages/events/README.md
+  s_02ceb8edc86a4b::t_af259b8bdc579c 58
+website/demo.json
+  s_02ceb8edc86a4b::t_af259b8bdc579c 1-250
+packages/client-sdk/src/chat.ts
+  s_02ceb8edc86a4b::t_af259b8bdc579c 221-225,618
+pnpm-lock.yaml
+  s_4323b485eb9edb::t_13810f00b5387a 29-31,55-57,186,192,727-729,1094,1097,1135-1149,6143-6247
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d58c7ad3b0867095b706641fecff447b7d249477",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    },
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+docs/guides/install.md
+  s_a19010204f06ce::t_0b115390c9ad59 7
+website/index.html
+  s_a19010204f06ce::t_401e32c040dfb3 258,280-282
+  s_a19010204f06ce::t_a0a9daa9c2b960 16,26-27,261-262,278-279,283-287
+website/assets/home.css
+  s_a19010204f06ce::t_a0a9daa9c2b960 243,249,1348,1351-1352,1378
+docs/zh/guides/install.md
+  s_a19010204f06ce::t_0b115390c9ad59 7
+website/copy.json
+  s_a19010204f06ce::t_a0a9daa9c2b960 239-240,254-260
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b85c4acf9c084bdbaa535e2157d02a06e493bb4d",
+  "prompts": {},
+  "sessions": {
+    "s_a19010204f06ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a93-1650-77b3-a84a-f99124c26193",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

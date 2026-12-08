@@ -1,0 +1,29 @@
+README.zh-CN.md
+  s_a19010204f06ce::t_b386383ade5568 3
+website/assets/demo.js
+  s_a19010204f06ce::t_b386383ade5568 108
+README.md
+  s_a19010204f06ce::t_b386383ade5568 3
+website/copy.json
+  s_a19010204f06ce::t_b386383ade5568 155-156
+website/README.md
+  s_a19010204f06ce::t_b386383ade5568 3
+website/workspace.html
+  s_a19010204f06ce::t_b386383ade5568 15,48,76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "92a3c4b7c0d419886997f7f9ded4ed5aa810c4fc",
+  "prompts": {},
+  "sessions": {
+    "s_a19010204f06ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a93-1650-77b3-a84a-f99124c26193",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

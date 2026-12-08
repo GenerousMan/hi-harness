@@ -1,0 +1,22 @@
+packages/harness-driver-pi/src/adapters/pi.ts
+  s_62a575439d73ef::t_5e802bece99ca4 354-361
+packages/harness-driver-pi/src/pi-extension.ts
+  s_62a575439d73ef::t_5e802bece99ca4 104-105
+  s_62a575439d73ef::t_d7c49fd9c692f9 106-107,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "70e35162d5a361a25bdac32e6edf10d874e3060c",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

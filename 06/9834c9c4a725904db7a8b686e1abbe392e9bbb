@@ -1,0 +1,56 @@
+packages/channel-host/src/api.ts
+  s_a31f7a25780523::t_301a8fdceaa1f9 10,30-31,33-34
+  s_a31f7a25780523::t_c542948d8ed3b5 32
+apps/desktop/src/renderer/settings.tsx
+  s_a31f7a25780523::t_301a8fdceaa1f9 131-143,145,180
+plugins/channels/feishu/src/deployment.ts
+  s_a31f7a25780523::t_301a8fdceaa1f9 46
+plugins/channels/composio/tests/project.unit.test.mjs
+  s_a31f7a25780523::t_1d9a37651a737d 5,105-106
+  s_a31f7a25780523::t_6733961a424ffc 107-116
+packages/channel-host/src/host.ts
+  s_a31f7a25780523::t_301a8fdceaa1f9 782-825,1100
+packages/plugin-sdk/src/api.ts
+  s_a31f7a25780523::t_301a8fdceaa1f9 163-164
+packages/plugin-sdk/README.md
+  s_a31f7a25780523::t_1d9a37651a737d 104-105
+apps/desktop/src/renderer/connections.tsx
+  s_a31f7a25780523::t_301a8fdceaa1f9 10
+packages/tools/src/source-tools.ts
+  s_a31f7a25780523::t_301a8fdceaa1f9 86-87,89-96,99-103,105-106,139-140,157-158,178-181
+  s_a31f7a25780523::t_dd76c351e44a91 88,104
+plugins/channels/dingtalk/src/index.ts
+  s_a31f7a25780523::t_301a8fdceaa1f9 57
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledTransport.cs
+  s_a31f7a25780523::t_276a7d3b3f7e65 208-209
+apps/desktop/src/renderer/channel-authorization.ts
+  s_a31f7a25780523::t_abf2fc5b2b7feb 5,95-96
+apps/desktop/src/renderer/desktop-bridge.ts
+  s_a31f7a25780523::t_5e3daeee639fc0 1,106-117
+apps/desktop/src/renderer/windows-desktop-bridge.unit.test.ts
+  s_a31f7a25780523::t_4b55fec2ae7948 53-61
+packages/channel-host/README.md
+  s_a31f7a25780523::t_b644d6520367f2 43
+packages/contracts/src/channel.ts
+  s_a31f7a25780523::t_b97f67cccf23e6 249-250
+plugins/channels/composio/src/index.ts
+  s_a31f7a25780523::t_8de95991270df3 7,81-89,226,241,262,324,632
+tests/channel-applications.integration.test.mjs
+  s_a31f7a25780523::t_3f7500057e2070 182-285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "069834c9c4a725904db7a8b686e1abbe392e9bbb",
+  "prompts": {},
+  "sessions": {
+    "s_a31f7a25780523": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f66-ad47-7460-917a-ea176690dfdc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

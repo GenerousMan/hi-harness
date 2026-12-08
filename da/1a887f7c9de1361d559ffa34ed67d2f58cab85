@@ -1,0 +1,22 @@
+apps/runtime-service/src/install/harness-tools.ts
+  s_62a575439d73ef::t_18288c770bdedb 54,121-122,131,133-135
+  s_62a575439d73ef::t_999f55b74129fa 136-137
+tests/fixtures/pi-cli.mjs
+  s_62a575439d73ef::t_2665a9ed3ec1cc 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "da1a887f7c9de1361d559ffa34ed67d2f58cab85",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

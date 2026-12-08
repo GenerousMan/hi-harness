@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/decision-settings.tsx
+  s_dffdcafc53fc6b::t_428adbda5fabe4 14,104,108-116,212-216,223-225,268-274
+apps/desktop/src/renderer/styles.css
+  s_dffdcafc53fc6b::t_238f51c9c454e5 8745-8760
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "bcd3e848db8578b452a67e5a6771c679563f8335",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

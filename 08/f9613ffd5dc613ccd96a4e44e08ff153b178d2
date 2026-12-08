@@ -1,0 +1,21 @@
+apps/desktop/dev/accounts.mjs
+  s_dffdcafc53fc6b::t_b7d9e8aa4dc122 389
+apps/desktop/native/DesktopWindow.swift
+  s_dffdcafc53fc6b::t_f79716af083576 1205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "08f9613ffd5dc613ccd96a4e44e08ff153b178d2",
+  "prompts": {},
+  "sessions": {
+    "s_dffdcafc53fc6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-efbb-7be1-8ed2-265e1ebdf836",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

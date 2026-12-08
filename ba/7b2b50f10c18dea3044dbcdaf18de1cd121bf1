@@ -1,0 +1,23 @@
+packages/harness-driver-pi/src/adapters/pi-rpc.ts
+  s_62a575439d73ef::t_e83774774c4db9 107-109
+apps/runtime-service/src/install/codex.ts
+  s_62a575439d73ef::t_c165e172779a53 85,96,449
+apps/runtime-service/src/install/harness-tools.ts
+  s_62a575439d73ef::t_c165e172779a53 77-80,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ba7b2b50f10c18dea3044dbcdaf18de1cd121bf1",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

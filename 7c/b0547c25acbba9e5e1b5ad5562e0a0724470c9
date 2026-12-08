@@ -1,0 +1,21 @@
+tests/windows-runtime.platform.test.mjs
+  s_51f0294afbdffb::t_c49828bfe0a151 28,69-70,84-86
+apps/desktop/dev/accounts.mjs
+  s_51f0294afbdffb::t_2703b21a19eda0 355-358,382,389
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7cb0547c25acbba9e5e1b5ad5562e0a0724470c9",
+  "prompts": {},
+  "sessions": {
+    "s_51f0294afbdffb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f9a-fd91-7bb3-aa70-24306de77ca9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

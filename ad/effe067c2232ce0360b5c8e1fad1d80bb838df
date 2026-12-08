@@ -1,0 +1,50 @@
+apps/desktop/src/renderer/composer-draft.unit.test.ts
+  s_4323b485eb9edb::t_a5f170bca03533 3-8,66-84
+  s_02ceb8edc86a4b::t_32003f021e7dbe 85
+apps/desktop/src/renderer/composer-draft.ts
+  s_02ceb8edc86a4b::t_82d3b37778129c 5
+  s_4323b485eb9edb::t_a5f170bca03533 6-14
+apps/desktop/src/renderer/App.tsx
+  s_02ceb8edc86a4b::t_82d3b37778129c 849,851-852,854,877,998,1197,1202,1254,1285-1286
+  s_4323b485eb9edb::t_a5f170bca03533 31,54,732,850,853
+apps/desktop/dev/composer-prefill-acceptance.js
+  s_4323b485eb9edb::t_ce077cc8eebaa8 67-72,112-122
+  s_02ceb8edc86a4b::t_82d3b37778129c 44,46,55-56,58
+  s_02ceb8edc86a4b::t_54fefe856270a3 66,73-111,165-171
+apps/desktop/src/renderer/session-references.tsx
+  s_02ceb8edc86a4b::t_2c82deeb9ad069 51,219
+apps/desktop/src/renderer/locale-messages.ts
+  s_02ceb8edc86a4b::t_82d3b37778129c 2087,4816-4817
+  s_02ceb8edc86a4b::t_fc1a1c9ee1b30f 2086
+apps/desktop/src/renderer/chat.tsx
+  s_02ceb8edc86a4b::t_2c82deeb9ad069 1003
+  s_02ceb8edc86a4b::t_988f9e579a2d11 970-973,1855-1859,1916-1918,1930-1934
+  s_02ceb8edc86a4b::t_82d3b37778129c 5,776,780,820,823,935-937,942-943,968-969,974-976,1007,1289-1293,1295,1297,1301-1302,1676,1690,1704,1719,1737,1827,1854,1861,1882-1884,1913-1915,1919-1920,2323,3213
+  s_02ceb8edc86a4b::t_9339314421fa1e 1912
+apps/desktop/README.md
+  s_02ceb8edc86a4b::t_7d7312625eb9df 451,462
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "adeffe067c2232ce0360b5c8e1fad1d80bb838df",
+  "prompts": {},
+  "sessions": {
+    "s_02ceb8edc86a4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    },
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

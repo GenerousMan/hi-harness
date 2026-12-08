@@ -1,0 +1,19 @@
+apps/runtime-service/src/launch/managed-harnesses.ts
+  s_62a575439d73ef::t_7fd1215ce8f55e 62-63,288-289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "781f831f20cec93513d30f763e526c65b10ff009",
+  "prompts": {},
+  "sessions": {
+    "s_62a575439d73ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2347e-c40d-7b22-8910-109fce69d3e9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

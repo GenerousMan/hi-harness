@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/App.tsx
+  s_a19010204f06ce::t_b5bf2bedc8d4ee 972-975
+apps/desktop/src/renderer/chat.tsx
+  s_a19010204f06ce::t_b8b54a07253ff3 2846
+apps/desktop/src/renderer/setup-after-harness.tsx
+  s_a19010204f06ce::t_97e04326d5d3ad 110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8ddc296c2715e7c94d5234ecded9cb130cc71d76",
+  "prompts": {},
+  "sessions": {
+    "s_a19010204f06ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a93-1650-77b3-a84a-f99124c26193",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

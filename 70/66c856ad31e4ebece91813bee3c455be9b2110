@@ -1,0 +1,19 @@
+apps/desktop/tests/renderer-localization.unit.test.mjs
+  s_4323b485eb9edb::t_e76e0b37f75c44 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7066c856ad31e4ebece91813bee3c455be9b2110",
+  "prompts": {},
+  "sessions": {
+    "s_4323b485eb9edb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a21bc8-c78b-7d81-b357-b6c0ec9af038",
+        "model": "unknown"
+      },
+      "human_author": "zhangnaiqing <zhangnaiqing@xiaohongshu.com>"
+    }
+  }
+}

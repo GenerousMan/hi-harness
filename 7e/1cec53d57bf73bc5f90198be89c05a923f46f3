@@ -1,0 +1,27 @@
+plugins/channels/composio/tests/project.unit.test.mjs
+  s_a31f7a25780523::t_ee4f014eda9a76 32-38,44-54,58-61,64-72,75
+apps/desktop/src/renderer/account-form.tsx
+  s_a31f7a25780523::t_ec1bda43655dab 178,182,191
+apps/desktop/src/renderer/locale-messages.ts
+  s_a31f7a25780523::t_ec1bda43655dab 24,27,1295,1305,1318,4017,4019,4033,4047
+  s_a31f7a25780523::t_ee4f014eda9a76 1296
+plugins/channels/composio/src/index.ts
+  s_a31f7a25780523::t_6eeb04d863a07f 164-167,173,501
+  s_a31f7a25780523::t_ec1bda43655dab 193-194,204-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7e1cec53d57bf73bc5f90198be89c05a923f46f3",
+  "prompts": {},
+  "sessions": {
+    "s_a31f7a25780523": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f66-ad47-7460-917a-ea176690dfdc",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}

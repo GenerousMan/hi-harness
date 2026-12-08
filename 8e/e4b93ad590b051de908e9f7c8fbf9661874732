@@ -1,0 +1,38 @@
+scripts/build/local-host.mjs
+  s_51f0294afbdffb::t_ef4595cf6acf48 21,23
+scripts/build/runtime.mjs
+  s_51f0294afbdffb::t_ef4595cf6acf48 180
+packages/prompts/README.md
+  s_51f0294afbdffb::t_9517fa8ffb5807 71
+README.zh-CN.md
+  s_51f0294afbdffb::t_9517fa8ffb5807 84-91
+apps/desktop/native-windows/HH.Desktop.Windows/Program.cs
+  s_51f0294afbdffb::t_66b8421b71ebe2 46,65-70,92,100,103
+apps/desktop/src/setup-api.ts
+  s_51f0294afbdffb::t_ef4595cf6acf48 68-71
+apps/desktop/src/renderer/connections.tsx
+  s_51f0294afbdffb::t_ef4595cf6acf48 38,41,46-49
+  s_51f0294afbdffb::t_8b3e9ce52f8be3 50-54
+apps/runtime-service/src/main.ts
+  s_51f0294afbdffb::t_ef4595cf6acf48 4,34-36,38-39
+  s_51f0294afbdffb::t_073b55f4c81aca 153
+  s_51f0294afbdffb::t_ce0dcdfa158413 37
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledRuntime.cs
+  s_51f0294afbdffb::t_66b8421b71ebe2 46,50,53,148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8ee4b93ad590b051de908e9f7c8fbf9661874732",
+  "prompts": {},
+  "sessions": {
+    "s_51f0294afbdffb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f9a-fd91-7bb3-aa70-24306de77ca9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
