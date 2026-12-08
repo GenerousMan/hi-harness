@@ -1,0 +1,71 @@
+apps/desktop/src/renderer/pages/connections/connections.tsx
+  s_36c7c7d658b2ba::t_0caed395109a78 19,27,650,709-713,719-730,732-735,1025-1028,1163-1169
+  s_36c7c7d658b2ba::t_ef1e2ac724bd53 331-334,666,670-676,714-718,1156-1162,1623-1630
+  s_36c7c7d658b2ba::t_2d39758e9f09a8 455-462
+packages/tools/src/source-tools.ts
+  s_36c7c7d658b2ba::t_ef1e2ac724bd53 133
+packages/channel-host/src/api.ts
+  s_36c7c7d658b2ba::t_eb6ccd0da35806 8-9,30
+  s_36c7c7d658b2ba::t_0d97891487df58 31-35,53
+apps/desktop/src/renderer/pages/connections/ingestion.tsx
+  s_36c7c7d658b2ba::t_c53945aed7263e 29,308-309,311-316,608-610,735,740-741,743-755,765-767
+  s_36c7c7d658b2ba::t_3ea23c66330f4c 410,757-764
+  s_36c7c7d658b2ba::t_8f246419cefa4c 33,305,310,317,615-620,731-734,736-739,742,756,768
+  s_36c7c7d658b2ba::t_89fce1ed0960e1 769-770
+apps/desktop/src/renderer/pages/connections/webhook.css
+  s_36c7c7d658b2ba::t_995397fab10985 1-90,104-110
+  s_36c7c7d658b2ba::t_a6c2ca149f3c0e 91-103
+  s_36c7c7d658b2ba::t_edf5da955628a2 111-114
+apps/desktop/src/renderer/pages/chat/activity.ts
+  s_36c7c7d658b2ba::t_c53945aed7263e 61-62,75-76,83
+  s_36c7c7d658b2ba::t_2d39758e9f09a8 63-74
+  s_36c7c7d658b2ba::t_8f246419cefa4c 79-82,84-91
+docs/zh/developers/plugin.md
+  s_36c7c7d658b2ba::t_a6c2ca149f3c0e 49,51
+packages/contracts/src/channel.ts
+  s_36c7c7d658b2ba::t_eb6ccd0da35806 67-78
+  s_36c7c7d658b2ba::t_9371d8ec42e28e 79-85,87,108-109
+tests/channels/channel-applications.integration.test.mjs
+  s_36c7c7d658b2ba::t_ef1e2ac724bd53 116-119,379-385,389-405,409-410,453-457,496-499,521-524
+  s_36c7c7d658b2ba::t_2d39758e9f09a8 386-388,406-408
+  s_36c7c7d658b2ba::t_29af32a55edb49 451-452,458-462,465,467-468,489,494-495,500-503
+  s_36c7c7d658b2ba::t_000df5b7cfc15a 411-412
+apps/desktop/src/renderer/pages/connections/webhook.tsx
+  s_36c7c7d658b2ba::t_ca6024f93df696 1-179
+  s_36c7c7d658b2ba::t_813dd95b55f577 180-263
+packages/gateway/src/routes.ts
+  s_36c7c7d658b2ba::t_eb6ccd0da35806 8-9,373-375
+  s_36c7c7d658b2ba::t_14658f8fa3ac02 376-380,400
+plugins/channels/webhook/src/index.ts
+  s_36c7c7d658b2ba::t_eb6ccd0da35806 27,97
+packages/channel-host/src/host.ts
+  s_36c7c7d658b2ba::t_2d39758e9f09a8 48-52
+  s_36c7c7d658b2ba::t_14f18735aeb9af 3-4,195,201,210,216,324,329,769,786,898,901-903,908-909,1223
+  s_36c7c7d658b2ba::t_5fb64e3585d55f 11,202-205,235-238,361,716,782-785,787,789-796,904-907,1026,1174,1200,1206-1209,1345
+apps/desktop/src/renderer/i18n/locale-messages.ts
+  s_36c7c7d658b2ba::t_eb4624ecf5b576 203-214,3148-3159
+packages/client-sdk/src/chat.ts
+  s_36c7c7d658b2ba::t_eb6ccd0da35806 27-28,458,462,478
+apps/desktop/src/renderer/pages/chat/activity.unit.test.ts
+  s_36c7c7d658b2ba::t_c53945aed7263e 65-76,80-90
+  s_36c7c7d658b2ba::t_2d39758e9f09a8 91-94
+  s_36c7c7d658b2ba::t_8f246419cefa4c 64,77-79,95-97
+docs/developers/plugin.md
+  s_36c7c7d658b2ba::t_a6c2ca149f3c0e 49,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ae8876372c7fcc1de49bd5479df991f42764e758",
+  "prompts": {},
+  "sessions": {
+    "s_36c7c7d658b2ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a253a2-7e7c-75e2-9209-7b029c443718",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
