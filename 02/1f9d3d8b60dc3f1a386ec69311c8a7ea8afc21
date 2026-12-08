@@ -1,0 +1,31 @@
+docs/developers/source-dev.md
+  s_8c04e777c0496b::t_979d6f74799d4b 85-86
+docs/zh/developers/source-dev.md
+  s_8c04e777c0496b::t_979d6f74799d4b 85-86
+tests/desktop/desktop-default-connection.e2e.test.mjs
+  s_8c04e777c0496b::t_eefca7dccf5938 646-659,668,671-674,837-841
+apps/runtime-service/src/install/environment.ts
+  s_8c04e777c0496b::t_d72507c7c4ba20 1-4,24-32,34,36-38,42
+  s_8c04e777c0496b::t_c411e80e87579c 33,39-41
+  s_8c04e777c0496b::t_2cbd4676a22f9e 35
+  s_8c04e777c0496b::t_f4de6a1f95f487 43
+apps/runtime-service/src/harnesses.ts
+  s_8c04e777c0496b::t_5b60087c66c4c8 12,94-98,102,253,255-263,269
+  s_8c04e777c0496b::t_f89744d22d417c 254
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "021f9d3d8b60dc3f1a386ec69311c8a7ea8afc21",
+  "prompts": {},
+  "sessions": {
+    "s_8c04e777c0496b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255a6-3e9d-75c3-9f56-21630d83c22a",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
