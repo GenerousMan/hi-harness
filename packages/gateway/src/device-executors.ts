@@ -9,7 +9,7 @@ import {
 import type { PluginDeviceClient } from '@hi-harness/plugin-sdk';
 import { WebSocket } from 'ws';
 import type { GatewayDependencies, GatewayOptions } from './api.js';
-import { authenticated } from './http.js';
+import { sessionHash } from './http.js';
 
 type Payload = Record<string, JsonValue>;
 type Registration = {
@@ -22,6 +22,7 @@ type Registration = {
 interface Endpoint {
   context: RequestContext;
   adapter: string;
+  session: string;
   grantId?: string;
   owner?: AbortSignal;
   releasing?: Promise<void>;
@@ -57,6 +58,11 @@ export function createDeviceExecutors() {
       }
       active.set(endpoint.info.id, endpoint);
       return () => active.delete(endpoint.info.id);
+    },
+    logout(session: string) {
+      for (const endpoint of active.values()) {
+        if (endpoint.session === session) endpoint.close();
+      }
     },
     revoke(owner: AccountScope, deviceId: string) {
       for (const device of active.values()) {
@@ -130,6 +136,7 @@ function registration(frame: Payload): frame is Payload & Registration {
     !!frame.token &&
     frame.token.length <= 8192 &&
     typeof frame.agentId === 'string' &&
+    /^[A-Za-z0-9_.:-]{1,160}$/.test(frame.agentId) &&
     typeof frame.adapter === 'string' &&
     /^[a-z][a-z0-9-]{0,63}$/.test(frame.adapter) &&
     typeof frame.platform === 'string' &&
@@ -145,9 +152,9 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
   const clients = new Set<WebSocket>();
   const direct = options.surface === 'direct_access';
   async function identity(frame: Registration) {
-    if (!deps.sessionDevice) return unavailable();
+    if (!deps.authenticateExecutor) return unavailable();
     const { token, agentId, platform } = frame;
-    const device = await deps.sessionDevice(token);
+    const { context, device } = await deps.authenticateExecutor(token, agentId);
     if (direct) {
       if (
         device?.grantSource !== 'pairing' ||
@@ -155,7 +162,7 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
       )
         return unavailable();
     } else if (device || platform !== 'macos') return unavailable();
-    const context = await authenticated(deps, token, undefined, agentId);
+    if (context.scope.agentId !== agentId) return unavailable();
     if (context.delegationRef !== undefined || context.principalId !== context.scope.accountId)
       return unavailable();
     return { context, device };
@@ -173,7 +180,12 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
         pending?.finish();
         ws.terminate();
       };
-      const deadline = setTimeout(close, 5000);
+      const reject = () => {
+        unregister?.();
+        pending?.finish();
+        ws.close(1008);
+      };
+      const deadline = setTimeout(reject, 5000);
       const heartbeat = setInterval(() => {
         if (!alive) return close();
         alive = false;
@@ -220,7 +232,7 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
           if ((await authorized()) && current === pending) current.finish(frame.result as Payload);
           return;
         }
-        if (registering || !registration(frame)) return close();
+        if (registering || !registration(frame)) return reject();
         registering = true;
         const { context, device } = await identity(frame);
         if (ws.readyState !== WebSocket.OPEN) return;
@@ -236,11 +248,12 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
           } catch {
             // Credentials may have expired or been revoked since the handshake.
           }
-          close();
+          reject();
           return false;
         };
         unregister = deps.deviceExecutors!.register({
           context,
+          session: sessionHash(frame.token),
           adapter: frame.adapter,
           ...(device && { grantId: device.deviceId }),
           info: {
@@ -249,7 +262,7 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
             platform: frame.platform,
           },
           authorized,
-          close,
+          close: reject,
           async call(action, signal) {
             const id = randomUUID();
             const message = JSON.stringify({ version: 1, id, action });
@@ -288,7 +301,7 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
         if (binary || (!unregister && raw.toString().length > 16384)) return close();
         void Promise.resolve()
           .then(() => receive(JSON.parse(raw.toString())))
-          .catch(close);
+          .catch(reject);
       });
     },
     async close() {

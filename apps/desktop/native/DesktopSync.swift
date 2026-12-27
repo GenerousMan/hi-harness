@@ -11,10 +11,9 @@ final class LocalTransport: NSObject, URLSessionTaskDelegate, @unchecked Sendabl
     private var id: String?
     private var socket: URLSessionWebSocketTask?
     private var reader: Task<Void, Never>?
-    private var closeDevice: (() -> Void)?
     init(session: URLSession) { self.session = session }
 
-    func open(id: String, url: URL, token: String, agentId: String?, cursor: String?, onReady: (() -> (() -> Void)?)? = nil, emit: @escaping ([String: Any]) async throws -> Void) {
+    func open(id: String, url: URL, token: String, agentId: String?, cursor: String?, emit: @escaping ([String: Any]) async throws -> Void) {
         close()
         self.id = id
         let current = session.webSocketTask(with: url)
@@ -28,10 +27,9 @@ final class LocalTransport: NSObject, URLSessionTaskDelegate, @unchecked Sendabl
                 if let cursor { auth["cursor"] = cursor }
                 let data = try JSONSerialization.data(withJSONObject: auth)
                 try await current.send(.string(String(decoding: data, as: UTF8.self)))
-                var ready = false
                 while !Task.isCancelled {
                     let message = try await current.receive()
-                    guard self?.socket === current, !Task.isCancelled else { return }
+                    guard self?.id == id, !Task.isCancelled else { return }
                     let bytes: Data
                     switch message {
                     case .string(let text): bytes = Data(text.utf8)
@@ -39,18 +37,13 @@ final class LocalTransport: NSObject, URLSessionTaskDelegate, @unchecked Sendabl
                     @unknown default: throw URLError(.cannotParseResponse)
                     }
                     let event = try JSONSerialization.jsonObject(with: bytes)
-                    if !ready, let frame = event as? [String: Any], frame["type"] as? String == "ready",
-                       frame["protocolVersion"] as? Int == 1, frame["agentId"] as? String == agentId {
-                        ready = true
-                        self?.closeDevice = onReady?()
-                    }
                     try await emit(["id": id, "type": "message", "event": event])
                 }
             } catch {
-                guard self?.socket === current, !Task.isCancelled else { return }
+                guard self?.id == id, !Task.isCancelled else { return }
                 // No transport error details, URLs or credentials are exposed to the page.
-                self?.close(id: id)
                 try? await emit(["id": id, "type": "close"])
+                self?.close(id: id)
             }
         }
     }
@@ -61,7 +54,6 @@ final class LocalTransport: NSObject, URLSessionTaskDelegate, @unchecked Sendabl
     func close(id: String? = nil) {
         if let id, self.id != id { return }
         self.id = nil
-        closeDevice?(); closeDevice = nil
         reader?.cancel(); reader = nil
         socket?.cancel(with: .goingAway, reason: nil); socket = nil
     }

@@ -30,6 +30,23 @@ Scan, select a QR image, paste or open a `hhpair://` link. Hub and Direct E2EE a
 
 扫码、相册、粘贴和深链均使用 `hhpair://`。Hub 和自部署直连也支持带 `#/pair?d=…` 片段的 HTTPS 链接。Hub 使用中继，直连使用 HTTPS，邀请带公钥指纹时必须校验。原生 Direct TLS 仍独立校验 CA 或公钥指纹。需重新构建原生客户端以更新系统链接注册。
 
+### Android computer use / Android 设备操作
+
+The optional Android 14+ sideload build includes an accessibility service for the `hi-cua` adapter. The standard build keeps its existing minimum SDK and omits the service. From `apps/mobile`, build the APK with the Android SDK and JDK installed.
+
+可选的 Android 14+ 侧载包为 `hi-cua` 适配器提供无障碍服务。常规包沿用原有的最低系统版本，不包含该服务。安装 Android SDK 和 JDK 后，在 `apps/mobile` 目录构建。
+
+```sh
+pnpm build
+pnpm exec expo prebuild --platform android --no-install
+cd android
+NODE_ENV=production ./gradlew -PhhComputerUse=true -Pandroid.minSdkVersion=34 :app:assembleRelease
+```
+
+Pair with the Runtime, then enable hi harness in Android Accessibility settings. While the device is unlocked, the paired agent can open apps and operate the foreground window even when hi harness is in the background. Lock the device, sign out, or disable the service to disconnect. Password sessions cannot register a device executor.
+
+配对登录后，在 Android 系统无障碍设置中启用小嗨。设备解锁时，当前助手可以打开应用、查看和操作前台窗口，小嗨本身可在后台运行。锁屏、退出登录或关闭无障碍服务即可断开。密码登录不启用设备操作。
+
 ### Sign-in and saved connections / 登录与已保存的连接
 
 Scan a Direct or Hub invitation to sign in without a password. In the portrait viewfinder, swipe up to zoom in, swipe down to zoom out, and double-tap to reset. On iOS the scanner prefers the rear standard wide camera when available. Photos and Paste link use the same invitation. Manual Direct sign-in requires a Runtime that supports an HTTPS address, account and password. A failed connection or expired session offers a new scan. Back or Cancel returns to sign-in and stops retries while retaining saved entries.

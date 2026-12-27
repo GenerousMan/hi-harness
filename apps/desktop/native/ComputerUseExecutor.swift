@@ -146,12 +146,14 @@ struct ComputerUseAction {
         cursor.close()
     }
 
-    func close() {
+    func cancel() {
         closed = true
         clearTarget()
-        processes.removeAll()
-        driver?.close()
-        driver = nil
+        driver?.cancel()
+    }
+
+    func shutdown() async throws {
+        try await driver?.shutdown()
     }
 
     func execute(_ action: [String: Any]) async throws -> [String: Any] {

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { attachAndroidExecutor } from '../dist/session/android-executor.js';
 import assert from 'node:assert/strict';
 import {
   createAuthenticatedTransportWithNative,
@@ -244,8 +245,8 @@ test('Direct E2EE applies the same trust to native RPC and unwrapped sync frames
   }
 });
 
-test('only scoped TLS logins attach the optional Android executor, and cleanup drops the login', () => {
-  const { nativeModule } = createMockNative();
+test('a paired Android executor follows the system service and uses the scoped TLS socket', async (t) => {
+  const { nativeModule, calls, emit } = createMockNative();
   const config = {
     baseUrl: 'https://runtime.example:8443/',
     token: 'test-session',
@@ -254,34 +255,86 @@ test('only scoped TLS logins attach the optional Android executor, and cleanup d
   };
   const create = (options = {}) =>
     createAuthenticatedTransportWithNative(nativeModule, { ...config, ...options });
-  assert.equal(create().attachDeviceExecutor('pairing'), undefined);
-  const updates = [];
-  nativeModule.setDeviceExecutor = (login) => updates.push(login);
-  assert.equal(create().attachDeviceExecutor('password'), undefined);
-  assert.equal(create().attachDeviceExecutor(undefined), undefined);
-  assert.equal(create({ agentId: undefined }).attachDeviceExecutor('pairing'), undefined);
+  assert.equal(attachAndroidExecutor(create(), 'pairing', 'Phone'), undefined);
+  let change;
+  let reset = false;
+  const executor = {
+    isAvailable: () => false,
+    addListener(event, listener) {
+      change = listener;
+      return {
+        remove() {
+          change = undefined;
+        },
+      };
+    },
+    async execute(action) {
+      assert.deepEqual(JSON.parse(action), { type: 'apps' });
+      return JSON.stringify({ ok: true, apps: [] });
+    },
+    reset() {
+      reset = true;
+    },
+  };
+  const previous = globalThis.expo;
+  globalThis.expo = { modules: { HhComputerUse: executor } };
+  t.after(() => {
+    globalThis.expo = previous;
+  });
+  assert.equal(attachAndroidExecutor(create(), 'password', 'Phone'), undefined);
+  assert.equal(attachAndroidExecutor(create(), undefined, 'Phone'), undefined);
+  assert.equal(create({ agentId: undefined }).openExecutor, undefined);
   assert.equal(
-    create({ baseUrl: 'http://127.0.0.1', allowInsecureLoopbackHttp: true }).attachDeviceExecutor(
-      'pairing',
-    ),
+    create({ baseUrl: 'http://127.0.0.1', allowInsecureLoopbackHttp: true }).openExecutor,
     undefined,
   );
-  assert.deepEqual(updates, []);
-  const stop = create().attachDeviceExecutor('pairing');
-  assert.deepEqual(updates, [
-    {
-      origin: 'https://runtime.example:8443',
-      token: config.token,
-      agentId: config.agentId,
-      trustMode: 'pin',
-      pinnedFingerprint: VALID_PIN,
-    },
-  ]);
+  const stop = attachAndroidExecutor(create(), 'pairing', 'Phone');
+  assert.equal(calls.openedSockets.length, 0);
+  change({ available: true });
+  const { socketId, url, trustMode, pinnedFingerprint } = calls.openedSockets[0];
+  assert.equal(url, 'wss://runtime.example:8443/v1/devices/executor');
+  assert.equal(trustMode, 'pin');
+  assert.equal(pinnedFingerprint, VALID_PIN);
+  emit('onSocketOpen', { socketId });
+  assert.deepEqual(JSON.parse(calls.sentFrames[0].text), {
+    version: 1,
+    type: 'auth',
+    token: config.token,
+    agentId: config.agentId,
+    adapter: 'hi-cua',
+    platform: 'android',
+    name: 'Phone',
+  });
+  const receive = (frame) => emit('onSocketMessage', { socketId, data: JSON.stringify(frame) });
+  receive({ version: 1, type: 'ready' });
+  const id = '7577d787-5d86-4ea6-a581-60d54218ba16';
+  receive({ version: 1, id, action: { type: 'apps' } });
+  await new Promise(setImmediate);
+  assert.deepEqual(JSON.parse(calls.sentFrames[1].text), {
+    version: 1,
+    id,
+    result: { ok: true, apps: [] },
+  });
+  change({ available: false });
+  assert.equal(reset, true);
+  assert.equal(calls.closedSockets[0].socketId, socketId);
   stop();
-  assert.equal(updates.at(-1), null);
-  const end = create({ trust: { trustMode: 'ca' } }).attachDeviceExecutor('pairing');
-  assert.equal(updates.at(-1).trustMode, 'ca');
-  assert.equal(Object.hasOwn(updates.at(-1), 'pinnedFingerprint'), false);
-  end();
-  assert.equal(updates.at(-1), null);
+  assert.equal(change, undefined);
+
+  const stopCa = attachAndroidExecutor(create({ trust: { trustMode: 'ca' } }), 'pairing', 'Phone');
+  change({ available: true });
+  assert.equal(calls.openedSockets[1].trustMode, 'ca');
+  assert.equal(Object.hasOwn(calls.openedSockets[1], 'pinnedFingerprint'), false);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  emit('onSocketClose', { socketId: calls.openedSockets[1].socketId, code: 1006 });
+  t.mock.timers.tick(1000);
+  assert.equal(calls.openedSockets.length, 3);
+  emit('onSocketClose', { socketId: calls.openedSockets[2].socketId, code: 1008 });
+  t.mock.timers.tick(60_000);
+  assert.equal(calls.openedSockets.length, 3);
+  change({ available: false });
+  change({ available: true });
+  assert.equal(calls.openedSockets.length, 4);
+  stopCa();
+  assert.equal(calls.closedSockets.length, 2);
 });

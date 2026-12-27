@@ -720,6 +720,12 @@ async function startWithProvider(
   }
   // Keep the authenticated session kind on the request, never in the wire identity.
   const historySession = Symbol('historySession');
+  async function resolveExecutor(
+    { account, device }: Awaited<ReturnType<typeof authenticateAccountDetailed>>,
+    agentId: string,
+  ) {
+    return { context: await agents.resolve(account, agentId), device };
+  }
   const authenticateResolved = async (
     {
       account,
@@ -3032,7 +3038,11 @@ async function startWithProvider(
     const voiceCalls = nativeRuntime?.voiceCalls ?? standaloneVoiceCalls!;
     const scheduleService = processing?.scheduler;
     const baseGatewayDeps: import('@hi-harness/gateway').GatewayDependencies = {
-      ...(!dependencies.authenticate && { deviceExecutors }),
+      ...(!dependencies.authenticate && {
+        deviceExecutors,
+        authenticateExecutor: async (token: string, agentId: string) =>
+          resolveExecutor(await authenticateAccountDetailed(token), agentId),
+      }),
       ...(config.gateway.tls ? { iosPush } : {}),
       testDevicePush: iosPush.test,
       ...(dependencies.storageControlToken && storageController
@@ -3345,6 +3355,12 @@ async function startWithProvider(
         return {
           ...directDeps,
           iosPush,
+          async authenticateExecutor(token: string, agentId: string) {
+            const session = await (verifiedKeySession
+              ? verifiedKeySession(token)
+              : accounts.authenticateSession(token));
+            return resolveExecutor(await verifyAccountSession(session), agentId);
+          },
           async authenticate(token: string, agentId?: string) {
             const session = await (verifiedKeySession
               ? verifiedKeySession(token)

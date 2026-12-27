@@ -138,9 +138,10 @@ export function serveDevice(socket, { token, agentId }, executor, controller, on
           return;
         }
         const { id, action } = request.parse(frame);
-        if (pending || seen.size >= 4096 || seen.has(id)) return fail('request_sequence_error');
+        if (pending || seen.has(id)) return fail('request_sequence_error');
         const current = { id, abort: new AbortController() };
         pending = current;
+        if (seen.size === 4096) seen.delete(seen.values().next().value);
         seen.add(id);
         const result = await executor.execute(action, current.abort.signal);
         if (!signal.aborted && pending === current) {

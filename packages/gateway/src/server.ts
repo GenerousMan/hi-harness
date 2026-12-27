@@ -275,11 +275,11 @@ async function startListener(
   }
   // Keep large device responses off the sync socket. The encrypted relay has its own protocol.
   const executors =
-    !encryptedTransport &&
     dependencies?.deviceExecutors &&
     (isDirectAccess ||
-      (!options.publicUrl && (options.host === '127.0.0.1' || options.host === '::1')))
-      ? deviceListener(dependencies, options)
+      (!options.publicUrl &&
+        (options.host === 'localhost' || options.host === '127.0.0.1' || options.host === '::1')))
+      ? deviceListener(dependencies, { ...options, surface })
       : undefined;
   @WebSocketGateway({
     path: '/v1/devices/executor',

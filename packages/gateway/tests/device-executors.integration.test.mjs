@@ -43,7 +43,12 @@ async function setup(t) {
       if (!valid || !['local', 'paired'].includes(token)) throw new Error('invalid');
       return owner;
     },
-    sessionDevice: async (token) => (token === 'paired' ? paired : null),
+    authenticateExecutor: async (token) => {
+      return {
+        context: await deps.authenticate(token),
+        device: token === 'paired' ? paired : null,
+      };
+    },
   };
   const options = { host: '127.0.0.1', port: 0 };
   const local = await startGateway(options, deps);
@@ -153,8 +158,10 @@ test('cancellation cannot redirect a late response to another call, replacement 
   assert.equal(last.action.type, 'third');
   response(ws, last.id);
   assert.deepEqual(await third, { ok: true });
+  const closed = once(ws, 'close');
   const replacement = await connect();
   await next(replacement);
+  assert.equal((await closed)[0], 1008);
   await assert.rejects(fresh.invoke(id, {}));
   const [newDevice] = await fresh.list();
   assert.notEqual(newDevice.id, id);

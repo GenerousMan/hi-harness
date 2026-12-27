@@ -70,7 +70,9 @@ export default {
 
 ### 声明 Runtime 兼容范围
 
-`hhPlugin.runtimeApi` 接受 npm SemVer 范围，当前 Runtime 插件 API 版本为 `1.1.0`。根据插件调用的宿主 API 填写。桌面版本、npm SDK 版本和插件自身版本分别维护。旧包省略此字段可沿用已有行为。
+`hhPlugin.runtimeApi` 接受 npm SemVer 范围，当前 Runtime 插件 API 版本为 `1.2.0`。根据插件调用的宿主 API 填写。桌面版本、npm SDK 版本和插件自身版本分别维护。旧包省略此字段可沿用已有行为。
+
+使用设备执行器的插件声明 Runtime API `^1.2.0`，并在包权限和清单能力中加入 `devices:invoke`。在插件激活期间，`context.devices?.list()` 仅返回当前账号和助手下、适配器名与插件 ID 一致的在线设备。将返回的临时 ID 传给 `context.devices.invoke(id, action, signal)`。重连后重新获取 ID。操作超时后先观察结果，避免重复执行。
 
 从 registry 安装或更新时，Runtime 在下载压缩包前检查版本元数据，并在导入 JavaScript 前复核包内声明。候选版本不兼容时，保留已装版本、配置和启停状态；首次安装则不会注册插件。`hh update --check` 返回 `incompatible_runtime`，附带要求的范围和当前宿主 API 版本。格式无效的范围也会被拒绝。
 

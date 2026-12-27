@@ -58,24 +58,15 @@ private final class ComputerUseCompletion {
         }
     }
 
-    func close() {
-        guard !closed else { return }
+    func cancel() {
         closed = true
         if let operation { api.operation_cancel(operation) }
-        else { shutdown() }
     }
 
-    private func shutdown() {
-        Task {
-            defer { api.destroy(&handle) }
-            // Drain on the SDK executor even if the connection owner has gone away.
-            do {
-                _ = try await submit { callback, context, operation, error in
-                    api.shutdown(handle, callback, context, &operation, &error)
-                }
-            } catch {
-                NSLog("Cua Driver shutdown failed")
-            }
+    func shutdown() async throws {
+        defer { api.destroy(&handle) }
+        _ = try await submit { callback, context, operation, error in
+            api.shutdown(handle, callback, context, &operation, &error)
         }
     }
 
@@ -101,7 +92,6 @@ private final class ComputerUseCompletion {
         guard !closed, operation == nil else { throw ComputerUseError("driver_unavailable") }
         try Task.checkCancellation()
         let input = try JSONSerialization.data(withJSONObject: arguments)
-        defer { if closed { shutdown() } }
         let bytes = try await submit { callback, context, operation, error in
             let name = tool.rawValue
             return name.utf8CString.withUnsafeBytes { key in

@@ -316,30 +316,24 @@ export function createPluginHost(deps: PluginHostDependencies): PluginHost {
         ? entry.trial.transaction(operation)
         : host.wrapStorage(deps.storage).transaction(context, operation);
     }
-    const devices = manifest.capabilities?.includes('devices:invoke')
-      ? deps.devices?.(entry.context, manifest.id, generation.signal)
-      : undefined;
-    function authorizeDevice() {
+    const openDevices = deps.devices;
+    let client: import('./api.js').PluginDeviceClient | undefined;
+    function devices() {
       granted('devices:invoke');
       const context = caller(entry);
       if (context.delegationRef !== undefined || context.principalId !== context.scope.accountId)
         throw new ApplicationError('forbidden', 'Device calls require the account owner');
+      return (client ??= openDevices!(context, manifest.id, generation.signal));
     }
     const api: PluginHostContext = {
-      ...(devices && {
-        devices: {
-          list: () =>
-            tracked(entry, () => {
-              authorizeDevice();
-              return devices.list();
-            }),
-          invoke: (id, action, signal) =>
-            tracked(entry, () => {
-              authorizeDevice();
-              return devices.invoke(id, action, signal);
-            }),
-        },
-      }),
+      ...(openDevices &&
+        manifest.capabilities?.includes('devices:invoke') && {
+          devices: {
+            list: () => tracked(entry, () => devices().list()),
+            invoke: (id, action, signal) =>
+              tracked(entry, () => devices().invoke(id, action, signal)),
+          },
+        }),
       resources: activationResources(
         entry.cleanups,
         generation.signal,

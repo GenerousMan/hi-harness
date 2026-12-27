@@ -1,4 +1,4 @@
-package com.hiharness.directtls
+package com.hiharness.computeruse
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
@@ -27,6 +27,9 @@ import kotlin.coroutines.resumeWithException
 private class ActionFailure(val code: String) : Exception(code)
 private fun fail(code: String): Nothing = throw ActionFailure(code)
 private fun ok() = JSONObject().put("ok", true)
+
+private fun JSONObject.string(key: String, limit: Int): String =
+  (get(key) as String).also { require(it.isNotBlank() && it.length <= limit) }
 
 internal fun coordinate(value: Any, size: Int): Int {
   val number = (value as Number).toDouble()

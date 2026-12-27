@@ -13,7 +13,7 @@ import { computerUseHeader, computerUseSources } from '../../scripts/build/macos
 const desktop = createRequire(new URL('../../apps/desktop/package.json', import.meta.url));
 const { WebSocketServer } = desktop('ws');
 test(
-  'macOS scopes the executor to its sync connection and handles release without device input',
+  'macOS recovers its executor after a disconnect and releases the turn without device input',
   { skip: process.platform !== 'darwin', timeout: 60_000 },
   async (t) => {
     const directory = await mkdtemp(join(tmpdir(), 'hh-device-test-'));
@@ -44,7 +44,11 @@ test(
       server.close();
     });
     await once(server, 'listening');
-    let sync;
+    const check = exec(binary, ['http://127.0.0.1:' + server.address().port], {
+      signal: t.signal,
+      env: { ...process.env, HH_CUA_APPS: 'org.example.Card=12' },
+    });
+    let registrations = 0;
     const actions = [
       { type: 'status', prompt: true },
       { type: 'release' },
@@ -58,29 +62,24 @@ test(
       let id;
       ws.on('message', (raw) => {
         const frame = JSON.parse(raw.toString());
-        if (request.url === '/v1/sync') {
-          sync = ws;
-          send({ type: 'ready', protocolVersion: 1, agentId: frame.agentId });
-          return;
-        }
         assert.equal(request.url, '/v1/devices/executor');
         if (!id) {
+          registrations++;
           auth = frame;
           send({ version: 1, type: 'ready' });
         } else {
           assert.equal(frame.id, id);
           results.push(frame.result);
+          if (results.length === 1) return ws.terminate();
         }
         const action = actions.shift();
-        if (!action) return sync.send(JSON.stringify({ type: 'done' }));
+        if (!action) return check.child.stdin.end();
         id = randomUUID();
         send({ version: 1, id, action });
       });
     });
-    await exec(binary, ['ws://127.0.0.1:' + server.address().port + '/v1/sync'], {
-      signal: t.signal,
-      env: { ...process.env, HH_CUA_APPS: 'org.example.Card=12' },
-    });
+    await check;
+    assert.equal(registrations, 2);
     assert.deepEqual(auth, {
       type: 'auth',
       version: 1,

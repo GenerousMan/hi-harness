@@ -70,7 +70,9 @@ When you edit settings or enable or disable an npm plugin or a local trial, the 
 
 ### Runtime compatibility
 
-`hhPlugin.runtimeApi` is an optional npm SemVer range. The current Runtime plugin API is `1.1.0`. Choose the range for the host APIs your plugin uses. The desktop release, npm SDK version and plugin's own version are independent. Packages that omit the field keep their existing behavior.
+`hhPlugin.runtimeApi` is an optional npm SemVer range. The current Runtime plugin API is `1.2.0`. Choose the range for the host APIs your plugin uses. The desktop release, npm SDK version and plugin's own version are independent. Packages that omit the field keep their existing behavior.
+
+Plugins that call device executors require Runtime API `^1.2.0` and `devices:invoke` in both package permissions and manifest capabilities. During activation, `context.devices?.list()` lists online devices for this account and agent whose adapter matches the plugin ID. Pass the returned ID to `context.devices.invoke(id, action, signal)`. Rediscover IDs after reconnecting. Observe the outcome after a timeout before repeating an action.
 
 For registry installs and updates the Runtime checks the release metadata before downloading the archive, then checks the installed package before importing its JavaScript. An incompatible candidate leaves the installed version, configuration and enablement in place. An incompatible first install leaves the plugin uninstalled. `hh update --check` reports `incompatible_runtime` with the required range and the host API version. An invalid range is rejected.
 

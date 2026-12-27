@@ -1,0 +1,49 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.hiharness'
+version = '1.0.0'
+
+def enableComputerUse = providers.gradleProperty('hhComputerUse').orNull == 'true'
+
+android {
+  namespace "com.hiharness.computeruse"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+// Restricted to explicit sideload builds. Play builds must not include this service.
+if (enableComputerUse) {
+  if (rootProject.ext.minSdkVersion < 34) {
+    throw new GradleException('Computer use requires -Pandroid.minSdkVersion=34 for window capture')
+  }
+  android.sourceSets {
+    main {
+      java.srcDir 'src/computerUse/java'
+      manifest.srcFile 'src/computerUse/AndroidManifest.xml'
+      res.srcDir 'src/computerUse/res'
+    }
+    test.java.srcDir 'src/computerUseTest/java'
+  }
+  repositories {
+    exclusiveContent {
+      forRepository { maven { url = uri('https://jitpack.io') } }
+      filter { includeGroup('com.github.stixez.droid-mcp') }
+    }
+  }
+  dependencies {
+    ['core', 'accessibility'].each { part ->
+      implementation("com.github.stixez.droid-mcp:droid-mcp-${part}:0.10.1") {
+        exclude group: 'io.ktor'
+      }
+    }
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    testImplementation 'junit:junit:4.13.2'
+  }
+} else {
+  android.sourceSets.main.java.srcDir 'src/disabled/java'
+}
