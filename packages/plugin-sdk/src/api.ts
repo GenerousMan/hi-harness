@@ -139,7 +139,18 @@ export interface PluginNotifications {
   conversation: import('@hi-harness/contracts').ConversationChange;
   event: Event;
 }
+export interface PluginDeviceClient {
+  /** Only active connections for this assistant and the calling plugin. IDs expire on disconnect. */
+  list(): Promise<readonly { id: string; name: string; platform: string }[]>;
+  invoke(
+    id: string,
+    action: Record<string, JsonValue>,
+    signal?: AbortSignal,
+  ): Promise<Record<string, JsonValue>>;
+}
+
 export interface PluginHostContext {
+  readonly devices?: PluginDeviceClient;
   hooks: {
     /** Receive committed records only. Errors cannot change the original transaction. */
     on<K extends keyof PluginNotifications>(

@@ -11,7 +11,7 @@ import {
 import { AppState, Platform, type AppStateStatus } from 'react-native';
 import { modelName } from 'expo-device';
 import NetInfo from '@react-native-community/netinfo';
-import type { AgentView } from '@hi-harness/contracts';
+import type { AgentView, DeviceGrantSource } from '@hi-harness/contracts';
 import {
   GatewayClientError,
   createDeviceClient,
@@ -88,6 +88,7 @@ export type ConnectionPhase =
 export interface ActiveSessionContext {
   readonly profile: SavedRuntimeProfile;
   readonly token?: string;
+  readonly grantSource?: DeviceGrantSource;
   readonly agentId: string;
   readonly agents: readonly AgentView[];
   readonly transport: MobileAuthenticatedTransport;
@@ -307,6 +308,11 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
     },
     [session?.transport],
   );
+  useEffect(() => {
+    if (phase === 'connected' && isNetworkOnline && !isOfflineBrowsing)
+      return session?.transport.attachDeviceExecutor?.(session.grantSource);
+  }, [phase, isNetworkOnline, isOfflineBrowsing, session?.transport, session?.grantSource]);
+
   const reloadProfiles = useCallback(() => {
     const all = listSavedLogins();
     setProfiles(all);
@@ -443,6 +449,7 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
 
       setSession({
         profile: updatedProfile,
+        ...(sessionInfo.device ? { grantSource: sessionInfo.device.grantSource } : {}),
         ...(typeof credential === 'string' ? { token: credential } : {}),
         agentId: resolvedAgentId,
         agents,

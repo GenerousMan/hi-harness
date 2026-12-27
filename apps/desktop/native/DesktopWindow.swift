@@ -1402,7 +1402,15 @@ private final class DesktopTitlebarDragView: NSView {
             var url = URLComponents(url: CollectorApp.request(config, "/v1/sync").url!, resolvingAgainstBaseURL: false)!
             url.scheme = url.scheme == "https" ? "wss" : "ws"
             guard let selected = try identity.current() else { throw BridgeError(code: "unauthenticated") }
-            sync.open(id: id, url: url.url!, token: selected.token, agentId: selected.agentId, cursor: cursor) { [weak self] event in
+            let revision = identity.revision, syncURL = url.url!
+            sync.open(id: id, url: syncURL, token: selected.token, agentId: selected.agentId, cursor: cursor, onReady: { [weak self] in
+                guard let self, self.identity.revision == revision, ComputerUseConnection.installed else { return nil }
+                let channel = ComputerUseConnection(session: self.transport.session)
+                let paired = self.config.deviceId != "client" && self.config.connectionId != "client" && selected.token == self.config.token
+                channel.open(syncURL: syncURL, token: selected.token, agentId: selected.agentId, paired: paired,
+                             isCurrent: { [weak self] in self?.identity.revision == revision })
+                return { channel.close() }
+            }) { [weak self] event in
                 guard let self, let web = self.webView, self.location.allows(web.url) else { throw BridgeError(code: "unavailable") }
                 try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
                     web.callAsyncJavaScript("window.dispatchEvent(new CustomEvent('hh-chat-sync', {detail: event}));", arguments: ["event": event], in: nil, in: .page) { result in

@@ -96,6 +96,7 @@ private fun buildIsolatedClient(trustMode: String, pinnedFingerprint: String?): 
 }
 
 class HhDirectTlsModule : Module() {
+  private val executorOwner = Any()
   private val trustClients = ConcurrentHashMap<String, OkHttpClient>()
   private val activeCalls = ConcurrentHashMap<String, Call>()
   private val activeSockets = ConcurrentHashMap<String, WebSocket>()
@@ -381,7 +382,21 @@ class HhDirectTlsModule : Module() {
       activeSockets.remove(socketId)?.close(code ?: 1000, reason ?: "")
     }
 
+    if (BuildConfig.COMPUTER_USE_ENABLED) {
+      Function("setDeviceExecutor") { options: Map<String, Any?>? ->
+        DeviceExecutorBinding.update(executorOwner, options?.let {
+          ExecutorLogin(
+            getClient(it["trustMode"] as String, it["pinnedFingerprint"] as? String),
+            it["origin"] as String,
+            it["token"] as String,
+            it["agentId"] as String,
+          )
+        })
+      }
+    }
+
     Function("clearTrustSessions") {
+      if (BuildConfig.COMPUTER_USE_ENABLED) DeviceExecutorBinding.update(executorOwner, null)
       activeCalls.values.forEach { it.cancel() }
       activeCalls.clear()
       activeSockets.values.forEach { it.close(1000, "Session cleared") }
@@ -394,6 +409,7 @@ class HhDirectTlsModule : Module() {
     }
 
     OnDestroy {
+      if (BuildConfig.COMPUTER_USE_ENABLED) DeviceExecutorBinding.update(executorOwner, null)
       activeCalls.values.forEach { it.cancel() }
       activeCalls.clear()
       activeSockets.values.forEach { it.close(1000, "Module destroyed") }

@@ -3,7 +3,11 @@ import {
   type Frame,
   type WireChannel,
 } from '@hi-harness/secure-transport/client';
-import type { DirectAccessTrustMode, SyncServerMessage } from '@hi-harness/contracts';
+import type {
+  DeviceGrantSource,
+  DirectAccessTrustMode,
+  SyncServerMessage,
+} from '@hi-harness/contracts';
 import {
   createGatewayClient,
   createSyncConnection,
@@ -80,6 +84,15 @@ export interface NativeDirectTlsModule {
   openSocket(options: NativeTlsSocketOpenOptions): Promise<boolean>;
   sendSocket(socketId: string, text: string): Promise<boolean>;
   closeSocket(socketId: string, code?: number | null, reason?: string | null): void;
+  setDeviceExecutor?(
+    login: {
+      origin: string;
+      token: string;
+      agentId: string;
+      trustMode: DirectAccessTrustMode;
+      pinnedFingerprint?: string;
+    } | null,
+  ): void;
   clearTrustSessions(): void;
   addListener(
     eventName: 'onSocketOpen' | 'onSocketMessage' | 'onSocketError' | 'onSocketClose',
@@ -560,6 +573,7 @@ export interface MobileAuthenticatedTransport extends ChatTransport {
   readonly baseUrl: string;
   readonly transportKind: 'direct' | 'hub' | 'direct-e2ee';
   readonly trust?: DirectTlsTrust;
+  attachDeviceExecutor?(source?: DeviceGrantSource): (() => void) | undefined;
   close?(): void;
   readonly gateway: GatewayClient;
   readonly fetch: typeof fetch;
@@ -683,6 +697,25 @@ export function createAuthenticatedTransportWithNative(
     baseUrl: origin,
     transportKind: 'direct',
     trust: config.trust,
+    attachDeviceExecutor(source) {
+      if (
+        source !== 'pairing' ||
+        !config.agentId ||
+        !origin.startsWith('https://') ||
+        !nativeModule.setDeviceExecutor
+      )
+        return;
+      nativeModule.setDeviceExecutor({
+        origin,
+        token: config.token,
+        agentId: config.agentId,
+        trustMode: config.trust.trustMode,
+        ...(config.trust.trustMode === 'pin'
+          ? { pinnedFingerprint: config.trust.tlsFingerprintSha256 }
+          : {}),
+      });
+      return () => nativeModule.setDeviceExecutor?.(null);
+    },
     gateway,
     fetch: pinnedFetch,
     request: (path, method = 'GET', body) => gateway.request(method, path, body),

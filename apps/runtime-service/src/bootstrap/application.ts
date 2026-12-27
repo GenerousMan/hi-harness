@@ -148,6 +148,7 @@ import {
   writeMemory,
 } from '@hi-harness/context';
 import {
+  createDeviceExecutors,
   startGateway,
   type GatewayHandle,
   type GatewayMemory,
@@ -792,7 +793,9 @@ async function startWithProvider(
   const lookupVersion =
     dependencies.latestPluginVersion ??
     (dependencies.installPluginPackage ? undefined : latestPluginRelease);
+  const deviceExecutors = createDeviceExecutors();
   const plugins = createPluginHost({
+    devices: deviceExecutors.client,
     validateActivation({ id }) {
       if (id === 'hub-connector' || id === 'direct-lan-connector')
         throw new ApplicationError(
@@ -3029,6 +3032,7 @@ async function startWithProvider(
     const voiceCalls = nativeRuntime?.voiceCalls ?? standaloneVoiceCalls!;
     const scheduleService = processing?.scheduler;
     const baseGatewayDeps: import('@hi-harness/gateway').GatewayDependencies = {
+      ...(!dependencies.authenticate && { deviceExecutors }),
       ...(config.gateway.tls ? { iosPush } : {}),
       testDevicePush: iosPush.test,
       ...(dependencies.storageControlToken && storageController
@@ -3258,7 +3262,10 @@ async function startWithProvider(
               ...accounts,
               async revokeDevice(owner, id) {
                 const revoked = await accounts.revokeDevice(owner, id);
-                if (revoked) await iosPush.forgetDevice(id);
+                if (revoked) {
+                  deviceExecutors.revoke(owner.scope, id);
+                  await iosPush.forgetDevice(id);
+                }
                 await remoteAccessManager?.forget(owner, id);
                 return revoked;
               },

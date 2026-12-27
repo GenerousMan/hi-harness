@@ -48,6 +48,7 @@ export interface DirectAccessGatewayPort {
 }
 
 export interface GatewayDependencies {
+  deviceExecutors?: ReturnType<typeof import('./device-executors.js').createDeviceExecutors>;
   outputs?: import('@hi-harness/contracts').OutputService;
   voiceCalls?: import('@hi-harness/contracts').VoiceCallService;
   attentionReads?: Pick<

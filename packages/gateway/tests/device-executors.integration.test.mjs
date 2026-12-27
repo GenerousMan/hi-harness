@@ -1,0 +1,164 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { WebSocket } from 'ws';
+import { createLocalCaAndLeafCert } from '../../../tests/support/local-cert.mjs';
+import { startGateway, createDeviceExecutors } from '../dist/index.js';
+
+const owner = {
+  principalId: 'owner',
+  scope: { tenantId: 'tenant', accountId: 'owner', agentId: 'main' },
+};
+const auth = {
+  type: 'auth',
+  version: 1,
+  agentId: 'main',
+  token: 'local',
+  adapter: 'example',
+  platform: 'macos',
+  name: 'Mac',
+};
+const paired = {
+  deviceId: 'existing',
+  deviceName: 'Phone',
+  grantSource: 'pairing',
+  platform: 'android',
+};
+const response = (ws, id, result = { ok: true }) =>
+  ws.send(JSON.stringify({ version: 1, id, result }));
+const next = async (ws) =>
+  JSON.parse((await once(ws, 'message', { signal: AbortSignal.timeout(3000) }))[0].toString());
+
+async function setup(t) {
+  const devices = createDeviceExecutors();
+  const lifetime = new AbortController();
+  let valid = true;
+  const deps = {
+    status: { execution: 'external' },
+    deviceExecutors: devices,
+    authenticate: async (token) => {
+      if (!valid || !['local', 'paired'].includes(token)) throw new Error('invalid');
+      return owner;
+    },
+    sessionDevice: async (token) => (token === 'paired' ? paired : null),
+  };
+  const options = { host: '127.0.0.1', port: 0 };
+  const local = await startGateway(options, deps);
+  t.after(() => local.close());
+  const connect = async (gateway = local, update = {}, ca) => {
+    const ws = new WebSocket(gateway.url.replace(/^http/, 'ws') + '/v1/devices/executor', { ca });
+    await once(ws, 'open');
+    ws.send(JSON.stringify({ ...auth, ...update }));
+    return ws;
+  };
+  const client = devices.client(owner, 'example', lifetime.signal);
+  return {
+    devices,
+    deps,
+    connect,
+    client,
+    lifetime,
+    expire: () => {
+      valid = false;
+    },
+    options,
+  };
+}
+
+test('loopback and Direct TLS share scoped routing, reject impersonation and stop on revocation', async (t) => {
+  const { devices, deps, connect, client, options, lifetime } = await setup(t);
+  const dir = await mkdtemp(join(tmpdir(), 'hi-device-test-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { caPem, leafCertPem, leafKeyPem } = createLocalCaAndLeafCert();
+  const tls = { certFile: join(dir, 'cert.pem'), keyFile: join(dir, 'key.pem') };
+  await writeFile(tls.certFile, leafCertPem);
+  await writeFile(tls.keyFile, leafKeyPem, { mode: 0o600 });
+  const direct = await startGateway(
+    { ...options, surface: 'direct_access', tls, allowedHosts: ['127.0.0.1'] },
+    deps,
+  );
+  t.after(() => direct.close());
+  const mac = await connect();
+  assert.equal((await next(mac)).type, 'ready');
+  const remote = { token: 'paired', platform: 'android' };
+  for (const invalid of [auth, { ...remote, platform: 'ios' }, { ...remote, agentId: 'other' }]) {
+    const rejected = await connect(direct, invalid, caPem);
+    await once(rejected, 'close', { signal: AbortSignal.timeout(2000) });
+  }
+  const phone = await connect(direct, remote, caPem);
+  assert.equal((await next(phone)).type, 'ready');
+  const list = await client.list();
+  assert.deepEqual(
+    list.map((d) => d.name),
+    ['Mac', 'Phone'],
+  );
+  const [localId, id] = list.map((d) => d.id);
+  assert.notEqual(id, paired.deviceId);
+  for (const other of [
+    devices.client(owner, 'unrelated', lifetime.signal),
+    devices.client(
+      { ...owner, scope: { ...owner.scope, agentId: 'other' } },
+      auth.adapter,
+      lifetime.signal,
+    ),
+    devices.client({ ...owner, delegationRef: 'd' }, auth.adapter, lifetime.signal),
+  ]) {
+    assert.deepEqual(await other.list(), []);
+    await assert.rejects(other.invoke(id, {}));
+  }
+  const request = client.invoke(id, { type: 'inspect' });
+  const frame = await next(phone);
+  assert.equal(frame.action.type, 'inspect');
+  await assert.rejects(client.invoke(id, { type: 'duplicate' }), /busy/);
+  const result = { ok: true, data: 'x'.repeat(200000) };
+  response(phone, frame.id, result);
+  assert.deepEqual(await request, result);
+  const pending = client.invoke(id, { type: 'change' });
+  await next(phone);
+  devices.revoke(owner.scope, paired.deviceId);
+  await assert.rejects(pending, /unknown/);
+  assert.deepEqual(
+    (await client.list()).map((d) => d.id),
+    [localId],
+  );
+  await assert.rejects(client.invoke(id, {}));
+});
+
+test('cancellation cannot redirect a late response to another call, replacement or activation', async (t) => {
+  const { connect, client, devices, lifetime, expire } = await setup(t);
+  const ws = await connect();
+  await next(ws);
+  const [{ id }] = await client.list();
+  const controller = new AbortController();
+  const first = client.invoke(id, { type: 'first' }, controller.signal);
+  const frame = await next(ws);
+  controller.abort();
+  await assert.rejects(first, /unknown/);
+  assert.equal((await next(ws)).cancel, frame.id);
+  const second = client.invoke(id, { type: 'second' });
+  const nextFrame = await next(ws);
+  response(ws, frame.id, { ok: true, stale: true });
+  response(ws, nextFrame.id);
+  assert.deepEqual(await second, { ok: true });
+  lifetime.abort();
+  const fresh = devices.client(owner, auth.adapter, new AbortController().signal);
+  const third = fresh.invoke(id, { type: 'third' });
+  const release = await next(ws);
+  assert.equal(release.action.type, 'release');
+  response(ws, release.id);
+  const last = await next(ws);
+  assert.equal(last.action.type, 'third');
+  response(ws, last.id);
+  assert.deepEqual(await third, { ok: true });
+  const replacement = await connect();
+  await next(replacement);
+  await assert.rejects(fresh.invoke(id, {}));
+  const [newDevice] = await fresh.list();
+  assert.notEqual(newDevice.id, id);
+  expire();
+  await assert.rejects(fresh.invoke(newDevice.id, {}));
+  assert.deepEqual(await fresh.list(), []);
+});

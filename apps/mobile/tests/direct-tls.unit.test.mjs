@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  createAuthenticatedTransportWithNative,
   createDirectE2eeChannel,
   DirectTlsError,
   assertSecureDirectUrl,
@@ -241,4 +242,46 @@ test('Direct E2EE applies the same trust to native RPC and unwrapped sync frames
     emit('onSocketMessage', { socketId, data: '{}' });
     assert.deepEqual(frames, [{ type: 'server_hello' }]);
   }
+});
+
+test('only scoped TLS logins attach the optional Android executor, and cleanup drops the login', () => {
+  const { nativeModule } = createMockNative();
+  const config = {
+    baseUrl: 'https://runtime.example:8443/',
+    token: 'test-session',
+    agentId: 'agent-1',
+    trust: { trustMode: 'pin', tlsFingerprintSha256: VALID_PIN },
+  };
+  const create = (options = {}) =>
+    createAuthenticatedTransportWithNative(nativeModule, { ...config, ...options });
+  assert.equal(create().attachDeviceExecutor('pairing'), undefined);
+  const updates = [];
+  nativeModule.setDeviceExecutor = (login) => updates.push(login);
+  assert.equal(create().attachDeviceExecutor('password'), undefined);
+  assert.equal(create().attachDeviceExecutor(undefined), undefined);
+  assert.equal(create({ agentId: undefined }).attachDeviceExecutor('pairing'), undefined);
+  assert.equal(
+    create({ baseUrl: 'http://127.0.0.1', allowInsecureLoopbackHttp: true }).attachDeviceExecutor(
+      'pairing',
+    ),
+    undefined,
+  );
+  assert.deepEqual(updates, []);
+  const stop = create().attachDeviceExecutor('pairing');
+  assert.deepEqual(updates, [
+    {
+      origin: 'https://runtime.example:8443',
+      token: config.token,
+      agentId: config.agentId,
+      trustMode: 'pin',
+      pinnedFingerprint: VALID_PIN,
+    },
+  ]);
+  stop();
+  assert.equal(updates.at(-1), null);
+  const end = create({ trust: { trustMode: 'ca' } }).attachDeviceExecutor('pairing');
+  assert.equal(updates.at(-1).trustMode, 'ca');
+  assert.equal(Object.hasOwn(updates.at(-1), 'pinnedFingerprint'), false);
+  end();
+  assert.equal(updates.at(-1), null);
 });
