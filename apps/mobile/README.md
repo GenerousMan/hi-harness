@@ -32,20 +32,24 @@ Scan, select a QR image, paste or open a `hhpair://` link. Hub and Direct E2EE a
 
 ### Android computer use / Android 设备操作
 
-The optional Android 14+ sideload build includes an accessibility service for the `hi-cua` adapter. The standard build keeps its existing minimum SDK and omits the service. From `apps/mobile`, build the APK with the Android SDK and JDK installed.
+The optional Android 12+ sideload build includes an accessibility service for the `hi-cua` adapter. The standard build keeps its existing minimum SDK and omits the service. From `apps/mobile`, build the APK with the Android SDK and JDK installed.
 
-可选的 Android 14+ 侧载包为 `hi-cua` 适配器提供无障碍服务。常规包沿用原有的最低系统版本，不包含该服务。安装 Android SDK 和 JDK 后，在 `apps/mobile` 目录构建。
+可选的 Android 12+ 侧载包为 `hi-cua` 适配器提供无障碍服务。常规包沿用原有的最低系统版本，不包含该服务。安装 Android SDK 和 JDK 后，在 `apps/mobile` 目录构建。
 
 ```sh
 pnpm build
 pnpm exec expo prebuild --platform android --no-install
 cd android
-NODE_ENV=production ./gradlew -PhhComputerUse=true -Pandroid.minSdkVersion=34 :app:assembleRelease
+NODE_ENV=production ./gradlew -PhhComputerUse=true -Pandroid.minSdkVersion=31 :app:assembleRelease
 ```
 
 Pair with the Runtime, then enable hi harness in Android Accessibility settings. While the device is unlocked, the paired agent can open apps and operate the foreground window even when hi harness is in the background. Lock the device, sign out, or disable the service to disconnect. Password sessions cannot register a device executor.
 
 配对登录后，在 Android 系统无障碍设置中启用小嗨。设备解锁时，当前助手可以打开应用、查看和操作前台窗口，小嗨本身可在后台运行。锁屏、退出登录或关闭无障碍服务即可断开。密码登录不启用设备操作。
+
+Android 14+ captures the individual window. Android 12–13 capture the display locally and crop out system bars before sending the full-screen app's content. A detected overlay or keyboard can block operations. Brief notifications and transparent overlays can still appear in images shared with the Runtime and model.
+
+Android 14 及以上使用单窗口截图。Android 12、13 在手机本地截屏并裁掉系统栏，仅支持全屏前台应用。检测到窗口遮挡或软键盘时，操作可能中止。短暂通知或透明浮层仍可能出现在发给 Runtime 和模型的图片里。
 
 ### Sign-in and saved connections / 登录与已保存的连接
 

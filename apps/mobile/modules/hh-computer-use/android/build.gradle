@@ -18,8 +18,8 @@ android {
 
 // Restricted to explicit sideload builds. Play builds must not include this service.
 if (enableComputerUse) {
-  if (rootProject.ext.minSdkVersion < 34) {
-    throw new GradleException('Computer use requires -Pandroid.minSdkVersion=34 for window capture')
+  if (rootProject.ext.minSdkVersion < 31) {
+    throw new GradleException('Computer use requires Android 12 or newer (-Pandroid.minSdkVersion=31)')
   }
   android.sourceSets {
     main {

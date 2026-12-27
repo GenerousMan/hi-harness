@@ -4,8 +4,13 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.graphics.Region
+import android.os.Build
 import android.os.Bundle
 import android.util.Base64
+import android.view.Display
+import android.view.WindowInsets
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import io.droidmcp.accessibility.QueryScreenTool
@@ -51,7 +56,7 @@ internal fun validAction(type: String, keys: Set<String>): Boolean {
   }
 }
 
-private data class Target(val appId: String, val id: Int, val bounds: Rect)
+private data class Target(val appId: String, val id: Int, val bounds: Rect, val display: Rect? = null)
 
 internal class ComputerUseExecutor(private val service: ComputerUseService) {
   private val sdk = DroidMcp.builder()
@@ -170,13 +175,29 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
     if (!service.unlocked()) fail("Device locked")
     val root = service.rootInActiveWindow ?: return null
     if (root.packageName?.toString() != id) return null
-    val window = service.windows.singleOrNull {
+    val layers = service.windows
+    val window = layers.singleOrNull {
       it.id == root.windowId && it.id > 0 && it.isActive && it.isFocused &&
-        it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.displayId == 0
+        it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.displayId == Display.DEFAULT_DISPLAY
     } ?: return null
     val bounds = Rect().apply { window.getBoundsInScreen(this) }
     if (bounds.isEmpty) return null
-    return Target(id, window.id, bounds)
+    if (Build.VERSION.SDK_INT >= 34) return Target(id, window.id, bounds)
+
+    // Android 12–13 capture the display. Only expose unobstructed full-screen app content.
+    val metrics = service.getSystemService(WindowManager::class.java).maximumWindowMetrics
+    val display = metrics.bounds
+    val content = Rect(display).apply {
+      inset(metrics.windowInsets.getInsetsIgnoringVisibility(
+        WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()))
+    }
+    if (content.isEmpty || !bounds.contains(content) || window.isInPictureInPictureMode) return null
+    val visible = Region().apply { window.getRegionInScreen(this) }
+    if (Region(content).op(visible, Region.Op.DIFFERENCE)) return null
+    if (layers.any {
+        it.layer > window.layer && Rect.intersects(content, Rect().apply { it.getBoundsInScreen(this) })
+      }) return null
+    return Target(id, window.id, content, display)
   }
 
   private suspend fun verifyActive() {
@@ -218,29 +239,33 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
       if (out.length > 31900 || root.optBoolean("truncated")) "\n[truncated]" else ""
   }
 
-  // The SDK's display-wide screenshot would include other apps, system UI and keyboards.
   private suspend fun screenshot(target: Target): JSONObject {
     val bitmap = suspendCancellableCoroutine<Bitmap> { cont ->
-      service.takeScreenshotOfWindow(target.id, service.mainExecutor,
-        object : AccessibilityService.TakeScreenshotCallback {
-          override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
-            result.hardwareBuffer.use { buffer ->
-              if (!cont.isActive) return
-              val image = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
-              if (image == null) cont.resumeWithException(ActionFailure("Window capture failed"))
-              else cont.resume(image) { _, abandoned, _ -> abandoned.recycle() }
-            }
+      val callback = object : AccessibilityService.TakeScreenshotCallback {
+        override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+          result.hardwareBuffer.use { buffer ->
+            if (!cont.isActive) return
+            val image = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
+            if (image == null) cont.resumeWithException(ActionFailure("Window capture failed"))
+            else cont.resume(image) { _, abandoned, _ -> abandoned.recycle() }
           }
-          override fun onFailure(errorCode: Int) {
-            if (cont.isActive) cont.resumeWithException(ActionFailure("Window capture failed ($errorCode)"))
-          }
-        })
+        }
+        override fun onFailure(errorCode: Int) {
+          if (cont.isActive) cont.resumeWithException(ActionFailure("Window capture failed ($errorCode)"))
+        }
+      }
+      if (Build.VERSION.SDK_INT >= 34) service.takeScreenshotOfWindow(target.id, service.mainExecutor, callback)
+      else service.takeScreenshot(Display.DEFAULT_DISPLAY, service.mainExecutor, callback)
     }
     try {
       return withContext(Dispatchers.Default) {
         val copy = bitmap.copy(Bitmap.Config.ARGB_8888, false) ?: fail("Cannot read window")
         try {
-          val image = Bitmap.createScaledBitmap(copy, target.bounds.width(), target.bounds.height(), true)
+          val area = target.bounds
+          val image = if (target.display != null) {
+            if (target.display != Rect(0, 0, copy.width, copy.height)) fail("Display changed")
+            Bitmap.createBitmap(copy, area.left, area.top, area.width(), area.height())
+          } else Bitmap.createScaledBitmap(copy, area.width(), area.height(), true)
           try {
             val output = ByteArrayOutputStream()
             if (!image.compress(Bitmap.CompressFormat.JPEG, 85, output) || output.size() > 3 * 1024 * 1024)

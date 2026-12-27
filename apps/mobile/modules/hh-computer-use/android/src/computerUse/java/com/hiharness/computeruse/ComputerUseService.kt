@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.PowerManager
 import io.droidmcp.accessibility.DroidMcpAccessibilityService
 
@@ -33,10 +34,12 @@ class ComputerUseService : DroidMcpAccessibilityService() {
 
   override fun onServiceConnected() {
     super.onServiceConnected()
-    registerReceiver(screenState, IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
+    val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
       addAction(Intent.ACTION_SCREEN_ON)
       addAction(Intent.ACTION_USER_PRESENT)
-    }, RECEIVER_NOT_EXPORTED)
+    }
+    if (Build.VERSION.SDK_INT >= 33) registerReceiver(screenState, filter, RECEIVER_NOT_EXPORTED)
+    else registerReceiver(screenState, filter)
     setAvailable(unlocked())
   }
 
