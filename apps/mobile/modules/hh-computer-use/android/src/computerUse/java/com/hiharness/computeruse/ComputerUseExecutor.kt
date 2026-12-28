@@ -195,11 +195,13 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
       "swipe" -> dispatch(StrokeDescription(path, 0, 300))
       "drag" -> {
         val duration = gestureDuration(action.opt("durationMs") ?: 600, 100)
-        val hold = StrokeDescription(strokePath(from), 0, ViewConfiguration.getLongPressTimeout() + 100L, true)
+        val hold = StrokeDescription(strokePath(from), 0, 1, true)
         val move = hold.continueStroke(path, 0, duration, false)
         dispatch(hold)
         var submitted = false
         try {
+          // A stationary continued stroke can report completion as soon as the finger goes down.
+          delay(ViewConfiguration.getLongPressTimeout() + 100L)
           verifyGesture(target, from, to)
           dispatch(move) { submitted = true }
         } finally {
