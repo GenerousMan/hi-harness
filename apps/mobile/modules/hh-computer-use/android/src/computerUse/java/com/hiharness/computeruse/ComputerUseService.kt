@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
+import android.view.Display
 import android.view.accessibility.AccessibilityEvent
 import io.droidmcp.accessibility.DroidMcpAccessibilityService
 
@@ -22,11 +23,17 @@ class ComputerUseService : DroidMcpAccessibilityService() {
     internal var onInvalidate: (() -> Unit)? = null
   }
 
-  var lastUiChange = 0L
-    private set
+  private var mainChange = 0L
+  private var backgroundChange = 0L
+
+  internal fun lastUiChange(displayId: Int) =
+    if (displayId == Display.DEFAULT_DISPLAY) mainChange else backgroundChange
 
   override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-    lastUiChange = SystemClock.uptimeMillis()
+    val now = SystemClock.uptimeMillis()
+    if (Build.VERSION.SDK_INT >= 33 && event != null && event.displayId > Display.DEFAULT_DISPLAY)
+      backgroundChange = now
+    else mainChange = now
   }
 
   private val screenState = object : BroadcastReceiver() {

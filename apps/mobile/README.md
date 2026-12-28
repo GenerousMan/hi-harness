@@ -59,6 +59,16 @@ If the OS blocks `cua_open`, inspect the foreground package and window summary. 
 
 系统拦截 `cua_open` 时，先看回执中的前台包名和窗口摘要。可以给 `cua_key` 传 `deviceId` 和 `back`、`home` 或 `recents`，再观察当前屏幕。打开 `com.hiharness.mobile` 只能将小嗨带回前台。禁止查看、操作小嗨及在其中按返回键，可以用主页键或最近任务离开。
 
+#### Background control / 后台操作
+
+By default, Android operates the main screen. To use a separate display with `hi-cua` 1.5.0, open Settings → General → hi harness accessibility → Background control. Enable Wireless debugging in Developer options and enter the pairing code in the hi harness notification. Return to hi harness to start the display process. For USB activation, select Activate via computer and run `./scripts/activate-background.sh -s SERIAL` from `apps/mobile` with an authorized ADB connection.
+
+默认使用主屏。安装 `hi-cua` 1.5.0 后，在「设置 → 通用 → 小嗨辅助功能 → 后台操作」开启虚拟屏。进入开发者选项，打开无线调试，选择使用配对码配对，在小嗨通知中输入配对码，点通知返回小嗨完成激活。也可以选择通过电脑激活，授权 USB 调试后，在 `apps/mobile` 目录执行 `./scripts/activate-background.sh -s 设备序列号`。
+
+Wireless debugging can be turned off after activation. If the process exits, activate it again in settings. Opening an app starts a display for the current chat turn. Drag or collapse the preview while work continues. Expand it to take control, hand it back or stop the turn. On systems with a single input focus, a system key such as Back can briefly move focus and dismiss the main keyboard.
+
+激活后可以关闭无线调试。进程退出后可回设置重新激活。小嗨在任务中打开应用时会创建独立屏幕，在对应聊天中显示实时预览。拖动或收起预览时任务继续运行，放大后可以接管、交还或停止任务。使用单一输入焦点的系统上，返回等系统按键可能短暂转移焦点并收起主屏键盘。
+
 ### Sign-in and saved connections / 登录与已保存的连接
 
 Scan a Direct or Hub invitation to sign in without a password. In the portrait viewfinder, swipe up to zoom in, swipe down to zoom out, and double-tap to reset. On iOS the scanner prefers the rear standard wide camera when available. Photos and Paste link use the same invitation. Manual Direct sign-in requires a Runtime that supports an HTTPS address, account and password. A failed connection or expired session offers a new scan. Back or Cancel returns to sign-in and stops retries while retaining saved entries.

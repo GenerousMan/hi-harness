@@ -21,9 +21,11 @@ if (enableComputerUse) {
   if (rootProject.ext.minSdkVersion < 31) {
     throw new GradleException('Computer use requires Android 12 or newer (-Pandroid.minSdkVersion=31)')
   }
+  android.buildFeatures.aidl = true
   android.sourceSets {
     main {
       java.srcDir 'src/computerUse/java'
+      aidl.srcDir 'src/computerUse/aidl'
       manifest.srcFile 'src/computerUse/AndroidManifest.xml'
       res.srcDir 'src/computerUse/res'
     }
@@ -32,7 +34,11 @@ if (enableComputerUse) {
   repositories {
     exclusiveContent {
       forRepository { maven { url = uri('https://jitpack.io') } }
-      filter { includeGroup('com.github.stixez.droid-mcp') }
+      filter {
+        includeGroup('com.github.stixez.droid-mcp')
+        includeModule('com.github.MuntashirAkon', 'libadb-android')
+        includeModule('com.github.MuntashirAkon.spake2-java', 'spake2-android')
+      }
     }
   }
   dependencies {
@@ -42,6 +48,8 @@ if (enableComputerUse) {
       }
     }
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
     testImplementation 'junit:junit:4.13.2'
   }
 } else {
