@@ -76,6 +76,8 @@ export default {
 
 调用 `list({ includePaired: true })` 还可查看当前账号已配对、尚无匹配执行器连接的 Android 和 iOS 设备。这些条目的 `connected` 为 `false`，ID 仅用于展示。`online` 字段存在时表示手机是否连上 Runtime。向已连接的执行器发送只读的 `status` 请求不会占用设备。
 
+`hi-cua` 执行器支持在 `x`、`y` 处双击（`double_click`）和长按（`long_press`），也支持在已观察窗口内的两点间滑动（`swipe`）和拖拽（`drag`）。例如，`{ type: 'swipe', appId, windowId, fromX: 100, fromY: 300, toX: 100, toY: 80 }` 表示向上滑动，坐标以窗口左上角为原点，使用逻辑尺寸。在 Mac 上，这会让后台窗口向下滚动。插件按顺序逐个发送连续动作，每次确认结果后再发下一步。
+
 从 registry 安装或更新时，Runtime 在下载压缩包前检查版本元数据，并在导入 JavaScript 前复核包内声明。候选版本不兼容时，保留已装版本、配置和启停状态；首次安装则不会注册插件。`hh update --check` 返回 `incompatible_runtime`，附带要求的范围和当前宿主 API 版本。格式无效的范围也会被拒绝。
 
 ### 排查安装和更新失败

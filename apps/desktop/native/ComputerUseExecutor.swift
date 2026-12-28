@@ -41,6 +41,8 @@ struct ComputerUseAction {
     let type: String
     let appId: String?
     let windowId: UInt32?
+    let tool: ComputerUseDriver.Tool?
+    private(set) var points: [CGPoint] = []
     let arguments: [String: Any]
 
     init(_ input: [String: Any]) throws {
@@ -59,25 +61,58 @@ struct ComputerUseAction {
             guard let windowId, windowId > 0 else { throw invalid }
             allowed.insert("windowId")
         }
+        func point(_ x: String, _ y: String) throws -> CGPoint {
+            allowed.formUnion([x, y])
+            guard let px = number(input[x])?.doubleValue, let py = number(input[y])?.doubleValue,
+                  (0..<65536).contains(px), (0..<65536).contains(py) else { throw invalid }
+            return CGPoint(x: px, y: py)
+        }
+        func duration(minimum: Int, fallback: Int) throws -> Int {
+            allowed.insert("durationMs")
+            guard let ms = number(input["durationMs"] ?? fallback) as? Int,
+                  (minimum...2000).contains(ms) else { throw invalid }
+            return ms
+        }
         switch action {
-        case "status", "apps", "open", "windows", "observe": break
+        case "status", "apps", "open", "windows", "observe": tool = nil
         case "type":
+            tool = .type
             guard let text = input["text"] as? String, (1...1000).contains(text.utf16.count),
                   text.rangeOfCharacter(from: .controlCharacters) == nil else { throw invalid }
             allowed.insert("text")
             fields = ["text": text, "literal": true]
         case "key":
+            tool = .key
             guard let key = input["key"] as? String,
                   let modifiers = (input["modifiers"] ?? [String]()) as? [String],
                   Set(modifiers).count == modifiers.count,
                   Self.permits(key.lowercased(), Set(modifiers)) else { throw ComputerUseError("key_not_allowed") }
             allowed.formUnion(["key", "modifiers"])
             fields = ["key": key.lowercased(), "modifiers": modifiers]
-        case "click":
-            for axis in ["x", "y"] {
-                guard let value = number(input[axis])?.doubleValue, (0...65535).contains(value) else { throw invalid }
-                allowed.insert(axis)
-                fields[axis] = value
+        case "click", "double_click":
+            tool = .click
+            let at = try point("x", "y")
+            points = [at]
+            fields = ["x": at.x, "y": at.y, "count": action == "double_click" ? 2 : 1]
+        case "long_press", "drag", "swipe":
+            let hold = action == "long_press"
+            let start = hold ? try point("x", "y") : try point("fromX", "fromY")
+            let end = hold ? start : try point("toX", "toY")
+            guard hold || start != end else { throw invalid }
+            points = [start, end]
+            if action == "swipe" {
+                tool = .scroll
+                // Finger movement is opposite to scrolling. Driver 0.86 uses 120 pixels per line.
+                let dx = start.x - end.x, dy = start.y - end.y
+                let direction = abs(dx) > abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up")
+                let lines = Int((max(abs(dx), abs(dy)) / 120).rounded())
+                fields = ["x": start.x, "y": start.y, "direction": direction, "amount": min(50, max(1, lines))]
+            } else {
+                tool = .drag
+                let ms = try duration(minimum: hold ? 500 : 100, fallback: hold ? 800 : 600)
+                fields = ["from_x": start.x, "from_y": start.y, "to_x": end.x, "to_y": end.y, "duration_ms": ms]
+                // One stationary drag step keeps the button down until release.
+                if hold { fields["steps"] = 1 }
             }
         default: throw invalid
         }
@@ -275,12 +310,11 @@ struct ComputerUseAction {
               window.isTopWindow(in: windows),
               !app.isTerminated, app.bundleIdentifier == appId
         else { throw ComputerUseError("window_unavailable") }
-        let tool: ComputerUseDriver.Tool
-        switch action.type {
-        case "click":
-            guard let x = action.arguments["x"] as? Double, let y = action.arguments["y"] as? Double,
-                  x < window.width, y < window.height else { throw ComputerUseError("point_out_of_bounds") }
-            try await cursor.move(to: CGPoint(x: window.frame.minX + x, y: window.frame.minY + y))
+        guard let tool = action.tool else { throw ComputerUseError("invalid_action") }
+        if let start = action.points.first {
+            guard action.points.allSatisfy({ $0.x < window.width && $0.y < window.height })
+            else { throw ComputerUseError("point_out_of_bounds") }
+            try await cursor.move(to: CGPoint(x: window.frame.minX + start.x, y: window.frame.minY + start.y))
             // A dialog can appear while the cursor animates without moving the old window.
             let refreshed = try await currentWindows()
             try checkAccess()
@@ -290,10 +324,6 @@ struct ComputerUseAction {
             else { throw ComputerUseError("window_unavailable") }
             // The SDK maps this logical grid into its own most recent screenshot pixels.
             input["coordinate_space"] = ["width": window.width, "height": window.height]
-            tool = .click
-        case "key": tool = .key
-        case "type": tool = .type
-        default: throw ComputerUseError("invalid_action")
         }
         input["delivery_mode"] = "background"
         input.merge(action.arguments) { _, value in value }

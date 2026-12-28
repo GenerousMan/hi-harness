@@ -84,7 +84,7 @@ private final class ComputerUseCompletion {
     }
 
     enum Tool: String {
-        case windows = "list_windows", observe = "get_window_state", click
+        case windows = "list_windows", observe = "get_window_state", click, drag, scroll
         case key = "press_key", type = "type_text"
     }
 

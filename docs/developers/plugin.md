@@ -76,6 +76,8 @@ Plugins that call device executors require Runtime API `^1.2.0` and `devices:inv
 
 Use `list({ includePaired: true })` to also show the owner's paired Android and iOS devices without a matching connection. These entries have `connected: false` and a display-only ID. When available, `online` reports the phone's connection to the Runtime. A connected executor can answer a read-only `status` request without reserving the device.
 
+The `hi-cua` adapters accept `double_click` and `long_press` at `x`, `y`, and `swipe` and `drag` between two points in the observed window. For example, an upward swipe uses `{ type: 'swipe', appId, windowId, fromX: 100, fromY: 300, toX: 100, toY: 80 }`. Use logical coordinates from the top left. On Mac this scrolls down in the background. The plugin sends each action in a sequence separately and checks the result before continuing.
+
 For registry installs and updates the Runtime checks the release metadata before downloading the archive, then checks the installed package before importing its JavaScript. An incompatible candidate leaves the installed version, configuration and enablement in place. An incompatible first install leaves the plugin uninstalled. `hh update --check` reports `incompatible_runtime` with the required range and the host API version. An invalid range is rejected.
 
 ### Troubleshoot installation and updates

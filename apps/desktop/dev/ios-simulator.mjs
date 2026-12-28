@@ -15,6 +15,8 @@ const runnerSchema = z.strictObject({
 const appId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/);
 const target = { appId, windowId: z.int().positive() };
 const coordinate = z.number().nonnegative().lt(65536);
+const point = { ...target, x: coordinate, y: coordinate };
+const path = { ...target, fromX: coordinate, fromY: coordinate, toX: coordinate, toY: coordinate };
 const actionSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('status') }),
   z.strictObject({ type: z.literal('release') }),
@@ -22,7 +24,19 @@ const actionSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('open'), appId }),
   z.strictObject({ type: z.literal('windows'), appId }),
   z.strictObject({ type: z.literal('observe'), ...target }),
-  z.strictObject({ type: z.literal('click'), ...target, x: coordinate, y: coordinate }),
+  z.strictObject({ type: z.literal('click'), ...point }),
+  z.strictObject({ type: z.literal('double_click'), ...point }),
+  z.strictObject({
+    type: z.literal('long_press'),
+    ...point,
+    durationMs: z.int().min(500).max(2000).default(800),
+  }),
+  z.strictObject({ type: z.literal('swipe'), ...path }),
+  z.strictObject({
+    type: z.literal('drag'),
+    ...path,
+    durationMs: z.int().min(100).max(2000).default(600),
+  }),
   z.strictObject({ type: z.literal('key'), ...target, key: z.string().min(1).max(16) }),
   z.strictObject({ type: z.literal('type'), ...target, text: z.string().min(1).max(1000) }),
 ]);
@@ -193,8 +207,7 @@ export function simulatorActions(listApps, request) {
       apps = await listApps(signal);
       return { ok: true, apps };
     }
-    const writing = ['click', 'type', 'key'].includes(type);
-    if (!writing) observed = undefined;
+    if (type === 'open' || type === 'windows' || type === 'observe') observed = undefined;
     apps ??= await listApps(signal);
     if (!apps.some((app) => app.appId === appId)) return failure('application_unavailable');
     const call = (path, data) => request(path, data, signal);
@@ -261,9 +274,31 @@ export function simulatorActions(listApps, request) {
       return failure('observe_again');
     }
     signal?.throwIfAborted();
-    if (type === 'click') {
-      if (action.x >= width || action.y >= height) return failure('point_out_of_bounds');
-      await call('/wda/tap', { x: action.x, y: action.y });
+    if (type === 'click' || type === 'double_click' || type === 'long_press') {
+      const { x, y } = action;
+      if (x >= width || y >= height) return failure('point_out_of_bounds');
+      if (type === 'long_press') {
+        await call('/wda/touchAndHold', { x, y, duration: action.durationMs / 1000 });
+      } else {
+        await call(type === 'click' ? '/wda/tap' : '/wda/doubleTap', { x, y });
+      }
+    } else if (type === 'swipe' || type === 'drag') {
+      const { fromX, fromY, toX, toY } = action;
+      if (fromX >= width || fromY >= height || toX >= width || toY >= height) {
+        return failure('point_out_of_bounds');
+      }
+      if (fromX === toX && fromY === toY) return failure('invalid_action');
+      const start = { type: 'pointerMove', x: fromX, y: fromY, duration: 0 };
+      const actions = [start, { type: 'pointerDown', button: 0 }];
+      // WDA only advances the clock for a pause. Anchor the hold before XCTest interpolates the move.
+      if (type === 'drag') actions.push({ ...start, duration: 600 });
+      actions.push(
+        { type: 'pointerMove', x: toX, y: toY, duration: action.durationMs ?? 300 },
+        { type: 'pointerUp', button: 0 },
+      );
+      await call('/actions', {
+        actions: [{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions }],
+      });
     } else {
       let text = action.text;
       if (type === 'key') {

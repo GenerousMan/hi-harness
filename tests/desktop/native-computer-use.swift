@@ -15,12 +15,31 @@ import CoreGraphics
         for action: [String: Any] in [
             ["type": "click", "x": true, "y": 2],
             ["type": "click", "x": 1, "y": 2, "delivery_mode": "foreground"],
+            ["type": "double_click", "x": 1, "y": 2, "scope": "desktop"],
+            ["type": "long_press", "x": 1, "y": 2, "durationMs": 499],
+            ["type": "drag", "fromX": 1, "fromY": 2, "toX": 4, "toY": -1],
+            ["type": "swipe", "fromX": 1, "fromY": 2, "toX": 1, "toY": 2],
             ["type": "observe", "screenshot_out_file": "/tmp/example"],
             ["type": "key", "key": "q", "modifiers": ["cmd"]],
             ["type": "type", "text": "hello\nworld"]
         ] {
             precondition((try? ComputerUseAction(target.merging(action) { _, value in value })) == nil)
         }
+        func input(_ type: String, _ fields: [String: Any]) throws -> ComputerUseAction {
+            var action = target.merging(fields) { _, value in value }
+            action["type"] = type
+            return try ComputerUseAction(action)
+        }
+        let point = ["x": 18, "y": 24]
+        let path = ["fromX": 18, "fromY": 264, "toX": 18, "toY": 24]
+        let double = try input("double_click", point)
+        precondition(double.tool == .click && double.arguments["count"] as? Int == 2)
+        let hold = try input("long_press", point)
+        precondition(hold.tool == .drag && hold.points.first == hold.points.last && hold.arguments["duration_ms"] as? Int == 800)
+        let drag = try input("drag", path)
+        precondition(drag.tool == .drag && drag.points == [CGPoint(x: 18, y: 264), CGPoint(x: 18, y: 24)])
+        let swipe = try input("swipe", path)
+        precondition(swipe.tool == .scroll && swipe.arguments["direction"] as? String == "down" && swipe.arguments["amount"] as? Int == 2)
         let hover = ComputerUseCursor.hover(CGPoint(x: -12, y: 8))
         precondition(Set(hover.keys) == ["x", "y", "button"] && hover["button"] as? String == "none")
         func window(_ id: UInt32, _ order: Int) -> ComputerUseWindow {

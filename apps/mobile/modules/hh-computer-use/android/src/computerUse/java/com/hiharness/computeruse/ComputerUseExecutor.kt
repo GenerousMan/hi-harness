@@ -1,20 +1,24 @@
 package com.hiharness.computeruse
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.accessibilityservice.GestureDescription.StrokeDescription
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Path
+import android.graphics.Point
 import android.graphics.Rect
 import android.graphics.Region
 import android.os.Build
 import android.os.Bundle
 import android.util.Base64
 import android.view.Display
+import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import io.droidmcp.accessibility.QueryScreenTool
-import io.droidmcp.accessibility.TapTool
 import io.droidmcp.core.DroidMcp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -42,18 +46,26 @@ internal fun coordinate(value: Any, size: Int): Int {
   return number.toInt()
 }
 
+internal fun gestureDuration(value: Any, minimum: Long): Long {
+  val ms = (value as Number).toDouble()
+  require(ms in minimum.toDouble()..2000.0 && ms % 1 == 0.0)
+  return ms.toLong()
+}
+
 internal fun validAction(type: String, keys: Set<String>): Boolean {
   val app = setOf("type", "appId")
   val window = app + "windowId"
-  return keys == when (type) {
+  val required = when (type) {
     "apps", "status", "release" -> setOf("type")
     "open", "windows" -> app
     "observe" -> window
-    "click" -> window + setOf("x", "y")
+    "click", "double_click", "long_press" -> window + setOf("x", "y")
+    "swipe", "drag" -> window + setOf("fromX", "fromY", "toX", "toY")
     "type" -> window + "text"
     "key" -> window + "key"
     else -> return false
   }
+  return keys == required || (type == "long_press" || type == "drag") && keys == required + "durationMs"
 }
 
 private data class Target(val appId: String, val id: Int, val bounds: Rect, val display: Rect? = null)
@@ -61,7 +73,6 @@ private data class Target(val appId: String, val id: Int, val bounds: Rect, val 
 internal class ComputerUseExecutor(private val service: ComputerUseService) {
   private val sdk = DroidMcp.builder()
     .addTool(QueryScreenTool(service))
-    .addTool(TapTool(service))
     .build()
   private var observed: Target? = null
 
@@ -87,7 +98,7 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
   }
 
   private suspend fun run(type: String, action: JSONObject): JSONObject {
-    if (type !in setOf("click", "key", "type")) observed = null
+    if (type in setOf("apps", "open", "windows", "observe")) observed = null
     if (type == "apps") {
       val entries = JSONArray()
       val active = service.rootInActiveWindow?.packageName?.toString()
@@ -131,20 +142,7 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
         return ok().put("tree", tree).put("image", image)
           .put("width", bounds.width()).put("height", bounds.height())
       }
-      "click" -> {
-        val x = bounds.left + coordinate(action.get("x"), bounds.width())
-        val y = bounds.top + coordinate(action.get("y"), bounds.height())
-        // A global gesture must not hit the keyboard, a popup or an overlay.
-        val layers = service.windows
-        val window = layers.singleOrNull { it.id == target.id } ?: fail("Window unavailable")
-        if (layers.any {
-            it.layer > window.layer && Rect().apply { it.getBoundsInScreen(this) }.contains(x, y)
-          }) fail("Point covered by another window")
-        verify(id, target)
-        val tap = sdk.callTool("tap", mapOf("x" to x, "y" to y))
-        if (!tap.isSuccess || !JSONObject(requireNotNull(tap.data)).optBoolean("success"))
-          fail("Gesture not completed")
-      }
+      "click", "double_click", "long_press", "swipe", "drag" -> gesture(type, action, target)
       "type", "key" -> {
         val node = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: fail("Focus a text field first")
         if (node.packageName?.toString() != id || node.windowId != target.id || !node.isEditable ||
@@ -166,6 +164,84 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
       else -> fail("Unsupported Android action")
     }
     return ok()
+  }
+
+  private suspend fun gesture(type: String, action: JSONObject, target: Target) {
+    val bounds = target.bounds
+    fun point(x: String, y: String) = Point(
+      bounds.left + coordinate(action.get(x), bounds.width()),
+      bounds.top + coordinate(action.get(y), bounds.height()),
+    )
+    val moving = type == "swipe" || type == "drag"
+    val from = if (moving) point("fromX", "fromY") else point("x", "y")
+    val to = if (moving) point("toX", "toY") else from
+    if (moving && from == to) fail("Gesture needs two distinct points")
+    fun strokePath(end: Point) = Path().apply {
+      moveTo(from.x.toFloat(), from.y.toFloat())
+      lineTo(end.x.toFloat(), end.y.toFloat())
+    }
+    val path = strokePath(to)
+    verifyGesture(target, from, to)
+    when (type) {
+      "click", "double_click" -> {
+        dispatch(StrokeDescription(path, 0, 50))
+        if (type == "double_click") {
+          delay(60)
+          verifyGesture(target, from, to)
+          dispatch(StrokeDescription(path, 0, 50))
+        }
+      }
+      "long_press" -> dispatch(StrokeDescription(path, 0, gestureDuration(action.opt("durationMs") ?: 800, 500)))
+      "swipe" -> dispatch(StrokeDescription(path, 0, 300))
+      "drag" -> {
+        val duration = gestureDuration(action.opt("durationMs") ?: 600, 100)
+        val hold = StrokeDescription(strokePath(from), 0, ViewConfiguration.getLongPressTimeout() + 100L, true)
+        val move = hold.continueStroke(path, 0, duration, false)
+        dispatch(hold)
+        var submitted = false
+        try {
+          verifyGesture(target, from, to)
+          dispatch(move) { submitted = true }
+        } finally {
+          if (!submitted) lift(hold)
+        }
+      }
+    }
+  }
+
+  private suspend fun verifyGesture(target: Target, from: Point, to: Point) {
+    verify(target.appId, target)
+    // Global gestures must not cross a keyboard, popup or another app.
+    val layers = service.windows
+    val window = layers.singleOrNull { it.id == target.id } ?: fail("Window unavailable")
+    val area = Rect(minOf(from.x, to.x), minOf(from.y, to.y),
+      maxOf(from.x, to.x) + 1, maxOf(from.y, to.y) + 1)
+    if (layers.any {
+        it.layer > window.layer && Rect.intersects(area, Rect().apply { it.getBoundsInScreen(this) })
+      }) fail("Gesture covered by another window")
+  }
+
+  // A continued stroke keeps its pointer down even after the completion callback.
+  private fun lift(hold: StrokeDescription) {
+    val end = hold.continueStroke(hold.path, 0, 1, false)
+    service.dispatchGesture(GestureDescription.Builder().addStroke(end).build(), null, null)
+  }
+
+  private suspend fun dispatch(
+    stroke: StrokeDescription,
+    onSubmitted: () -> Unit = {},
+  ) = suspendCancellableCoroutine<Unit> { cont ->
+    val gesture = GestureDescription.Builder().addStroke(stroke).build()
+    val callback = object : AccessibilityService.GestureResultCallback() {
+      override fun onCompleted(gesture: GestureDescription) {
+        cont.resume(Unit) { _, _, _ -> if (stroke.willContinue()) lift(stroke) }
+      }
+      override fun onCancelled(gesture: GestureDescription) {
+        cont.resumeWithException(ActionFailure("Gesture cancelled"))
+      }
+    }
+    if (service.dispatchGesture(gesture, callback, null)) onSubmitted()
+    else cont.resumeWithException(ActionFailure("Gesture rejected"))
   }
 
   private fun foreground(id: String): Target? {

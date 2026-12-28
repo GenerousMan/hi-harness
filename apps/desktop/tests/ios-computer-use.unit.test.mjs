@@ -49,20 +49,51 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
     'point_out_of_bounds',
   );
   assert.equal((await execute({ type: 'type', ...target, text: 'x\n' })).error, 'invalid_text');
+  const point = { ...target, x: 24, y: 75 };
+  const path = { ...target, fromX: 24, fromY: 75, toX: 180, toY: 45 };
+  for (const action of [
+    { type: 'swipe', ...path, toY: 900 },
+    { type: 'drag', ...path, fromX: 410 },
+    { type: 'drag', ...path, toX: 24, toY: 75 },
+    { type: 'long_press', ...point, durationMs: 499 },
+  ])
+    assert.equal((await execute(action)).ok, false);
   await execute({ type: 'click', ...target, x: 120, y: 150 });
   await execute({ type: 'type', ...target, text: '示例' });
   await execute({ type: 'key', ...target, key: 'Enter' });
+  await execute({ type: 'double_click', ...point });
+  await execute({ type: 'long_press', ...point });
+  await execute({ type: 'swipe', ...path });
+  await execute({ type: 'drag', ...path, durationMs: 950 });
   size = { screenSize: { width: 900, height: 410 } };
   const key = { type: 'key', ...target, key: 'enter' };
   assert.equal((await execute(key)).error, 'observe_again');
   await execute({ type: 'observe', ...target });
   assert.equal((await execute({ type: 'release' })).ok, true);
   assert.equal((await execute(key)).error, 'observe_again');
+  const touches = (actions) => [
+    '/actions',
+    { actions: [{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions }] },
+  ];
+  const down = [
+    { type: 'pointerMove', x: 24, y: 75, duration: 0 },
+    { type: 'pointerDown', button: 0 },
+  ];
+  const up = { type: 'pointerUp', button: 0 };
   assert.deepEqual(writes, [
     ['/wda/apps/launch', { bundleId: appId }],
     ['/wda/tap', { x: 120, y: 150 }],
     ['/wda/keys', { value: ['示例'] }],
     ['/wda/keys', { value: ['\n'] }],
+    ['/wda/doubleTap', { x: 24, y: 75 }],
+    ['/wda/touchAndHold', { x: 24, y: 75, duration: 0.8 }],
+    touches([...down, { type: 'pointerMove', x: 180, y: 45, duration: 300 }, up]),
+    touches([
+      ...down,
+      { type: 'pointerMove', x: 24, y: 75, duration: 600 },
+      { type: 'pointerMove', x: 180, y: 45, duration: 950 },
+      up,
+    ]),
   ]);
 });
 
