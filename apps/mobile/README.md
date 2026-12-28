@@ -43,9 +43,9 @@ cd android
 NODE_ENV=production ./gradlew -PhhComputerUse=true -Pandroid.minSdkVersion=31 :app:assembleRelease
 ```
 
-Pair with the Runtime, then enable hi harness in Android Accessibility settings. While the device is unlocked, the paired agent can open apps and operate the foreground window even when hi harness is in the background. Lock the device, sign out, or disable the service to disconnect. Password sessions cannot register a device executor.
+The paired session connects the Android adapter to the Runtime. The adapter reports whether the device is unlocked and the hi harness accessibility service is running. Enable hi harness in Android Accessibility settings and unlock the device to let the assistant open apps and operate the foreground window, even when hi harness is in the background. Locking the device or disabling the service stops operations and keeps the adapter connected. Signing out disconnects the adapter. Password sessions cannot register an adapter.
 
-配对登录后，在 Android 系统无障碍设置中启用小嗨。设备解锁时，当前助手可以打开应用、查看和操作前台窗口，小嗨本身可在后台运行。锁屏、退出登录或关闭无障碍服务即可断开。密码登录不启用设备操作。
+配对登录后，Android 设备操作服务随会话连接到 Runtime，助手可以查询手机是否解锁、小嗨无障碍服务是否已运行。在 Android 系统无障碍设置中启用小嗨并解锁设备后，助手可以打开应用、查看和操作前台窗口，小嗨本身可在后台运行。锁屏或关闭无障碍服务会停止操作，设备操作服务保持连接。退出登录会断开连接。密码登录不启用设备操作。
 
 Android 14+ captures the individual window. Android 12–13 capture the display locally and crop out system bars before sending the full-screen app's content. A detected overlay or keyboard can block operations. Brief notifications and transparent overlays can still appear in images shared with the Runtime and model.
 

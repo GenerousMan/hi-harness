@@ -329,7 +329,7 @@ export function createPluginHost(deps: PluginHostDependencies): PluginHost {
       ...(openDevices &&
         manifest.capabilities?.includes('devices:invoke') && {
           devices: {
-            list: () => tracked(entry, () => devices().list()),
+            list: (options) => tracked(entry, () => devices().list(options)),
             invoke: (id, action, signal) =>
               tracked(entry, () => devices().invoke(id, action, signal)),
           },

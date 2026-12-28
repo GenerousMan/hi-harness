@@ -3,6 +3,7 @@ package com.hiharness.computeruse
 import android.os.Handler
 import android.os.Looper
 import expo.modules.kotlin.Promise
+import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -27,36 +28,50 @@ class HhComputerUseModule : Module() {
     executor = null
   }
 
-  private val onChange: (Boolean) -> Unit = { available ->
-    reset()
-    sendEvent("onAvailability", mapOf("available" to available))
-  }
+  private val onInvalidate = ::reset
 
   override fun definition() = ModuleDefinition {
     Name("HhComputerUse")
-    Events("onAvailability")
 
-    OnCreate { main.post { ComputerUseService.onChange = onChange } }
+    OnCreate { main.post { ComputerUseService.onInvalidate = onInvalidate } }
     OnDestroy {
       main.post {
-        if (ComputerUseService.onChange === onChange) ComputerUseService.onChange = null
+        if (ComputerUseService.onInvalidate === onInvalidate) ComputerUseService.onInvalidate = null
         scope.cancel()
       }
     }
 
-    Function("isAvailable") { ComputerUseService.active != null }
     Function("reset") { main.post { reset() }; Unit }
 
     AsyncFunction("execute") { action: String, promise: Promise ->
-      val service = ComputerUseService.active
-      if (service == null || !service.unlocked() || task?.isActive == true) {
-        promise.reject("unavailable", "Android executor unavailable", null)
+      val request = JSONObject(action)
+      val type = request.get("type") as String
+      require(validAction(type, request.keys().asSequence().toSet()))
+      if (type == "release") {
+        reset()
+        promise.resolve(ok().toString())
+        return@AsyncFunction
+      }
+      val service = ComputerUseService.bound
+      val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
+      val unlocked = context.unlocked()
+      if (type == "status") {
+        promise.resolve(ok().put("accessibility", service != null).put("unlocked", unlocked).toString())
+        return@AsyncFunction
+      }
+      if (service == null || !unlocked) {
+        val reason = if (service == null) "accessibility_required" else "locked"
+        promise.resolve(JSONObject().put("ok", false).put("error", reason).toString())
+        return@AsyncFunction
+      }
+      if (task?.isActive == true) {
+        promise.reject("unavailable", "Android executor busy", null)
         return@AsyncFunction
       }
       val current = executor ?: ComputerUseExecutor(service).also { executor = it }
       task = scope.launch {
         try {
-          val result = withTimeout(12_000) { current.execute(JSONObject(action)) }
+          val result = withTimeout(12_000) { current.execute(type, request) }
           check(service.unlocked())
           promise.resolve(result.toString())
         } catch (e: Exception) {

@@ -32,8 +32,8 @@ const response = (ws, id, result = { ok: true }) =>
 const next = async (ws) =>
   JSON.parse((await once(ws, 'message', { signal: AbortSignal.timeout(3000) }))[0].toString());
 
-async function setup(t) {
-  const devices = createDeviceExecutors();
+async function setup(t, listPaired) {
+  const devices = createDeviceExecutors(listPaired);
   const lifetime = new AbortController();
   let valid = true;
   const deps = {
@@ -74,7 +74,11 @@ async function setup(t) {
 }
 
 test('loopback and Direct TLS share scoped routing, reject impersonation and stop on revocation', async (t) => {
-  const { devices, deps, connect, client, options, lifetime } = await setup(t);
+  const { devices, deps, connect, client, options, lifetime } = await setup(t, async () => [
+    { ...paired, online: true },
+    { ...paired, deviceId: 'old', alias: 'Tablet', online: false },
+    { ...paired, deviceId: 'password', grantSource: 'password' },
+  ]);
   const dir = await mkdtemp(join(tmpdir(), 'hi-device-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const { caPem, leafCertPem, leafKeyPem } = createLocalCaAndLeafCert();
@@ -93,6 +97,18 @@ test('loopback and Direct TLS share scoped routing, reject impersonation and sto
     const rejected = await connect(direct, invalid, caPem);
     await once(rejected, 'close', { signal: AbortSignal.timeout(2000) });
   }
+  const discover = () => client.list({ includePaired: true });
+  const before = await discover();
+  assert.deepEqual(
+    before.map((d) => [d.name, d.connected, d.online]),
+    [
+      ['Mac', undefined, undefined],
+      ['Phone', false, true],
+      ['Tablet', false, false],
+    ],
+  );
+  assert.notEqual(before[1].id, paired.deviceId);
+  await assert.rejects(client.invoke(before[1].id, { type: 'inspect' }));
   const phone = await connect(direct, remote, caPem);
   assert.equal((await next(phone)).type, 'ready');
   const list = await client.list();
@@ -101,6 +117,20 @@ test('loopback and Direct TLS share scoped routing, reject impersonation and sto
     ['Mac', 'Phone'],
   );
   const [localId, id] = list.map((d) => d.id);
+  assert.deepEqual(
+    (await discover()).map((d) => d.name),
+    ['Mac', 'Phone', 'Tablet'],
+  );
+  const delegated = devices.client({ ...owner, delegationRef: 'd' }, auth.adapter, lifetime.signal);
+  assert.deepEqual(await delegated.list({ includePaired: true }), []);
+  const observer = devices.client(owner, auth.adapter, new AbortController().signal);
+  const status = observer.invoke(id, { type: 'status' });
+  const probe = await next(phone);
+  const request = client.invoke(id, { type: 'inspect' });
+  const incoming = next(phone);
+  response(phone, probe.id);
+  await status;
+  const frame = await incoming;
   assert.notEqual(id, paired.deviceId);
   for (const other of [
     devices.client(owner, 'unrelated', lifetime.signal),
@@ -114,8 +144,6 @@ test('loopback and Direct TLS share scoped routing, reject impersonation and sto
     assert.deepEqual(await other.list(), []);
     await assert.rejects(other.invoke(id, {}));
   }
-  const request = client.invoke(id, { type: 'inspect' });
-  const frame = await next(phone);
   assert.equal(frame.action.type, 'inspect');
   await assert.rejects(client.invoke(id, { type: 'duplicate' }), /busy/);
   const result = { ok: true, data: 'x'.repeat(200000) };

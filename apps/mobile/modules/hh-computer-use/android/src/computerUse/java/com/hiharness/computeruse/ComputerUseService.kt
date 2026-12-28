@@ -9,48 +9,45 @@ import android.os.Build
 import android.os.PowerManager
 import io.droidmcp.accessibility.DroidMcpAccessibilityService
 
+internal fun Context.unlocked() =
+  getSystemService(PowerManager::class.java).isInteractive &&
+    !getSystemService(KeyguardManager::class.java).isKeyguardLocked
+
 class ComputerUseService : DroidMcpAccessibilityService() {
   companion object {
-    @Volatile internal var active: ComputerUseService? = null
+    internal var bound: ComputerUseService? = null
       private set
-    internal var onChange: ((Boolean) -> Unit)? = null
+    internal var onInvalidate: (() -> Unit)? = null
   }
 
   private val screenState = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-      setAvailable(intent.action != Intent.ACTION_SCREEN_OFF && unlocked())
+      onInvalidate?.invoke()
     }
   }
 
-  internal fun unlocked() =
-    getSystemService(PowerManager::class.java).isInteractive &&
-      !getSystemService(KeyguardManager::class.java).isKeyguardLocked
-
-  private fun setAvailable(available: Boolean) {
-    if (available == (active === this)) return
-    active = if (available) this else null
-    onChange?.invoke(available)
+  private fun disconnect() {
+    if (bound !== this) return
+    bound = null
+    onInvalidate?.invoke()
+    unregisterReceiver(screenState)
   }
 
   override fun onServiceConnected() {
     super.onServiceConnected()
-    val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
-      addAction(Intent.ACTION_SCREEN_ON)
-      addAction(Intent.ACTION_USER_PRESENT)
-    }
+    val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
     if (Build.VERSION.SDK_INT >= 33) registerReceiver(screenState, filter, RECEIVER_NOT_EXPORTED)
     else registerReceiver(screenState, filter)
-    setAvailable(unlocked())
+    bound = this
   }
 
   override fun onUnbind(intent: Intent?): Boolean {
-    setAvailable(false)
-    unregisterReceiver(screenState)
+    disconnect()
     return super.onUnbind(intent)
   }
 
   override fun onDestroy() {
-    setAvailable(false)
+    disconnect()
     super.onDestroy()
   }
 }

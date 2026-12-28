@@ -74,6 +74,8 @@ export default {
 
 使用设备执行器的插件声明 Runtime API `^1.2.0`，并在包权限和清单能力中加入 `devices:invoke`。在插件激活期间，`context.devices?.list()` 仅返回当前账号和助手下、适配器名与插件 ID 一致的在线设备。将返回的临时 ID 传给 `context.devices.invoke(id, action, signal)`。重连后重新获取 ID。操作超时后先观察结果，避免重复执行。
 
+调用 `list({ includePaired: true })` 还可查看当前账号已配对、尚无匹配执行器连接的 Android 和 iOS 设备。这些条目的 `connected` 为 `false`，ID 仅用于展示。`online` 字段存在时表示手机是否连上 Runtime。向已连接的执行器发送只读的 `status` 请求不会占用设备。
+
 从 registry 安装或更新时，Runtime 在下载压缩包前检查版本元数据，并在导入 JavaScript 前复核包内声明。候选版本不兼容时，保留已装版本、配置和启停状态；首次安装则不会注册插件。`hh update --check` 返回 `incompatible_runtime`，附带要求的范围和当前宿主 API 版本。格式无效的范围也会被拒绝。
 
 ### 排查安装和更新失败

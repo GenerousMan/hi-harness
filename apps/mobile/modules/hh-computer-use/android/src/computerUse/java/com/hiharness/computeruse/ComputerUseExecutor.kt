@@ -31,7 +31,7 @@ import kotlin.coroutines.resumeWithException
 
 private class ActionFailure(val code: String) : Exception(code)
 private fun fail(code: String): Nothing = throw ActionFailure(code)
-private fun ok() = JSONObject().put("ok", true)
+internal fun ok() = JSONObject().put("ok", true)
 
 private fun JSONObject.string(key: String, limit: Int): String =
   (get(key) as String).also { require(it.isNotBlank() && it.length <= limit) }
@@ -74,8 +74,8 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
     } - service.packageName
   }
 
-  suspend fun execute(action: JSONObject): JSONObject = try {
-    run(action)
+  suspend fun execute(type: String, action: JSONObject): JSONObject = try {
+    run(type, action)
   } catch (e: CancellationException) {
     throw e
   } catch (e: ActionFailure) {
@@ -86,12 +86,8 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
     JSONObject().put("ok", false).put("error", "Invalid or unavailable Android action")
   }
 
-  private suspend fun run(action: JSONObject): JSONObject {
-    val type = action.string("type", 16)
-    require(validAction(type, action.keys().asSequence().toSet()))
-    if (type !in setOf("click", "key", "type", "status")) observed = null
-    if (type == "status") return ok().put("accessibility", true).put("screenRecording", true)
-    if (type == "release") return ok()
+  private suspend fun run(type: String, action: JSONObject): JSONObject {
+    if (type !in setOf("click", "key", "type")) observed = null
     if (type == "apps") {
       val entries = JSONArray()
       val active = service.rootInActiveWindow?.packageName?.toString()
@@ -112,7 +108,8 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
         delay(100)
         if (foreground(id) != null) return ok()
       }
-      fail("App did not receive focus")
+      fail(if (service.rootInActiveWindow?.packageName?.toString() == id)
+        "Foreground window is covered or not full-screen" else "App did not receive focus")
     }
     val target = foreground(id)
     if (type == "windows") {
@@ -172,7 +169,7 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
   }
 
   private fun foreground(id: String): Target? {
-    if (!service.unlocked()) fail("Device locked")
+    if (!service.unlocked()) fail("locked")
     val root = service.rootInActiveWindow ?: return null
     if (root.packageName?.toString() != id) return null
     val layers = service.windows
@@ -191,18 +188,34 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
       inset(metrics.windowInsets.getInsetsIgnoringVisibility(
         WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()))
     }
+    // Some systems report edge gestures as windows instead of navigation insets.
+    // Exclude those strips from both the capture and the input coordinate space.
+    val edge = (32 * service.resources.displayMetrics.density).toInt()
+    for (layer in layers) {
+      if (layer.layer <= window.layer) continue
+      val cover = Rect().apply { layer.getBoundsInScreen(this) }
+      if (!Rect.intersects(content, cover)) continue
+      if (layer.type != AccessibilityWindowInfo.TYPE_SYSTEM || layer.isFocused || layer.isActive)
+        return null
+      when {
+        cover.height() >= display.height() / 2 && cover.right <= display.left + edge ->
+          content.left = cover.right
+        cover.height() >= display.height() / 2 && cover.left >= display.right - edge ->
+          content.right = cover.left
+        cover.width() >= display.width() / 2 && cover.top >= display.bottom - edge ->
+          content.bottom = cover.top
+        else -> return null
+      }
+    }
     if (content.isEmpty || !bounds.contains(content) || window.isInPictureInPictureMode) return null
     val visible = Region().apply { window.getRegionInScreen(this) }
     if (Region(content).op(visible, Region.Op.DIFFERENCE)) return null
-    if (layers.any {
-        it.layer > window.layer && Rect.intersects(content, Rect().apply { it.getBoundsInScreen(this) })
-      }) return null
     return Target(id, window.id, content, display)
   }
 
   private suspend fun verifyActive() {
     currentCoroutineContext().ensureActive()
-    if (!service.unlocked()) fail("Device locked")
+    if (!service.unlocked()) fail("locked")
   }
 
   private suspend fun verify(id: String, target: Target) {

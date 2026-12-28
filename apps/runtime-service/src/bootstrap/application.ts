@@ -799,7 +799,13 @@ async function startWithProvider(
   const lookupVersion =
     dependencies.latestPluginVersion ??
     (dependencies.installPluginPackage ? undefined : latestPluginRelease);
-  const deviceExecutors = createDeviceExecutors();
+  const deviceExecutors = createDeviceExecutors(async (context) => {
+    const [grants, profiles] = await Promise.all([
+      accounts.listDevices(context),
+      remoteAccessManager?.management.profiles(context),
+    ]);
+    return grants.map((grant) => ({ ...grant, ...profiles?.get(grant.deviceId) }));
+  });
   const plugins = createPluginHost({
     devices: deviceExecutors.client,
     validateActivation({ id }) {

@@ -8,6 +8,8 @@ class ComputerUseTest {
   @Test
   fun acceptsOnlyTheExposedWindowActionsAndFields() {
     val window = setOf("type", "appId", "windowId")
+    assertEquals(true, validAction("status", setOf("type")))
+    assertEquals(false, validAction("status", window))
     assertEquals(true, validAction("release", setOf("type")))
     assertEquals(true, validAction("observe", window))
     assertEquals(true, validAction("click", window + setOf("x", "y")))

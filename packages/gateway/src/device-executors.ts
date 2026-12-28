@@ -3,6 +3,7 @@ import {
   ApplicationError,
   dataScopeKey,
   type AccountScope,
+  type DeviceGrantView,
   type JsonValue,
   type RequestContext,
 } from '@hi-harness/contracts';
@@ -46,7 +47,9 @@ function matches(context: RequestContext, adapter: string, endpoint: Endpoint) {
 }
 
 // Shared by both listeners of one Runtime. Never route by a device name or a caller-supplied grant.
-export function createDeviceExecutors() {
+export function createDeviceExecutors(
+  listPaired?: (context: RequestContext) => Promise<readonly DeviceGrantView[]>,
+) {
   const active = new Map<string, Endpoint>();
   return {
     register(endpoint: Endpoint) {
@@ -98,14 +101,38 @@ export function createDeviceExecutors() {
         { once: true },
       );
       return {
-        async list() {
+        async list(options) {
           lifetime.throwIfAborted();
+          if (
+            context.principalId !== context.scope.accountId ||
+            context.delegationRef !== undefined
+          )
+            return [];
           const devices = [...active.values()].filter((d) => matches(context, adapter, d));
-          const valid = await Promise.all(devices.map((device) => device.authorized()));
+          const [valid, paired] = await Promise.all([
+            Promise.all(devices.map((device) => device.authorized())),
+            options?.includePaired && listPaired ? listPaired(context) : [],
+          ]);
           lifetime.throwIfAborted();
-          return devices
-            .filter((d, i) => valid[i] && active.has(d.info.id))
-            .map((d) => ({ ...d.info }));
+          const connected = devices.filter((d, i) => valid[i] && active.has(d.info.id));
+          const registered = new Set(connected.map((d) => d.grantId));
+          return [
+            ...connected.map((d) => ({ ...d.info })),
+            ...paired
+              .filter(
+                (d) =>
+                  d.grantSource === 'pairing' &&
+                  (d.platform === 'android' || d.platform === 'ios') &&
+                  !registered.has(d.deviceId),
+              )
+              .map((d) => ({
+                id: randomUUID(),
+                name: d.alias || d.deviceModel || d.deviceName,
+                platform: d.platform,
+                connected: false as const,
+                ...(d.online !== undefined && { online: d.online }),
+              })),
+          ];
         },
         async invoke(id, action, signal) {
           const device = active.get(id);
@@ -114,7 +141,7 @@ export function createDeviceExecutors() {
           lifetime.throwIfAborted();
           if (device.owner && device.owner !== lifetime)
             throw new ApplicationError('conflict', 'Device is busy');
-          device.owner = lifetime;
+          if (action.type !== 'status') device.owner = lifetime;
           const result = await device.call(
             action,
             signal ? AbortSignal.any([lifetime, signal]) : lifetime,
@@ -174,6 +201,7 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
       let unregister: (() => void) | undefined;
       let cancelled: string | undefined;
       let pending: { id: string; verifying?: boolean; finish(result?: Payload): void } | undefined;
+      let checkingStatus: Promise<Payload> | undefined;
       let alive = true;
       const close = () => {
         unregister?.();
@@ -269,9 +297,12 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
             if (Buffer.byteLength(message) > 16384)
               throw new ApplicationError('invalid_request', 'Device command too large');
             if (!(await authorized())) return unavailable();
+            // The transport has one request slot. Discovery must not reject the next input or release.
+            if (checkingStatus) await Promise.allSettled([checkingStatus]);
             signal?.throwIfAborted();
+            if (ws.readyState !== WebSocket.OPEN) return unavailable();
             if (pending) throw new ApplicationError('conflict', 'Device is busy');
-            return new Promise<Payload>((resolve, reject) => {
+            const result = new Promise<Payload>((resolve, reject) => {
               const cancel = () => {
                 cancelled = id;
                 if (ws.readyState === WebSocket.OPEN)
@@ -286,12 +317,15 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
                   clearTimeout(timer);
                   signal?.removeEventListener('abort', cancel);
                   pending = undefined;
+                  checkingStatus = undefined;
                   if (result) resolve(result);
                   else reject(new ApplicationError('unavailable', 'Device action outcome unknown'));
                 },
               };
               send(message);
             });
+            if (action.type === 'status') checkingStatus = result;
+            return result;
           },
         });
         clearTimeout(deadline);

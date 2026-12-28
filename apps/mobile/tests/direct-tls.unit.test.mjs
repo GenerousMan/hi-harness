@@ -245,7 +245,7 @@ test('Direct E2EE applies the same trust to native RPC and unwrapped sync frames
   }
 });
 
-test('a paired Android executor follows the system service and uses the scoped TLS socket', async (t) => {
+test('a paired Android executor stays connected across changes in system availability', async (t) => {
   const { nativeModule, calls, emit } = createMockNative();
   const config = {
     baseUrl: 'https://runtime.example:8443/',
@@ -256,19 +256,13 @@ test('a paired Android executor follows the system service and uses the scoped T
   const create = (options = {}) =>
     createAuthenticatedTransportWithNative(nativeModule, { ...config, ...options });
   assert.equal(attachAndroidExecutor(create(), 'pairing', 'Phone'), undefined);
-  let change;
+  let accessibility = false;
   let reset = false;
   const executor = {
-    isAvailable: () => false,
-    addListener(event, listener) {
-      change = listener;
-      return {
-        remove() {
-          change = undefined;
-        },
-      };
-    },
     async execute(action) {
+      if (JSON.parse(action).type === 'status')
+        return JSON.stringify({ ok: true, accessibility, unlocked: true });
+      if (!accessibility) return JSON.stringify({ ok: false, error: 'accessibility_required' });
       assert.deepEqual(JSON.parse(action), { type: 'apps' });
       return JSON.stringify({ ok: true, apps: [] });
     },
@@ -289,8 +283,7 @@ test('a paired Android executor follows the system service and uses the scoped T
     undefined,
   );
   const stop = attachAndroidExecutor(create(), 'pairing', 'Phone');
-  assert.equal(calls.openedSockets.length, 0);
-  change({ available: true });
+  assert.equal(calls.openedSockets.length, 1);
   const { socketId, url, trustMode, pinnedFingerprint } = calls.openedSockets[0];
   assert.equal(url, 'wss://runtime.example:8443/v1/devices/executor');
   assert.equal(trustMode, 'pin');
@@ -307,22 +300,23 @@ test('a paired Android executor follows the system service and uses the scoped T
   });
   const receive = (frame) => emit('onSocketMessage', { socketId, data: JSON.stringify(frame) });
   receive({ version: 1, type: 'ready' });
-  const id = '7577d787-5d86-4ea6-a581-60d54218ba16';
-  receive({ version: 1, id, action: { type: 'apps' } });
-  await new Promise(setImmediate);
-  assert.deepEqual(JSON.parse(calls.sentFrames[1].text), {
-    version: 1,
-    id,
-    result: { ok: true, apps: [] },
-  });
-  change({ available: false });
+  const request = async (type, result) => {
+    const id = String(calls.sentFrames.length);
+    receive({ version: 1, id, action: { type } });
+    await new Promise(setImmediate);
+    assert.deepEqual(JSON.parse(calls.sentFrames.at(-1).text), { version: 1, id, result });
+  };
+  await request('status', { ok: true, accessibility: false, unlocked: true });
+  await request('apps', { ok: false, error: 'accessibility_required' });
+  accessibility = true;
+  await request('apps', { ok: true, apps: [] });
+  assert.equal(calls.openedSockets.length, 1);
+  assert.equal(reset, false);
+  stop();
   assert.equal(reset, true);
   assert.equal(calls.closedSockets[0].socketId, socketId);
-  stop();
-  assert.equal(change, undefined);
 
   const stopCa = attachAndroidExecutor(create({ trust: { trustMode: 'ca' } }), 'pairing', 'Phone');
-  change({ available: true });
   assert.equal(calls.openedSockets[1].trustMode, 'ca');
   assert.equal(Object.hasOwn(calls.openedSockets[1], 'pinnedFingerprint'), false);
   t.mock.timers.enable({ apis: ['setTimeout'] });
@@ -332,9 +326,10 @@ test('a paired Android executor follows the system service and uses the scoped T
   emit('onSocketClose', { socketId: calls.openedSockets[2].socketId, code: 1008 });
   t.mock.timers.tick(60_000);
   assert.equal(calls.openedSockets.length, 3);
-  change({ available: false });
-  change({ available: true });
-  assert.equal(calls.openedSockets.length, 4);
   stopCa();
-  assert.equal(calls.closedSockets.length, 2);
+  const stopRetry = attachAndroidExecutor(create(), 'pairing', 'Phone');
+  emit('onSocketClose', { socketId: calls.openedSockets[3].socketId, code: 1006 });
+  stopRetry();
+  t.mock.timers.tick(60_000);
+  assert.equal(calls.openedSockets.length, 4);
 });
