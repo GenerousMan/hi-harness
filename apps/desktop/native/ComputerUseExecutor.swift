@@ -367,19 +367,28 @@ struct ComputerUseWindow {
     }
 
     func isTopWindow(in windows: [ComputerUseWindow]) -> Bool {
-        guard let first = windows.first, first.id == id, first.pid == pid, first.frame == frame,
+        guard let first = windows.first, first.id == id, first.pid == pid, matchesFrame(first.frame),
               first.order >= 0 else { return false }
         return windows.dropFirst().allSatisfy { $0.order >= 0 && $0.order < first.order }
     }
 
+    // Driver and WindowServer may round the edges of a window differently.
+    private func matchesFrame(_ other: CGRect) -> Bool {
+        abs(frame.minX - other.minX) <= 1 && abs(frame.minY - other.minY) <= 1 &&
+        abs(frame.maxX - other.maxX) <= 1 && abs(frame.maxY - other.maxY) <= 1
+    }
+
     func matches(_ observed: ComputerUseWindow, visible: [[String: Any]]) -> Bool {
-        guard observed.id == id, observed.pid == pid, observed.frame == frame else { return false }
-        let matches = visible.filter { row in
+        guard observed.id == id, observed.pid == pid, matchesFrame(observed.frame) else { return false }
+        let windows = visible.compactMap { row -> (id: UInt32, frame: CGRect)? in
             guard row[kCGWindowOwnerPID as String] as? Int32 == pid, row[kCGWindowLayer as String] as? Int == 0,
-                  let bounds = row[kCGWindowBounds as String] as? Record else { return false }
-            return CGRect(dictionaryRepresentation: bounds as CFDictionary) == frame
+                  let number = row[kCGWindowNumber as String] as? UInt32,
+                  let bounds = row[kCGWindowBounds as String] as? Record,
+                  let rect = CGRect(dictionaryRepresentation: bounds as CFDictionary) else { return nil }
+            return (number, rect)
         }
-        return matches.count == 1 && matches[0][kCGWindowNumber as String] as? UInt32 == id
+        guard let live = windows.first(where: { $0.id == id }), matchesFrame(live.frame) else { return false }
+        return !windows.contains { $0.id != id && $0.frame == live.frame }
     }
 
     func observation(_ snapshot: [String: Any]) throws -> [String: Any] {
@@ -393,7 +402,7 @@ struct ComputerUseWindow {
                 throw ComputerUseError(code)
             }
         }
-        guard let tree = fields["tree_markdown"] as? String, !tree.isEmpty else { throw ComputerUseError("accessibility_tree_unavailable") }
+        let tree = fields["tree_markdown"] as? String ?? ""
         guard fields["screenshot_frame_valid"] as? Bool != false,
               let content = snapshot["content"] as? [Record], let image = content.first(where: { $0["type"] as? String == "image" }),
               let mime = image["mimeType"] as? String, ["image/png", "image/jpeg"].contains(mime),

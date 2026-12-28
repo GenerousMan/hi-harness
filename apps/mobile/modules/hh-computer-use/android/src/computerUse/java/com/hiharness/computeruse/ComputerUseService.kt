@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.PowerManager
+import android.os.SystemClock
+import android.view.accessibility.AccessibilityEvent
 import io.droidmcp.accessibility.DroidMcpAccessibilityService
 
 internal fun Context.unlocked() =
@@ -18,6 +20,13 @@ class ComputerUseService : DroidMcpAccessibilityService() {
     internal var bound: ComputerUseService? = null
       private set
     internal var onInvalidate: (() -> Unit)? = null
+  }
+
+  var lastUiChange = 0L
+    private set
+
+  override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+    lastUiChange = SystemClock.uptimeMillis()
   }
 
   private val screenState = object : BroadcastReceiver() {

@@ -258,12 +258,30 @@ test('a paired Android executor stays connected across changes in system availab
   assert.equal(attachAndroidExecutor(create(), 'pairing', 'Phone'), undefined);
   let accessibility = false;
   let reset = false;
+  const screen = { appId: 'org.example.launcher', windowId: 0, width: 1080, height: 2400 };
+  const frame = { ...screen, tree: 'Home', image: { mimeType: 'image/jpeg', data: 'AA==' } };
+  const blocked = {
+    ok: false,
+    error: 'App did not receive focus',
+    foregroundAppId: screen.appId,
+    windows: [screen],
+  };
   const executor = {
     async execute(action) {
-      if (JSON.parse(action).type === 'status')
+      const command = JSON.parse(action);
+      if (command.type === 'status')
         return JSON.stringify({ ok: true, accessibility, unlocked: true });
       if (!accessibility) return JSON.stringify({ ok: false, error: 'accessibility_required' });
-      assert.deepEqual(JSON.parse(action), { type: 'apps' });
+      if (command.type === 'open') return JSON.stringify(blocked);
+      if (command.type === 'key') {
+        assert.deepEqual(command, { type: 'key', key: 'home' });
+        return JSON.stringify({ ok: true });
+      }
+      if (command.type === 'observe') {
+        assert.deepEqual(command, { type: 'observe' });
+        return JSON.stringify({ ok: true, ...frame });
+      }
+      assert.deepEqual(command, { type: 'apps' });
       return JSON.stringify({ ok: true, apps: [] });
     },
     reset() {
@@ -300,9 +318,9 @@ test('a paired Android executor stays connected across changes in system availab
   });
   const receive = (frame) => emit('onSocketMessage', { socketId, data: JSON.stringify(frame) });
   receive({ version: 1, type: 'ready' });
-  const request = async (type, result) => {
+  const request = async (type, result, fields = {}) => {
     const id = String(calls.sentFrames.length);
-    receive({ version: 1, id, action: { type } });
+    receive({ version: 1, id, action: { type, ...fields } });
     await new Promise(setImmediate);
     assert.deepEqual(JSON.parse(calls.sentFrames.at(-1).text), { version: 1, id, result });
   };
@@ -310,6 +328,9 @@ test('a paired Android executor stays connected across changes in system availab
   await request('apps', { ok: false, error: 'accessibility_required' });
   accessibility = true;
   await request('apps', { ok: true, apps: [] });
+  await request('open', blocked, { appId: 'org.example.test' });
+  await request('key', { ok: true }, { key: 'home' });
+  await request('observe', { ok: true, ...frame });
   assert.equal(calls.openedSockets.length, 1);
   assert.equal(reset, false);
   stop();

@@ -3,6 +3,7 @@ package com.hiharness.computeruse
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.accessibilityservice.GestureDescription.StrokeDescription
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Path
@@ -11,6 +12,7 @@ import android.graphics.Rect
 import android.graphics.Region
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Base64
 import android.view.Display
 import android.view.ViewConfiguration
@@ -27,6 +29,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -52,7 +55,31 @@ internal fun gestureDuration(value: Any, minimum: Long): Long {
   return ms.toLong()
 }
 
+// The plugin already waits once at the end of a batch. Only extend that wait for recent UI changes.
+internal fun remainingSettleMs(now: Long, input: Long, change: Long): Long =
+  (minOf(input + 1200, change + 200) - now).coerceAtLeast(0)
+
+// Only retry the focus read. A launch or an input may already have taken effect.
+internal suspend fun <T : Any> awaitFocus(timeoutMs: Long, read: () -> T?): T? =
+  withTimeoutOrNull(timeoutMs) {
+    var target = read()
+    while (target == null) {
+      delay(75)
+      target = read()
+    }
+    target
+  }
+
+internal fun navigationAction(key: String): Int? = when (key.lowercase()) {
+  "back" -> AccessibilityService.GLOBAL_ACTION_BACK
+  "home" -> AccessibilityService.GLOBAL_ACTION_HOME
+  "recents" -> AccessibilityService.GLOBAL_ACTION_RECENTS
+  else -> null
+}
+
 internal fun validAction(type: String, keys: Set<String>): Boolean {
+  if ((type == "windows" || type == "observe") && keys == setOf("type")) return true
+  if (type == "key" && keys == setOf("type", "key")) return true
   val app = setOf("type", "appId")
   val window = app + "windowId"
   val required = when (type) {
@@ -65,16 +92,28 @@ internal fun validAction(type: String, keys: Set<String>): Boolean {
     "key" -> window + "key"
     else -> return false
   }
-  return keys == required || (type == "long_press" || type == "drag") && keys == required + "durationMs"
+  val timed = type == "long_press" || type == "drag" || type == "swipe"
+  return keys == required || timed && keys == required + "durationMs"
 }
 
-private data class Target(val appId: String, val id: Int, val bounds: Rect, val display: Rect? = null)
+private data class Target(
+  val appId: String,
+  val id: Int,
+  val bounds: Rect,
+  val display: Rect? = null,
+  val screen: Boolean = false,
+) {
+  fun describe(result: JSONObject = JSONObject()) = result
+    .put("appId", appId).put("windowId", id)
+    .put("width", bounds.width()).put("height", bounds.height())
+}
 
 internal class ComputerUseExecutor(private val service: ComputerUseService) {
   private val sdk = DroidMcp.builder()
     .addTool(QueryScreenTool(service))
     .build()
   private var observed: Target? = null
+  private var lastInput = 0L
 
   private fun apps(): Map<String, String> {
     val manager = service.packageManager
@@ -82,7 +121,7 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
     return manager.queryIntentActivities(launcher, 0).associate {
       val id = it.activityInfo.packageName
       id to it.loadLabel(manager).toString().lineSequence().first().trim().take(256).ifBlank { id }
-    } - service.packageName
+    }
   }
 
   suspend fun execute(type: String, action: JSONObject): JSONObject = try {
@@ -98,56 +137,43 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
   }
 
   private suspend fun run(type: String, action: JSONObject): JSONObject {
+    verifyActive()
     if (type in setOf("apps", "open", "windows", "observe")) observed = null
     if (type == "apps") {
       val entries = JSONArray()
-      val active = service.rootInActiveWindow?.packageName?.toString()
+      val active = frontWindow(service.windows)?.root?.packageName?.toString()
       val launchers = withContext(Dispatchers.IO) { apps() }
       launchers.entries.sortedByDescending { it.key == active }.take(512).forEach { (id, name) ->
         entries.put(JSONObject().put("appId", id).put("name", name).put("foreground", id == active))
       }
       return ok().put("apps", entries)
     }
-    val id = action.string("appId", 255)
-    if (id == service.packageName) fail("App unavailable")
-    if (type == "open") {
-      verifyActive()
-      val launch = service.packageManager.getLaunchIntentForPackage(id) ?: fail("App unavailable")
-      if (launch.component?.packageName != id) fail("Invalid app target")
-      service.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-      repeat(40) {
-        delay(100)
-        if (foreground(id) != null) return ok()
-      }
-      fail(if (service.rootInActiveWindow?.packageName?.toString() == id)
-        "Foreground window is covered or not full-screen" else "App did not receive focus")
+    val id = if (action.has("appId")) action.string("appId", 255) else null
+    if (type == "open") return open(requireNotNull(id))
+    if (type == "key" && id == null) {
+      observed = null
+      val key = navigationAction(action.string("key", 16)) ?: fail("Unsupported system key")
+      if (key == AccessibilityService.GLOBAL_ACTION_BACK) rejectHost(service.windows)
+      if (!service.performGlobalAction(key)) fail("System key rejected")
+      lastInput = SystemClock.uptimeMillis()
+      return ok()
     }
-    val target = foreground(id)
+    if (id == service.packageName) fail("App unavailable")
     if (type == "windows") {
+      val target = foreground(id)
       val entries = JSONArray()
-      if (target != null) entries.put(JSONObject().put("windowId", target.id)
-        .put("width", target.bounds.width()).put("height", target.bounds.height()))
+      if (target != null) entries.put(target.describe())
       return ok().put("windows", entries)
     }
-    if (target == null || target.id != action.get("windowId")) fail("Window not focused")
-    if (type != "observe" && observed != target) fail("Observe this window again")
-    val bounds = target.bounds
+    if (type == "observe") return observe(id)
+    requireNotNull(id)
+    // Older targeted clients keep the requested windowId across same-app dialogs.
+    val frame = observed?.takeIf { it.appId == id && (!it.screen || it.id == action.get("windowId")) }
+      ?: fail("Observe this app again")
     when (type) {
-      "observe" -> {
-        val tree = tree(id, bounds)
-        verify(id, target)
-        val image = screenshot(target)
-        verify(id, target)
-        observed = target
-        return ok().put("tree", tree).put("image", image)
-          .put("width", bounds.width()).put("height", bounds.height())
-      }
-      "click", "double_click", "long_press", "swipe", "drag" -> gesture(type, action, target)
+      "click", "double_click", "long_press", "swipe", "drag" -> gesture(type, action, frame)
       "type", "key" -> {
-        val node = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: fail("Focus a text field first")
-        if (node.packageName?.toString() != id || node.windowId != target.id || !node.isEditable ||
-          !node.isEnabled || !node.isFocused || node.isPassword) fail("No safe text field focused")
-        verify(id, target)
+        val node = inputField(id)
         val done = if (type == "type") {
           val text = action.get("text") as String
           require(text.length in 1..1000 && text.none { it.isISOControl() })
@@ -163,11 +189,86 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
       }
       else -> fail("Unsupported Android action")
     }
+    lastInput = SystemClock.uptimeMillis()
     return ok()
   }
 
-  private suspend fun gesture(type: String, action: JSONObject, target: Target) {
-    val bounds = target.bounds
+  private suspend fun open(id: String): JSONObject {
+    // Returning to the host only confirms focus. It never creates an input target.
+    fun focused(): Boolean {
+      if (!service.unlocked()) fail("locked")
+      return frontWindow(service.windows)?.root?.packageName?.toString() == id
+    }
+    if (focused()) return ok()
+    val launch = service.packageManager.getLaunchIntentForPackage(id) ?: fail("App unavailable")
+    if (launch.component?.packageName != id) fail("Invalid app target")
+    try {
+      // Bring the existing task forward without clearing or reordering its activities.
+      service.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: ActivityNotFoundException) {
+      return openFailure("App unavailable")
+    } catch (_: SecurityException) {
+      return openFailure("App launch denied")
+    }
+    if (awaitFocus(4000) { if (focused()) Unit else null } != null) return ok()
+    return openFailure("App did not receive focus")
+  }
+
+  private fun openFailure(reason: String): JSONObject {
+    val layers = service.windows
+    val active = frontWindow(layers)?.root?.packageName?.toString()
+    val entries = JSONArray()
+    for (window in layers) {
+      if (!window.isSurface()) continue
+      val owner = window.root?.packageName?.toString() ?: continue
+      val bounds = Rect().apply { window.getBoundsInScreen(this) }
+      if (!bounds.isEmpty) entries.put(Target(owner, window.id, bounds).describe())
+      if (entries.length() == 8) break
+    }
+    return JSONObject().put("ok", false).put("error", reason)
+      .put("foregroundAppId", active ?: JSONObject.NULL).put("windows", entries)
+  }
+
+  private suspend fun observe(id: String?): JSONObject {
+    while (lastInput != 0L) {
+      val wait = remainingSettleMs(SystemClock.uptimeMillis(), lastInput, service.lastUiChange)
+      if (wait == 0L) break
+      delay(wait)
+    }
+    lastInput = 0L
+    val target = awaitFocus(1500) { foreground(id) } ?: fail("Window not focused")
+    val tree = tree(target.appId, target.bounds)
+    // Discard a mixed frame if the foreground changes during tree or image capture.
+    if (foreground(id) != target) fail("Foreground app changed")
+    val image = screenshot(target)
+    if (foreground(id) != target) fail("Foreground app changed")
+    observed = target
+    return target.describe(ok()).put("tree", tree).put("image", image)
+  }
+
+  private suspend fun inputField(id: String): AccessibilityNodeInfo {
+    // When a click opens a search page, the old window can disappear before the new field gets focus.
+    repeat(9) { attempt ->
+      if (attempt > 0) delay(50)
+      verifyActive()
+      val root = frontWindow(service.windows)?.root ?: return@repeat
+      if (root.packageName?.toString() != id) fail("Foreground app changed")
+      val node = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+        ?.takeIf { it.packageName?.toString() == id && it.windowId == root.windowId }
+        ?: root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+        ?: return@repeat
+      if (node.packageName?.toString() != id) return@repeat
+      if (node.isEditable || node.actionList.any {
+          it.id == AccessibilityNodeInfo.ACTION_SET_TEXT ||
+            it.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id
+        }) return node
+    }
+    fail("Focus a text field first")
+  }
+
+  private suspend fun gesture(type: String, action: JSONObject, frame: Target) {
+    // All coordinates in a batch refer to the screenshot that started it.
+    val bounds = frame.bounds
     fun point(x: String, y: String) = Point(
       bounds.left + coordinate(action.get(x), bounds.width()),
       bounds.top + coordinate(action.get(y), bounds.height()),
@@ -181,18 +282,18 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
       lineTo(end.x.toFloat(), end.y.toFloat())
     }
     val path = strokePath(to)
-    verifyGesture(target, from, to)
+    verifyPress(frame, from)
     when (type) {
       "click", "double_click" -> {
         dispatch(StrokeDescription(path, 0, 50))
         if (type == "double_click") {
           delay(60)
-          verifyGesture(target, from, to)
+          verifyPress(frame, from)
           dispatch(StrokeDescription(path, 0, 50))
         }
       }
       "long_press" -> dispatch(StrokeDescription(path, 0, gestureDuration(action.opt("durationMs") ?: 800, 500)))
-      "swipe" -> dispatch(StrokeDescription(path, 0, 300))
+      "swipe" -> dispatch(StrokeDescription(path, 0, gestureDuration(action.opt("durationMs") ?: 300, 100)))
       "drag" -> {
         val duration = gestureDuration(action.opt("durationMs") ?: 600, 100)
         val hold = StrokeDescription(strokePath(from), 0, 1, true)
@@ -202,25 +303,13 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
         try {
           // A stationary continued stroke can report completion as soon as the finger goes down.
           delay(ViewConfiguration.getLongPressTimeout() + 100L)
-          verifyGesture(target, from, to)
+          verifyPress(frame, from)
           dispatch(move) { submitted = true }
         } finally {
           if (!submitted) lift(hold)
         }
       }
     }
-  }
-
-  private suspend fun verifyGesture(target: Target, from: Point, to: Point) {
-    verify(target.appId, target)
-    // Global gestures must not cross a keyboard, popup or another app.
-    val layers = service.windows
-    val window = layers.singleOrNull { it.id == target.id } ?: fail("Window unavailable")
-    val area = Rect(minOf(from.x, to.x), minOf(from.y, to.y),
-      maxOf(from.x, to.x) + 1, maxOf(from.y, to.y) + 1)
-    if (layers.any {
-        it.layer > window.layer && Rect.intersects(area, Rect().apply { it.getBoundsInScreen(this) })
-      }) fail("Gesture covered by another window")
   }
 
   // A continued stroke keeps its pointer down even after the completion callback.
@@ -246,48 +335,82 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
     else cont.resumeWithException(ActionFailure("Gesture rejected"))
   }
 
-  private fun foreground(id: String): Target? {
-    if (!service.unlocked()) fail("locked")
-    val root = service.rootInActiveWindow ?: return null
-    if (root.packageName?.toString() != id) return null
+  private fun AccessibilityWindowInfo.isSurface() =
+    displayId == Display.DEFAULT_DISPLAY &&
+      (type == AccessibilityWindowInfo.TYPE_APPLICATION || type == AccessibilityWindowInfo.TYPE_SYSTEM)
+
+  private fun frontWindow(layers: List<AccessibilityWindowInfo>): AccessibilityWindowInfo? {
+    val surfaces = layers.filter { it.isSurface() }
+    // Keyboards and accessibility overlays may be active while an app owns input focus.
+    return surfaces.firstOrNull { it.isFocused && it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+      ?: surfaces.firstOrNull { it.isFocused }
+      ?: surfaces.firstOrNull { it.isActive }
+      ?: service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.let { field ->
+        surfaces.firstOrNull { it.id == field.windowId }
+      }
+  }
+
+  private fun rejectHost(layers: List<AccessibilityWindowInfo>) {
+    for (layer in layers) {
+      if (layer.displayId == Display.DEFAULT_DISPLAY && layer.root?.packageName?.toString() == service.packageName)
+        fail("App unavailable")
+    }
+  }
+
+  private suspend fun verifyPress(frame: Target, point: Point) {
+    verifyActive()
     val layers = service.windows
-    val window = layers.singleOrNull {
-      it.id == root.windowId && it.id > 0 && it.isActive && it.isFocused &&
-        it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.displayId == Display.DEFAULT_DISPLAY
-    } ?: return null
+    val id = frame.appId
+    val target = foreground(if (frame.screen) null else id, layers)
+    if (target == null || target.appId != id || frame.screen && target.bounds != frame.bounds)
+      fail("Foreground app changed")
+    if (!target.bounds.contains(point.x, point.y)) fail("Point outside the app window")
+    // Android routes a stroke at touch-down. A display frame can include another app below a dialog.
+    for (layer in layers) {
+      if (!layer.isSurface()) continue
+      val region = Region().apply { layer.getRegionInScreen(this) }
+      if (layer.id == target.id) {
+        if (frame.screen && !region.contains(point.x, point.y)) fail("Point outside the app window")
+        break
+      }
+      if (region.contains(point.x, point.y) && layer.root?.packageName?.toString() != id)
+        fail("Touch targets another app")
+    }
+  }
+
+  private fun foreground(id: String?, layers: List<AccessibilityWindowInfo> = service.windows): Target? {
+    if (!service.unlocked()) fail("locked")
+    val window = frontWindow(layers) ?: return null
+    val owner = window.root?.packageName?.toString() ?: return null
+    if (owner == service.packageName) fail("App unavailable")
+    if (id != null && owner != id) return null
     val bounds = Rect().apply { window.getBoundsInScreen(this) }
     if (bounds.isEmpty) return null
+    if (id == null) {
+      // A display capture can also see the host behind a dialog or in split screen.
+      rejectHost(layers)
+      val display = service.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+      return Target(owner, window.id, display, display, screen = true)
+    }
     if (Build.VERSION.SDK_INT >= 34) return Target(id, window.id, bounds)
 
-    // Android 12–13 capture the display. Only expose unobstructed full-screen app content.
+    // Older Android versions capture the display. Crop to this app or its dialog.
+    rejectHost(layers)
     val metrics = service.getSystemService(WindowManager::class.java).maximumWindowMetrics
     val display = metrics.bounds
     val content = Rect(display).apply {
       inset(metrics.windowInsets.getInsetsIgnoringVisibility(
         WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()))
     }
-    // Some systems report edge gestures as windows instead of navigation insets.
-    // Exclude those strips from both the capture and the input coordinate space.
-    val edge = (32 * service.resources.displayMetrics.density).toInt()
     for (layer in layers) {
-      if (layer.layer <= window.layer) continue
-      val cover = Rect().apply { layer.getBoundsInScreen(this) }
-      if (!Rect.intersects(content, cover)) continue
-      if (layer.type != AccessibilityWindowInfo.TYPE_SYSTEM || layer.isFocused || layer.isActive)
-        return null
-      when {
-        cover.height() >= display.height() / 2 && cover.right <= display.left + edge ->
-          content.left = cover.right
-        cover.height() >= display.height() / 2 && cover.left >= display.right - edge ->
-          content.right = cover.left
-        cover.width() >= display.width() / 2 && cover.top >= display.bottom - edge ->
-          content.bottom = cover.top
-        else -> return null
+      if (layer.type != AccessibilityWindowInfo.TYPE_INPUT_METHOD || layer.layer <= window.layer) continue
+      val keyboard = Rect().apply { layer.getBoundsInScreen(this) }
+      if (keyboard.bottom >= content.bottom && keyboard.width() >= content.width() / 2 &&
+        keyboard.top > content.top && keyboard.top < content.bottom) {
+        content.bottom = keyboard.top
       }
     }
-    if (content.isEmpty || !bounds.contains(content) || window.isInPictureInPictureMode) return null
-    val visible = Region().apply { window.getRegionInScreen(this) }
-    if (Region(content).op(visible, Region.Op.DIFFERENCE)) return null
+    if (!content.intersect(bounds)) return null
     return Target(id, window.id, content, display)
   }
 
@@ -296,27 +419,23 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
     if (!service.unlocked()) fail("locked")
   }
 
-  private suspend fun verify(id: String, target: Target) {
-    verifyActive()
-    if (foreground(id) != target) fail("Window changed")
-  }
-
   private suspend fun tree(id: String, bounds: Rect): String {
     val result = withContext(Dispatchers.Default) { sdk.callTool("query_screen", emptyMap()) }
-    if (!result.isSuccess) fail("Window not readable")
+    val out = StringBuilder("Android image pixels [left,top,right,bottom]. Type replaces the focused field. Enter submits.\n")
+    // The system may expose the keyboard or a floating control as the active accessibility root.
+    if (!result.isSuccess) return out.append("Tree unavailable").toString()
     val root = JSONObject(requireNotNull(result.data))
-    if (root.getString("package_name") != id) fail("Window changed")
+    if (root.getString("package_name") != id) return out.append("App tree unavailable").toString()
     val nodes = root.getJSONArray("nodes")
-    val out = StringBuilder("Android window pixels [left,top,right,bottom]. Type replaces the focused field. Enter submits.\n")
     for (i in 0 until nodes.length()) {
       val node = nodes.getJSONObject(i)
-      if (node.optBoolean("is_password")) fail("Protected input")
       if (node.optString("package") != id) continue
       val box = node.getJSONObject("bounds")
       val area = Rect(box.getInt("left"), box.getInt("top"), box.getInt("right"), box.getInt("bottom"))
       if (!area.intersect(bounds)) continue
-      val labels = listOfNotNull(node.opt("text") as? String, node.opt("content_description") as? String)
-        .distinct().joinToString(" ").take(512)
+      val labels = if (node.optBoolean("is_password")) "[password]" else
+        listOfNotNull(node.opt("text") as? String, node.opt("content_description") as? String)
+          .distinct().joinToString(" ").take(512)
       val flags = listOf("clickable", "editable", "focused", "selected", "scrollable")
         .filter { node.optBoolean(it) }.joinToString(" ")
       if (labels.isBlank() && flags.isBlank()) continue
@@ -345,7 +464,8 @@ internal class ComputerUseExecutor(private val service: ComputerUseService) {
           if (cont.isActive) cont.resumeWithException(ActionFailure("Window capture failed ($errorCode)"))
         }
       }
-      if (Build.VERSION.SDK_INT >= 34) service.takeScreenshotOfWindow(target.id, service.mainExecutor, callback)
+      if (Build.VERSION.SDK_INT >= 34 && !target.screen)
+        service.takeScreenshotOfWindow(target.id, service.mainExecutor, callback)
       else service.takeScreenshot(Display.DEFAULT_DISPLAY, service.mainExecutor, callback)
     }
     try {

@@ -1,10 +1,50 @@
 package com.hiharness.computeruse
 
+import android.accessibilityservice.AccessibilityService
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class ComputerUseTest {
+  @Test
+  fun screenReadsAndNavigationCanOmitTheWindowButInputsCannot() {
+    val screen = setOf("type")
+    for (type in listOf("observe", "windows")) {
+      assertEquals(true, validAction(type, screen))
+      assertEquals(false, validAction(type, screen + "windowId"))
+    }
+    assertEquals(false, validAction("observe", screen + "appId"))
+    assertEquals(false, validAction("open", screen))
+    assertEquals(false, validAction("click", screen + setOf("x", "y")))
+    assertEquals(false, validAction("type", screen + "text"))
+    assertEquals(true, validAction("key", screen + "key"))
+    assertEquals(false, validAction("key", screen + setOf("key", "appId")))
+    assertEquals(false, validAction("key", screen + setOf("key", "modifiers")))
+    assertEquals(AccessibilityService.GLOBAL_ACTION_BACK, navigationAction("Back"))
+    assertEquals(AccessibilityService.GLOBAL_ACTION_HOME, navigationAction("home"))
+    assertEquals(AccessibilityService.GLOBAL_ACTION_RECENTS, navigationAction("recents"))
+    assertEquals(null, navigationAction("enter"))
+    assertEquals(null, navigationAction("notifications"))
+  }
+
+  @Test
+  fun focusCanMoveToANewActivityButWaitingIsBounded() = runBlocking {
+    var reads = 0
+    val window = awaitFocus(1500) { if (++reads < 3) null else 12 }
+    assertEquals(12, window)
+    assertEquals(3, reads)
+    assertEquals(null, awaitFocus<Int>(100) { null })
+  }
+
+  @Test
+  fun stoppingCancelsFocusPolling() {
+    assertThrows(CancellationException::class.java) {
+      runBlocking { awaitFocus<Int>(1500) { throw CancellationException() } }
+    }
+  }
+
   @Test
   fun acceptsOnlyTheExposedWindowActionsAndFields() {
     val window = setOf("type", "appId", "windowId")
@@ -21,13 +61,22 @@ class ComputerUseTest {
     assertEquals(true, validAction("long_press", point))
     assertEquals(true, validAction("long_press", point + "durationMs"))
     assertEquals(true, validAction("swipe", path))
-    assertEquals(false, validAction("swipe", path + "durationMs"))
+    assertEquals(true, validAction("swipe", path + "durationMs"))
+    assertEquals(false, validAction("swipe", path - "toY" + "durationMs"))
     assertEquals(true, validAction("drag", path))
     assertEquals(true, validAction("drag", path + "durationMs"))
     assertEquals(false, validAction("drag", path - "toY"))
     assertEquals(false, validAction("key", window + setOf("key", "modifiers")))
     assertEquals(false, validAction("observe", window + "outputPath"))
     assertEquals(false, validAction("unknown", window))
+  }
+
+  @Test
+  fun waitsOnlyForRecentUiChangesAndCapsContinuousAnimation() {
+    assertEquals(0L, remainingSettleMs(now = 1300, input = 1000, change = 1050))
+    assertEquals(150L, remainingSettleMs(now = 1300, input = 1000, change = 1250))
+    assertEquals(50L, remainingSettleMs(now = 2150, input = 1000, change = 2150))
+    assertEquals(0L, remainingSettleMs(now = 2200, input = 1000, change = 2200))
   }
 
   @Test

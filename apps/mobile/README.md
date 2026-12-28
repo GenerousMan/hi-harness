@@ -47,9 +47,17 @@ The paired session connects the Android adapter to the Runtime. The adapter repo
 
 配对登录后，Android 设备操作服务随会话连接到 Runtime，助手可以查询手机是否解锁、小嗨无障碍服务是否已运行。在 Android 系统无障碍设置中启用小嗨并解锁设备后，助手可以打开应用、查看和操作前台窗口，小嗨本身可在后台运行。锁屏或关闭无障碍服务会停止操作，设备操作服务保持连接。退出登录会断开连接。密码登录不启用设备操作。
 
-Android 14+ captures the individual window. Android 12–13 capture the display locally and crop out system bars before sending the full-screen app's content. A detected overlay or keyboard can block operations. Brief notifications and transparent overlays can still appear in images shared with the Runtime and model.
+With Build 8 and `hi-cua` 1.4.0, pass just `deviceId` to `cua_observe` for the entire default display, including the launcher, recent tasks, keyboard and system dialogs. The image shared with the Runtime and model can contain notifications and other apps. The tree describes the foreground package when available. Text input replaces the focused field, including password fields. The tree omits password values.
 
-Android 14 及以上使用单窗口截图。Android 12、13 在手机本地截屏并裁掉系统栏，仅支持全屏前台应用。检测到窗口遮挡或软键盘时，操作可能中止。短暂通知或透明浮层仍可能出现在发给 Runtime 和模型的图片里。
+Build 8 搭配 `hi-cua` 1.4.0 时，给 `cua_observe` 只传 `deviceId` 即可查看整个主屏幕，包括桌面、最近任务、键盘和系统弹窗。发给 Runtime 和模型的截图可能包含通知及其他应用的内容。控件树只返回前台包可读取的节点。文字输入会替换当前聚焦输入框的内容，包括密码框。控件树隐藏密码值。
+
+For a targeted observation, include `appId` and `windowId`. Android 14+ captures the individual window. Android 12–13 crop the display locally to the app or dialog, excluding system bars and a docked keyboard when detected. Overlays can still appear. If focus drops during a page change, the adapter waits up to 1.5 seconds for a window after the usual rendering delay.
+
+同时传入 `appId` 和 `windowId` 可定向观察。Android 14 及以上截取单个窗口。Android 12、13 在本地裁出应用或弹窗区域，排除系统栏和识别到的底部键盘，仍可能拍到浮层。换页暂时失焦时，执行器在常规渲染等待后最多再等 1.5 秒。
+
+If the OS blocks `cua_open`, inspect the foreground package and window summary. Send `cua_key` with `deviceId` and `back`, `home` or `recents`, then observe again. Opening `com.hiharness.mobile` only brings hi harness to the foreground. Observation, input and Back are blocked on the host. Home and Recents can leave it.
+
+系统拦截 `cua_open` 时，先看回执中的前台包名和窗口摘要。可以给 `cua_key` 传 `deviceId` 和 `back`、`home` 或 `recents`，再观察当前屏幕。打开 `com.hiharness.mobile` 只能将小嗨带回前台。禁止查看、操作小嗨及在其中按返回键，可以用主页键或最近任务离开。
 
 ### Sign-in and saved connections / 登录与已保存的连接
 

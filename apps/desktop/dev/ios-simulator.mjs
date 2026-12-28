@@ -14,15 +14,19 @@ const runnerSchema = z.strictObject({
 });
 const appId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/);
 const target = { appId, windowId: z.int().positive() };
+const activeApp = z.object({ bundleId: appId, pid: target.windowId });
+const hostAppId = 'com.hiharness.mobile';
 const coordinate = z.number().nonnegative().lt(65536);
 const point = { ...target, x: coordinate, y: coordinate };
 const path = { ...target, fromX: coordinate, fromY: coordinate, toX: coordinate, toY: coordinate };
-const actionSchema = z.discriminatedUnion('type', [
+const movementMs = z.int().min(100).max(2000);
+const actionSchema = z.union([
   z.strictObject({ type: z.literal('status') }),
   z.strictObject({ type: z.literal('release') }),
   z.strictObject({ type: z.literal('apps') }),
   z.strictObject({ type: z.literal('open'), appId }),
-  z.strictObject({ type: z.literal('windows'), appId }),
+  z.strictObject({ type: z.literal('windows'), appId: appId.optional() }),
+  z.strictObject({ type: z.literal('observe') }),
   z.strictObject({ type: z.literal('observe'), ...target }),
   z.strictObject({ type: z.literal('click'), ...point }),
   z.strictObject({ type: z.literal('double_click'), ...point }),
@@ -31,12 +35,9 @@ const actionSchema = z.discriminatedUnion('type', [
     ...point,
     durationMs: z.int().min(500).max(2000).default(800),
   }),
-  z.strictObject({ type: z.literal('swipe'), ...path }),
-  z.strictObject({
-    type: z.literal('drag'),
-    ...path,
-    durationMs: z.int().min(100).max(2000).default(600),
-  }),
+  z.strictObject({ type: z.literal('swipe'), ...path, durationMs: movementMs.default(300) }),
+  z.strictObject({ type: z.literal('drag'), ...path, durationMs: movementMs.default(600) }),
+  z.strictObject({ type: z.literal('key'), key: z.literal('home') }),
   z.strictObject({ type: z.literal('key'), ...target, key: z.string().min(1).max(16) }),
   z.strictObject({ type: z.literal('type'), ...target, text: z.string().min(1).max(1000) }),
 ]);
@@ -172,7 +173,7 @@ function describe(root, width, height) {
     for (const child of node.children ?? []) visit(child, depth + 1);
   }
   visit(root, 0);
-  if (!tree) throw new Error('empty_accessibility_tree');
+  if (!tree) return '';
   return (
     'Screen bounds in points [x,y,width,height]. Nodes may be obscured. Check the screenshot.\n' +
     tree
@@ -189,9 +190,11 @@ const keys = new Map([
 const failure = (error) => ({ ok: false, error });
 
 // An iPhone exposes one foreground surface. Its live PID invalidates window IDs on app restart.
-export function simulatorActions(listApps, request) {
+export function simulatorActions(listApps, request, restriction) {
   let observed;
   let apps;
+  const allowed = (id) => !restriction || restriction.some((app) => app.appId === id);
+  const installed = async (signal) => (await listApps(signal)).filter((app) => allowed(app.appId));
   return async (input, signal) => {
     const parsed = actionSchema.safeParse(input);
     if (!parsed.success) return failure('invalid_action');
@@ -202,51 +205,78 @@ export function simulatorActions(listApps, request) {
       apps = observed = undefined;
       return { ok: true };
     }
+    const call = (path, data) => request(path, data, signal);
+    if ((await call('/wda/locked')) !== false) {
+      observed = undefined;
+      return failure('locked');
+    }
+    if (type === 'key' && !appId) {
+      observed = undefined;
+      await call('/wda/pressButton', { name: 'home' });
+      return { ok: true };
+    }
     if (type === 'apps') {
       observed = undefined;
-      apps = await listApps(signal);
+      apps = await installed(signal);
       return { ok: true, apps };
     }
     if (type === 'open' || type === 'windows' || type === 'observe') observed = undefined;
-    apps ??= await listApps(signal);
-    if (!apps.some((app) => app.appId === appId)) return failure('application_unavailable');
-    const call = (path, data) => request(path, data, signal);
 
-    async function focused() {
-      const current = await call('/wda/activeAppInfo');
-      return current.bundleId === appId &&
-        Number.isSafeInteger(current.pid) &&
-        current.pid > 0 &&
-        (windowId === undefined || current.pid === windowId)
-        ? current.pid
-        : null;
+    // System surfaces such as SpringBoard can be in front without a launchable app entry.
+    async function foreground() {
+      const result = activeApp.safeParse(await call('/wda/activeAppInfo'));
+      if (!result.success || !allowed(result.data.bundleId)) return null;
+      return { appId: result.data.bundleId, windowId: result.data.pid };
+    }
+    async function screenSize() {
+      const { width, height } = (await call('/wda/screen')).screenSize;
+      if (
+        ![width, height].every((value) => Number.isFinite(value) && value > 0 && value <= 65536)
+      ) {
+        throw new Error('invalid_screen_geometry');
+      }
+      return { width, height };
     }
     if (type === 'open') {
+      apps ??= await installed(signal);
+      if (!apps.some((app) => app.appId === appId)) return failure('application_unavailable');
       await call('/wda/apps/launch', { bundleId: appId });
       // Launch can finish before SpringBoard transfers focus. Never replay the action.
+      let current;
       for (let attempt = 0; attempt < 12; attempt++) {
         if (attempt) await sleep(150, undefined, { signal });
-        if (await focused()) return { ok: true };
+        current = await foreground();
+        if (current?.appId === appId) return { ok: true };
       }
-      return failure('activation_failed');
+      return {
+        ...failure('activation_failed'),
+        foregroundAppId: current?.appId ?? null,
+        windows: current ? [{ ...current, ...(await screenSize()) }] : [],
+      };
     }
-
-    const { width, height } = (await call('/wda/screen')).screenSize;
-    if (![width, height].every((value) => Number.isFinite(value) && value > 0 && value <= 65536)) {
-      throw new Error('invalid_screen_geometry');
+    const { width, height } = await screenSize();
+    const current = await foreground();
+    if (current?.appId === hostAppId || appId === hostAppId || (appId && !allowed(appId))) {
+      observed = undefined;
+      return failure('application_unavailable');
     }
-    const pid = await focused();
+    const matches = current && (!appId || appId === current.appId);
     if (type === 'windows') {
-      return { ok: true, windows: pid ? [{ windowId: pid, width, height }] : [] };
+      return { ok: true, windows: matches ? [{ ...current, width, height }] : [] };
     }
-    if (!pid) {
+    if (!matches || (windowId !== undefined && windowId !== current.windowId)) {
       observed = undefined;
       return failure('window_not_focused');
+    }
+    async function focused() {
+      const latest = await foreground();
+      return latest?.appId === current.appId && latest.windowId === current.windowId;
     }
     if (type === 'observe') {
       const tree = describe(await call(sourcePath), width, height);
       if (!(await focused())) return failure('window_not_focused');
       const data = await call('/screenshot');
+      if ((await call('/wda/locked')) !== false) return failure('locked');
       if (!(await focused())) return failure('window_not_focused');
       if (typeof data !== 'string' || data.length > 4 * 1024 * 1024) {
         return failure('window_capture_unavailable');
@@ -258,15 +288,15 @@ export function simulatorActions(listApps, request) {
           ? 'image/jpeg'
           : null;
       if (!mimeType) return failure('window_capture_unavailable');
-      const latest = (await call('/wda/screen')).screenSize;
+      const latest = await screenSize();
       if (width !== latest.width || height !== latest.height) return failure('window_changed');
       signal?.throwIfAborted();
-      observed = { appId, pid, width, height };
-      return { ok: true, tree, width, height, image: { mimeType, data } };
+      observed = { ...current, width, height };
+      return { ok: true, ...observed, tree, image: { mimeType, data } };
     }
     if (
       observed?.appId !== appId ||
-      observed.pid !== pid ||
+      observed.windowId !== windowId ||
       observed.width !== width ||
       observed.height !== height
     ) {
@@ -293,7 +323,7 @@ export function simulatorActions(listApps, request) {
       // WDA only advances the clock for a pause. Anchor the hold before XCTest interpolates the move.
       if (type === 'drag') actions.push({ ...start, duration: 600 });
       actions.push(
-        { type: 'pointerMove', x: toX, y: toY, duration: action.durationMs ?? 300 },
+        { type: 'pointerMove', x: toX, y: toY, duration: action.durationMs },
         { type: 'pointerUp', button: 0 },
       );
       await call('/actions', {
@@ -309,9 +339,9 @@ export function simulatorActions(listApps, request) {
       } else if (/\p{Cc}/u.test(text)) return failure('invalid_text');
       await call('/wda/keys', { value: [text] });
     }
-    if (await focused()) return { ok: true };
-    observed = undefined;
-    return { ...failure('window_changed'), outcome: 'unknown' };
+    // After WDA acknowledges input, an app switch invalidates only the old frame.
+    if (!(await focused())) observed = undefined;
+    return { ok: true };
   };
 }
 
@@ -325,8 +355,7 @@ export async function createSimulatorExecutor(config, apps, signal) {
       timeout: 5000,
       maxBuffer: 8 * 1024 * 1024,
     });
-    const all = await decodeApps(result.stdout, signal);
-    return restriction ? all.filter((app) => restriction.some((a) => a.appId === app.appId)) : all;
+    return decodeApps(result.stdout, signal);
   }
   const controller = new AbortController();
   const lifetime = AbortSignal.any([signal, controller.signal]);
@@ -350,11 +379,15 @@ export async function createSimulatorExecutor(config, apps, signal) {
   if (!status.value.ready || status.sessionId || !status.value.ios?.simulatorVersion) {
     throw new Error('idle_simulator_runner_required');
   }
+  // Bound XCTest's idle checks on animated screens. The plugin waits once at the end of a batch.
+  const idleSeconds = 0.9;
   const session = await wda(
     port,
     '/session',
     {
-      capabilities: { alwaysMatch: { disableAutomaticScreenshots: true, waitForIdleTimeout: 2 } },
+      capabilities: {
+        alwaysMatch: { disableAutomaticScreenshots: true, waitForIdleTimeout: idleSeconds },
+      },
     },
     startup,
   );
@@ -376,8 +409,13 @@ export async function createSimulatorExecutor(config, apps, signal) {
     await wda(port, base, null, closing, 'DELETE');
   }
   try {
-    const act = simulatorActions(installed, call);
-    await wda(port, base + '/appium/settings', { settings: { screenshotQuality: 2 } }, startup);
+    const act = simulatorActions(installed, call, restriction);
+    await wda(
+      port,
+      base + '/appium/settings',
+      { settings: { screenshotQuality: 2, animationCoolOffTimeout: idleSeconds } },
+      startup,
+    );
     return {
       async execute(action, cancellation) {
         if (action?.type === 'release') return act(action);

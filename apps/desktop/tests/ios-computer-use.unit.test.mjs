@@ -18,6 +18,7 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
   const execute = simulatorActions(
     async () => apps,
     async (path, body) => {
+      if (path === '/wda/locked') return false;
       if (path === '/wda/screen') return size;
       if (path.startsWith('/source?'))
         return { type: 'Button', rect: { x: 1, y: 1, width: 3, height: 3 } };
@@ -29,7 +30,7 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
   assert.deepEqual(await execute({ type: 'status' }), { ok: true, platform: 'ios' });
   assert.deepEqual(await execute({ type: 'apps' }), { ok: true, apps });
   assert.deepEqual((await execute({ type: 'windows', appId })).windows, [
-    { windowId: target.windowId, ...screen.screenSize },
+    { ...target, ...screen.screenSize },
   ]);
   for (const action of [
     { type: 'open', appId: 'blocked' },
@@ -43,6 +44,8 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
   assert.deepEqual(writes, []);
   await execute({ type: 'open', appId });
   const observation = await execute({ type: 'observe', ...target });
+  assert.equal(observation.appId, appId);
+  assert.equal(observation.windowId, target.windowId);
   assert.deepEqual({ width: observation.width, height: observation.height }, screen.screenSize);
   assert.equal(
     (await execute({ type: 'click', ...target, x: 410, y: 2 })).error,
@@ -53,6 +56,8 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
   const path = { ...target, fromX: 24, fromY: 75, toX: 180, toY: 45 };
   for (const action of [
     { type: 'swipe', ...path, toY: 900 },
+    { type: 'swipe', ...path, durationMs: 99 },
+    { type: 'swipe', ...path, durationMs: 2001 },
     { type: 'drag', ...path, fromX: 410 },
     { type: 'drag', ...path, toX: 24, toY: 75 },
     { type: 'long_press', ...point, durationMs: 499 },
@@ -64,6 +69,7 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
   await execute({ type: 'double_click', ...point });
   await execute({ type: 'long_press', ...point });
   await execute({ type: 'swipe', ...path });
+  await execute({ type: 'swipe', ...path, durationMs: 720 });
   await execute({ type: 'drag', ...path, durationMs: 950 });
   size = { screenSize: { width: 900, height: 410 } };
   const key = { type: 'key', ...target, key: 'enter' };
@@ -88,6 +94,7 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
     ['/wda/doubleTap', { x: 24, y: 75 }],
     ['/wda/touchAndHold', { x: 24, y: 75, duration: 0.8 }],
     touches([...down, { type: 'pointerMove', x: 180, y: 45, duration: 300 }, up]),
+    touches([...down, { type: 'pointerMove', x: 180, y: 45, duration: 720 }, up]),
     touches([
       ...down,
       { type: 'pointerMove', x: 24, y: 75, duration: 600 },
@@ -99,14 +106,17 @@ test('iOS exposes allowed apps and only accepts logical input on the focused pro
 
 test('iOS discards captures on focus loss and bounds visible accessibility text', async () => {
   let screenshot = '/9j/2Q==';
+  let emptyTree = false;
   let loseFocus = false;
   let focused = true;
   const execute = simulatorActions(
     async () => apps,
     async (path) => {
+      if (path === '/wda/locked') return false;
       if (path === '/wda/screen') return screen;
       if (path === '/wda/activeAppInfo') return focused ? active : { ...active, pid: 88 };
       if (path.startsWith('/source?')) {
+        if (emptyTree) return { children: [] };
         const query = new URL(path, 'http://localhost').searchParams;
         assert.equal(query.get('format'), 'json');
         assert.ok(query.get('excluded_attributes').split(',').includes('visible'));
@@ -130,12 +140,148 @@ test('iOS discards captures on focus loss and bounds visible accessibility text'
   assert.match(result.tree, /StaticText \[20,40,100,10\] visible/);
   assert.doesNotMatch(result.tree, /hidden|offscreen/);
   assert.equal(result.image.mimeType, 'image/jpeg');
+  emptyTree = true;
   screenshot = 'iVBORw0KGgo=';
-  assert.equal((await execute(action)).image.mimeType, 'image/png');
+  const canvas = await execute(action);
+  assert.equal(canvas.image.mimeType, 'image/png');
+  assert.equal(canvas.tree, '');
   screenshot = 'dGVzdA==';
   assert.equal((await execute(action)).error, 'window_capture_unavailable');
   loseFocus = true;
   assert.deepEqual(await execute(action), { ok: false, error: 'window_not_focused' });
+});
+
+const springboard = { bundleId: 'com.apple.springboard', pid: 80 };
+const host = { bundleId: 'com.hiharness.mobile', pid: 81 };
+const tap = { type: 'click', ...target, x: 18, y: 12 };
+const home = { type: 'key', key: 'home' };
+
+function simulator(restriction) {
+  const phone = { active, locked: false, writes: [], captures: 0 };
+  phone.execute = simulatorActions(
+    async () => [...apps, { appId: host.bundleId, name: 'hi harness' }],
+    async (path, body) => {
+      if (path === '/wda/locked') return phone.locked;
+      if (path === '/wda/screen') return screen;
+      if (path === '/wda/activeAppInfo') return phone.active;
+      if (path.startsWith('/source?')) {
+        phone.captures++;
+        return { children: [] };
+      }
+      if (path === '/screenshot') {
+        phone.captures++;
+        if (phone.lockOnCapture) phone.locked = true;
+        return '/9j/2Q==';
+      }
+      phone.writes.push([path, body]);
+      if (path === '/wda/pressButton') phone.active = springboard;
+      if (path === '/wda/tap') phone.active = active;
+    },
+    restriction,
+  );
+  return phone;
+}
+
+test('iOS Home needs no focus and a screen tap can switch apps without carrying input over', async () => {
+  const phone = simulator();
+  const { execute } = phone;
+  phone.active = null;
+  for (const invalid of [
+    { type: 'observe', appId },
+    { type: 'observe', windowId: 51 },
+    { type: 'key', key: 'back' },
+    { type: 'key', key: 'enter' },
+    { ...home, x: 8 },
+  ]) {
+    assert.equal((await execute(invalid)).error, 'invalid_action');
+  }
+  assert.deepEqual(await execute(home), { ok: true });
+  const launcher = { appId: springboard.bundleId, windowId: springboard.pid };
+  assert.deepEqual((await execute({ type: 'windows' })).windows, [
+    { ...launcher, ...screen.screenSize },
+  ]);
+  assert.deepEqual((await execute({ type: 'windows', appId })).windows, []);
+  const frame = await execute({ type: 'observe' });
+  assert.equal(frame.appId, launcher.appId);
+  assert.equal(frame.windowId, launcher.windowId);
+  assert.equal(frame.image.mimeType, 'image/jpeg');
+  const launch = { ...tap, ...launcher };
+  assert.deepEqual(await execute(launch), { ok: true });
+  assert.equal((await execute(launch)).error, 'window_not_focused');
+  assert.equal((await execute(tap)).error, 'observe_again');
+  const next = await execute({ type: 'observe' });
+  assert.equal(next.appId, target.appId);
+  assert.equal(next.windowId, target.windowId);
+  assert.deepEqual(await execute(tap), { ok: true });
+  assert.deepEqual(phone.writes, [
+    ['/wda/pressButton', { name: 'home' }],
+    ['/wda/tap', { x: 18, y: 12 }],
+    ['/wda/tap', { x: 18, y: 12 }],
+  ]);
+});
+
+test('iOS enforces the app restriction on discovery, launch, current screens and input', async () => {
+  const phone = simulator(apps);
+  const { execute } = phone;
+  assert.deepEqual(await execute({ type: 'apps' }), { ok: true, apps });
+  assert.equal(
+    (await execute({ type: 'open', appId: host.bundleId })).error,
+    'application_unavailable',
+  );
+  assert.equal((await execute({ type: 'observe' })).ok, true);
+  phone.active = springboard;
+  assert.equal((await execute(tap)).ok, false);
+  assert.deepEqual((await execute({ type: 'windows' })).windows, []);
+  assert.equal((await execute({ type: 'observe' })).ok, false);
+  assert.equal(phone.captures, 2);
+  assert.deepEqual(phone.writes, []);
+});
+
+test('iOS can open the host but never capture it or type into it', async () => {
+  const phone = simulator();
+  const { execute } = phone;
+  assert.equal((await execute({ type: 'observe' })).ok, true);
+  phone.active = host;
+  assert.equal((await execute(tap)).error, 'application_unavailable');
+  assert.deepEqual(await execute({ type: 'open', appId: host.bundleId }), { ok: true });
+  const self = { appId: host.bundleId, windowId: host.pid };
+  for (const action of [
+    { type: 'observe' },
+    { type: 'observe', ...self },
+    { type: 'type', ...self, text: 'no' },
+  ]) {
+    assert.equal((await execute(action)).error, 'application_unavailable');
+  }
+  assert.equal(phone.captures, 2);
+  assert.deepEqual(phone.writes, [['/wda/apps/launch', { bundleId: host.bundleId }]]);
+});
+
+test('iOS drops a capture if locked, blocks system keys and invalidates stale inputs', async () => {
+  const phone = simulator();
+  const { execute } = phone;
+  assert.equal((await execute({ type: 'observe' })).ok, true);
+  phone.locked = true;
+  for (const action of [tap, home, { type: 'observe' }, { type: 'open', appId }]) {
+    assert.deepEqual(await execute(action), { ok: false, error: 'locked' });
+  }
+  phone.locked = false;
+  assert.equal((await execute(tap)).error, 'observe_again');
+  phone.lockOnCapture = true;
+  assert.deepEqual(await execute({ type: 'observe' }), { ok: false, error: 'locked' });
+  assert.deepEqual(phone.writes, []);
+});
+
+test('iOS reports the actual foreground after a single failed launch without exposing arguments', async () => {
+  const phone = simulator();
+  phone.active = { ...springboard, processArguments: { env: { secret: 'private' } } };
+  assert.deepEqual(await phone.execute({ type: 'open', appId }), {
+    ok: false,
+    error: 'activation_failed',
+    foregroundAppId: springboard.bundleId,
+    windows: [{ appId: springboard.bundleId, windowId: springboard.pid, ...screen.screenSize }],
+  });
+  assert.deepEqual(phone.writes, [['/wda/apps/launch', { bundleId: appId }]]);
+  assert.equal(phone.captures, 0);
 });
 
 const config = {
@@ -241,6 +387,7 @@ test('iOS waits for a foreground handover without repeating launch', async () =>
   const execute = simulatorActions(
     async () => apps,
     async (path) => {
+      if (path === '/wda/locked') return false;
       if (path === '/wda/apps/launch') return ++launches;
       assert.equal(path, '/wda/activeAppInfo');
       return checks++ ? active : { bundleId: 'org.example.previous', pid: 42 };

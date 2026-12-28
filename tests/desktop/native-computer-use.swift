@@ -42,16 +42,31 @@ import CoreGraphics
         precondition(swipe.tool == .scroll && swipe.arguments["direction"] as? String == "down" && swipe.arguments["amount"] as? Int == 2)
         let hover = ComputerUseCursor.hover(CGPoint(x: -12, y: 8))
         precondition(Set(hover.keys) == ["x", "y", "button"] && hover["button"] as? String == "none")
-        func window(_ id: UInt32, _ order: Int) -> ComputerUseWindow {
+        func window(_ id: UInt32, _ order: Int, x: Double = 10) -> ComputerUseWindow {
             ComputerUseWindow([
                 "window_id": id, "pid": Int32(12), "is_on_screen": true, "z_index": order, "layer": 0,
-                "bounds": ["x": 10.0, "y": 20.0, "width": 500.0, "height": 350.0]
+                "bounds": ["x": x, "y": 20.0, "width": 500.0, "height": 350.0]
             ], pid: 12)!
         }
         let observed = window(42, 1)
         precondition(observed.isTopWindow(in: [observed]))
         precondition(!observed.isTopWindow(in: [window(57, 2), observed]))
         precondition(!observed.isTopWindow(in: [observed, window(57, 1)]))
+        func visible(_ window: ComputerUseWindow) -> [String: Any] {
+            [kCGWindowNumber as String: window.id, kCGWindowOwnerPID as String: window.pid,
+             kCGWindowLayer as String: 0, kCGWindowBounds as String: window.frame.dictionaryRepresentation]
+        }
+        let rounded = window(42, 1, x: 10.5)
+        precondition(observed.isTopWindow(in: [rounded]))
+        precondition(rounded.matches(observed, visible: [visible(observed)]))
+        precondition(!observed.matches(observed, visible: [visible(window(42, 1, x: 40))]))
+        precondition(!observed.matches(observed, visible: [visible(window(57, 1))]))
+        precondition(!observed.matches(observed, visible: [visible(observed), visible(window(57, 0))]))
+        let canvas = try observed.observation([
+            "structuredContent": ["pid": observed.pid, "window_id": observed.id],
+            "content": [["type": "image", "mimeType": "image/jpeg", "data": "/9j/2Q=="]]
+        ])
+        precondition(canvas["tree"] as? String == "" && canvas["image"] != nil)
 
         let transport = LocalTransport()
         let channel = ComputerUseConnection(session: transport.session)
