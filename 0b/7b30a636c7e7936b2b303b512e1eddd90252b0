@@ -1,0 +1,514 @@
+README.md
+  h_294d6cfcde7f02 23,37,47,49,51,79-80,92-93,97,120,203
+README.zh-CN.md
+  h_294d6cfcde7f02 23,37,39,47,49,51,79-82,88-97,99,122,196
+apps/desktop/README.md
+  h_294d6cfcde7f02 97-101,522,585,617
+apps/desktop/dev/accounts.mjs
+  h_294d6cfcde7f02 235-238,247-250,797,801,805
+apps/desktop/dev/kimi-acceptance.js
+  h_294d6cfcde7f02 1-577
+apps/desktop/dev/locale-switch-acceptance.jsx
+  h_294d6cfcde7f02 7,76,149-150,240-255,309-332,391-423,463,1007-1016,1070-1130
+apps/desktop/dev/onboarding-acceptance.js
+  h_294d6cfcde7f02 143,159
+apps/desktop/dev/profile-editor-acceptance.jsx
+  h_294d6cfcde7f02 1-87
+apps/desktop/dev/windows-attachments.mjs
+  h_294d6cfcde7f02 10,36-69,91-95
+apps/desktop/native-windows/HH.Desktop.Windows/DesktopActions.cs
+  h_294d6cfcde7f02 143,244-247,249
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledTransport.cs
+  h_294d6cfcde7f02 47,64,173,175-176
+apps/desktop/native-windows/HH.Desktop.Windows/OfficePreview.cs
+  h_294d6cfcde7f02 1-81
+apps/desktop/native-windows/HH.Desktop.Windows/PetQuota.cs
+  h_294d6cfcde7f02 10
+apps/desktop/native-windows/HH.Desktop.Windows/Program.cs
+  h_294d6cfcde7f02 230,476-477,575,591-593,599-600
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsChatFiles.cs
+  h_294d6cfcde7f02 14-30,48,52,54-99,110-111
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsPreview.cs
+  h_294d6cfcde7f02 1-184
+apps/desktop/native/CompanionUsage.swift
+  h_294d6cfcde7f02 45
+apps/desktop/native/DesktopAttachments.swift
+  h_294d6cfcde7f02 199-208,227-237
+apps/desktop/native/DesktopLocation.swift
+  h_294d6cfcde7f02 108-109,112-114,160-179,265
+apps/desktop/native/DesktopPreview.swift
+  h_294d6cfcde7f02 1-209
+apps/desktop/native/DesktopWindow.swift
+  h_294d6cfcde7f02 153,625-628,633,635,647,653,909,1065-1124,1283-1319,1607-1611,1615,1618,1633,1635,1658,1667,1808
+apps/desktop/package.json
+  h_294d6cfcde7f02 59
+apps/desktop/public/source-kimi.svg
+  h_294d6cfcde7f02 1-19
+apps/desktop/public/source-trae.svg
+  h_294d6cfcde7f02 1-11
+apps/desktop/public/source-workbuddy.svg
+  h_294d6cfcde7f02 1
+apps/desktop/src/renderer/app/styles.css
+  h_294d6cfcde7f02 1126,1133-1138
+apps/desktop/src/renderer/host/desktop-bridge.ts
+  h_294d6cfcde7f02 6
+apps/desktop/src/renderer/host/native-channels.ts
+  h_294d6cfcde7f02 1,35-36,38-60
+apps/desktop/src/renderer/host/preview-policy.ts
+  h_294d6cfcde7f02 1-18
+apps/desktop/src/renderer/i18n/locale-messages.ts
+  h_294d6cfcde7f02 999,1430-1436,1443-1473,2509,3222-3223,3229-3236,3393,3424-3425,3639-3640,3643,3647,3738-3739,3806,3820,3822-3824,3826,3855,3860,5180,5658-5666,5673-5703,6860,7624-7625,7636-7644,7815,7846-7849,8069-8071,8075,8080,8178-8179,8247,8264,8266-8268,8270,8299,8304
+apps/desktop/src/renderer/i18n/runtime-failures.ts
+  h_294d6cfcde7f02 27-35
+apps/desktop/src/renderer/pages/archive/archive-document-content.ts
+  h_294d6cfcde7f02 1-4,6,8-35,38-40,42-45,47,49-64
+apps/desktop/src/renderer/pages/archive/partner-archive.css
+  h_294d6cfcde7f02 262,265-269,271-272,274-275
+apps/desktop/src/renderer/pages/archive/partner-archive.tsx
+  h_294d6cfcde7f02 2,11,341-344,403-405,412,420-424,435,437,439,452-461,463-464,466-529,531
+apps/desktop/src/renderer/pages/chat/cards/artifact-cards.tsx
+  h_294d6cfcde7f02 1,3-4,7-13,15,52-62,70,78-83,90-95,197-201,204-215,227-234,236-249,252,259-276,280,284-312,320-323,325-334,345-346,350,352
+apps/desktop/src/renderer/pages/chat/cards/artifact-cards.unit.test.tsx
+  h_294d6cfcde7f02 8,64,71-72,100-101,121-122,158-166,168-261,291,375-710
+apps/desktop/src/renderer/pages/chat/cards/artifact-menu.tsx
+  h_294d6cfcde7f02 1,8,208-212
+apps/desktop/src/renderer/pages/chat/cards/artifacts.css
+  h_294d6cfcde7f02 231-232,235-236,238-239
+apps/desktop/src/renderer/pages/chat/cards/native-preview.tsx
+  h_294d6cfcde7f02 1-175
+apps/desktop/src/renderer/pages/chat/cards/preview-context.ts
+  h_294d6cfcde7f02 1-6
+apps/desktop/src/renderer/pages/chat/cards/preview-pane.tsx
+  h_294d6cfcde7f02 1-237
+apps/desktop/src/renderer/pages/chat/chat-image.tsx
+  h_294d6cfcde7f02 1-2,32-39,47,49,55-57,75-90,101,139-140
+apps/desktop/src/renderer/pages/chat/chat-layout.css
+  h_294d6cfcde7f02 3,32-33,36-38,41-72,75-102,114-115,118,129,201-242,244-293,391-489
+apps/desktop/src/renderer/pages/chat/chat.tsx
+  h_294d6cfcde7f02 9,59,63-64,987,1079,1977-1981,3296,3836-3844,3855-3869,4105-4114,4133,4241-4246,4273
+apps/desktop/src/renderer/pages/chat/messages/message-markdown.tsx
+  h_294d6cfcde7f02 1-2,5,8-13,199,202,210-223,225,227-234,249-259,271,273,276,283,286-288,290,437-439,494-497,507-508,514,518
+apps/desktop/src/renderer/pages/chat/messages/message-reference-chips.tsx
+  h_294d6cfcde7f02 1-3,99,126-129,132-136
+apps/desktop/src/renderer/pages/chat/sidechat-create.unit.test.ts
+  h_294d6cfcde7f02 366-387
+apps/desktop/src/renderer/pages/harnesses/codex-account.css
+  h_294d6cfcde7f02 238-291
+apps/desktop/src/renderer/pages/harnesses/harness-settings.tsx
+  h_294d6cfcde7f02 20,23-24,85-87,753-758,804-807,829,833-835,896,898-901,957-962,974-975,993,1094-1125,1143,1151,1193,1241,1663-1664,1702-1722,1739-1753,1766-1795,1804-1805
+apps/desktop/src/renderer/pages/harnesses/harness-sign-in-hint.unit.test.tsx
+  h_294d6cfcde7f02 41-54
+apps/desktop/src/renderer/pages/harnesses/kimi-setup-card.tsx
+  h_294d6cfcde7f02 1-369
+apps/desktop/src/renderer/pages/harnesses/kimi-status.ts
+  h_294d6cfcde7f02 1-28
+apps/desktop/src/renderer/pages/harnesses/kimi-status.unit.test.ts
+  h_294d6cfcde7f02 1-82
+apps/desktop/src/renderer/pages/harnesses/runtime-labels.ts
+  h_294d6cfcde7f02 2,12,14,16,28,30-31,34,43,45-46,54-58,60-61,77-82
+apps/desktop/src/renderer/pages/harnesses/runtime-labels.unit.test.ts
+  h_294d6cfcde7f02 16-31
+apps/desktop/src/renderer/pages/harnesses/workbuddy-setup.tsx
+  h_294d6cfcde7f02 1-122
+apps/desktop/src/renderer/pages/models/model-catalog.ts
+  h_294d6cfcde7f02 20,184
+apps/desktop/src/renderer/pages/models/model-picker-groups.unit.test.ts
+  h_294d6cfcde7f02 121-152
+apps/desktop/src/renderer/pages/models/model-settings.tsx
+  h_294d6cfcde7f02 14-18,441,475,482-483,491,493,512,544,563,579,584-588,591
+apps/desktop/src/renderer/pages/models/use-runtime-catalogs.unit.test.ts
+  h_294d6cfcde7f02 159-170
+apps/desktop/src/renderer/pages/onboarding/onboarding-prewarm.unit.test.ts
+  h_294d6cfcde7f02 68,71-72,115-135
+apps/desktop/src/renderer/pages/onboarding/onboarding-state.unit.test.ts
+  h_294d6cfcde7f02 22-23
+apps/desktop/src/renderer/pages/onboarding/onboarding.tsx
+  h_294d6cfcde7f02 1,51-52,111-114,472,652,718-719,825-826,828,833-834,842,914-920,922-924,931-935,948,950-957,959-960,985-988,1007,1039-1055,1091-1092
+apps/desktop/src/renderer/ui/hover-states.css
+  h_294d6cfcde7f02 102
+apps/desktop/tests/archive-document-content.unit.test.mjs
+  h_294d6cfcde7f02 14,23,28,30,38-71
+apps/hub/README.md
+  h_294d6cfcde7f02 31
+apps/hub/README.zh-CN.md
+  h_294d6cfcde7f02 31
+apps/mobile/src/features/chat/RuntimeIcon.tsx
+  h_294d6cfcde7f02 11,14,24,27
+apps/mobile/src/features/chat/sidechats.ts
+  h_294d6cfcde7f02 49,51-52
+apps/runtime-service/src/bootstrap/application.ts
+  h_294d6cfcde7f02 9,12-14,20,23,687-700,1348,2617-2623,2676-2678,2716-2718,2900-2917,2964-2973,2978-2981,2994-3001,3016-3021,3024,3062-3080,3581-3582
+apps/runtime-service/src/bootstrap/artifacts.ts
+  h_294d6cfcde7f02 6,119-120,127,146-163
+apps/runtime-service/src/bootstrap/conversations/conversation-prompts.ts
+  h_294d6cfcde7f02 52,98-102,106,122
+apps/runtime-service/src/bootstrap/current-runtime.ts
+  h_294d6cfcde7f02 10-12
+apps/runtime-service/src/bootstrap/memory/memory-context.ts
+  h_294d6cfcde7f02 6,110-115,117,151-154,171-172,178,180,209-248,257,312-330,338-344,526-533,538
+apps/runtime-service/src/bootstrap/runtime.ts
+  h_294d6cfcde7f02 113-120,138,154-162,266,317,320-322,351,359-361,421,424,427,494-505,518-520,931,1213,1216-1218
+apps/runtime-service/src/harnesses-api.ts
+  h_294d6cfcde7f02 49,51,53,63
+apps/runtime-service/src/harnesses.ts
+  h_294d6cfcde7f02 4,17,19,106-109,118-119,128-130,137,158-168,192-194,202,204,206-207,212-213,217-219,223-226,235,237,240,242,250-254,353,355-356,380,382,384-385,507-533,541-555,593
+apps/runtime-service/src/install/harness-tools.ts
+  h_294d6cfcde7f02 16,29,35,56,90-127,139-140,153-156,161-171,180-189,201-205,216-218,228-244,248-274,286-287,318,320-321,355,376-386,558,560-597,639-642,683,686,714-739,762-764,767,774,780-783,786,790,861,910-950,1063,1077-1082,1104,1109-1112,1157-1162,1219,1229,1248,1252-1254,1258,1260-1266,1313,1315,1334,1349-1368,1372,1375-1381,1403,1408,1447-1448,1459,1593,1622
+apps/runtime-service/src/install/install-progress.ts
+  h_294d6cfcde7f02 27-28,30
+apps/runtime-service/src/install/kimi-setup.ts
+  h_294d6cfcde7f02 1-450
+apps/runtime-service/src/install/kimi.ts
+  h_294d6cfcde7f02 1-48
+apps/runtime-service/src/install/trae-setup.ts
+  h_294d6cfcde7f02 1-57
+apps/runtime-service/src/install/workbuddy-setup.ts
+  h_294d6cfcde7f02 1-151
+apps/runtime-service/src/session-reference-sources.ts
+  h_294d6cfcde7f02 55,81,83-84,170-181,237-244,257,265
+apps/runtime-service/tests/artifact-preview.unit.test.mjs
+  h_294d6cfcde7f02 3,43-46,50,72-136
+apps/runtime-service/tests/chat-memory-injection.unit.test.mjs
+  h_294d6cfcde7f02 590-736
+apps/runtime-service/tests/delegation-guidance.unit.test.mjs
+  h_294d6cfcde7f02 45-47
+distributions/local-host/src/main.ts
+  h_294d6cfcde7f02 56,58-60,76-82
+distributions/local-host/src/settings.ts
+  h_294d6cfcde7f02 414-437,439-446
+distributions/public/harness.build.json
+  h_294d6cfcde7f02 11-14
+docs/assets/readme/core/routing-en.svg
+  h_294d6cfcde7f02 1
+docs/assets/readme/core/routing-zh.svg
+  h_294d6cfcde7f02 1
+docs/developers/plugin.md
+  h_294d6cfcde7f02 357
+docs/developers/request.md
+  h_294d6cfcde7f02 15,27-32,60-66
+docs/developers/source-dev.md
+  h_294d6cfcde7f02 121,177,179
+docs/guides/goals.md
+  h_294d6cfcde7f02 15,61
+docs/guides/install.md
+  h_294d6cfcde7f02 27,33,43-46
+docs/guides/memory.md
+  h_294d6cfcde7f02 5-9,41-42
+docs/guides/multi-device.md
+  h_294d6cfcde7f02 39-46
+docs/guides/runtime-model.md
+  h_294d6cfcde7f02 7,9-18,20,22,28-30,44-50,70,86,89,104-116,118,120,122,124,126-128,140,148,150,152,154,156,158-168,170
+docs/guides/sources.md
+  h_294d6cfcde7f02 7,9,21-23
+docs/reference/config.md
+  h_294d6cfcde7f02 9
+docs/reference/runtimes.md
+  h_294d6cfcde7f02 3,5,9,17-30,32,34-40,42,44,51-60
+docs/troubleshooting/no-event.md
+  h_294d6cfcde7f02 13
+docs/zh/developers/plugin.md
+  h_294d6cfcde7f02 361
+docs/zh/developers/request.md
+  h_294d6cfcde7f02 15,27-32,45-51
+docs/zh/developers/source-dev.md
+  h_294d6cfcde7f02 121,177,179
+docs/zh/guides/goals.md
+  h_294d6cfcde7f02 15-17,23,63
+docs/zh/guides/install.md
+  h_294d6cfcde7f02 27,33,43-46
+docs/zh/guides/memory.md
+  h_294d6cfcde7f02 5-9,41-42
+docs/zh/guides/multi-device.md
+  h_294d6cfcde7f02 39-48
+docs/zh/guides/runtime-model.md
+  h_294d6cfcde7f02 7,9-18,20,22,28-30,44-52,72,88,91,106-118,120,122,124,126,128-130,142,150,152,154,156,158,160-170,172
+docs/zh/guides/sources.md
+  h_294d6cfcde7f02 7,9,21-23
+docs/zh/reference/config.md
+  h_294d6cfcde7f02 9
+docs/zh/reference/runtimes.md
+  h_294d6cfcde7f02 3,5,9,17-30,32,34-40,42,44,51-60
+docs/zh/troubleshooting/no-event.md
+  h_294d6cfcde7f02 13
+packages/client-sdk/src/chat.ts
+  h_294d6cfcde7f02 462-467,578,591-614
+packages/context/src/memory.ts
+  h_294d6cfcde7f02 138-148
+packages/context/tests/memory-write.unit.test.mjs
+  h_294d6cfcde7f02 1-39
+packages/contracts/src/conversation-artifact.ts
+  h_294d6cfcde7f02 62-132
+packages/contracts/src/domain.ts
+  h_294d6cfcde7f02 102-103
+packages/contracts/src/index.ts
+  h_294d6cfcde7f02 33
+packages/contracts/src/model-catalog.ts
+  h_294d6cfcde7f02 1-29
+packages/contracts/src/model.ts
+  h_294d6cfcde7f02 102,104-107
+packages/contracts/src/runtime.ts
+  h_294d6cfcde7f02 12,15-16,26,29-30,85-92,100,102,121-126,132-133
+packages/conversations/src/runtime.ts
+  h_294d6cfcde7f02 111-112,152-161,298,303,881-884,1002-1031,1215,1217-1222,2118-2121,2487-2488,3504-3505,3512-3513
+packages/conversations/src/service.ts
+  h_294d6cfcde7f02 1821,1823-1826,1864,1866
+packages/gateway/src/ports.ts
+  h_294d6cfcde7f02 75,78-84
+packages/gateway/src/runtime-routes.ts
+  h_294d6cfcde7f02 213,237-242,247-267,579-583,585-587
+packages/harness-adapter/src/acp-session-driver.ts
+  h_294d6cfcde7f02 122,206-207,209,238-243,255,295,303-308,419-420,654,669,682,856-860,967,977-990,992,1023-1038,1040,1051-1053,1061-1067,1075-1076,1190,1263-1269,1275,1279,1281,1283,1322-1323,1337-1339,1350-1352,1355-1356,1363-1366,1377-1385,1410,1412,1427-1431,1458,1460-1528,1530-1537,1543-1545,1562-1564,1586-1613,1623-1626,1631,1645,1652,1663,1679-1687,1693,1748,1769,1823-1843,1852-1863,1872,1912-1916,1920,1926-1955,1979-1987,2039,2046,2052-2053
+packages/harness-adapter/src/driver-acp.ts
+  h_294d6cfcde7f02 61,156-157,166
+packages/harness-driver-antigravity/src/adapters/antigravity-executor-error.ts
+  h_294d6cfcde7f02 1-50
+packages/harness-driver-antigravity/src/adapters/antigravity.ts
+  h_294d6cfcde7f02 7-8,16-20,62-72,89-90,105,156,180
+packages/harness-driver-antigravity/tests/driver.integration.test.mjs
+  h_294d6cfcde7f02 26,31-33,1105-1470
+packages/harness-driver-antigravity/tests/executor-error.unit.test.mjs
+  h_294d6cfcde7f02 1-23
+packages/harness-driver-antigravity/tests/fixtures/mock-acp.mjs
+  h_294d6cfcde7f02 4-11,17-20,23-25,36-37,86-106,164-185,188,202-222,234-236,288-290,294-295,299-309,319-366,386-422,804-816,871,1067-1070
+packages/harness-driver-codex/src/adapters/codex.ts
+  h_294d6cfcde7f02 1904-1910
+packages/harness-driver-gemini/src/adapters/gemini.ts
+  h_294d6cfcde7f02 60-63
+packages/harness-driver-gemini/tests/driver.integration.test.mjs
+  h_294d6cfcde7f02 154-168
+packages/harness-driver-gemini/tests/fixtures/mock-acp.mjs
+  h_294d6cfcde7f02 6,75
+packages/harness-driver-kimi/README.md
+  h_294d6cfcde7f02 1-30
+packages/harness-driver-kimi/package.json
+  h_294d6cfcde7f02 1-41
+packages/harness-driver-kimi/src/adapters/kimi.ts
+  h_294d6cfcde7f02 1-154
+packages/harness-driver-kimi/src/build.ts
+  h_294d6cfcde7f02 1-8
+packages/harness-driver-kimi/src/contract.ts
+  h_294d6cfcde7f02 1-11
+packages/harness-driver-kimi/src/index.ts
+  h_294d6cfcde7f02 1-2
+packages/harness-driver-kimi/src/native-plugins.ts
+  h_294d6cfcde7f02 1
+packages/harness-driver-kimi/tests/driver.integration.test.mjs
+  h_294d6cfcde7f02 1-622
+packages/harness-driver-kimi/tests/driver.unit.test.mjs
+  h_294d6cfcde7f02 1-59
+packages/harness-driver-kimi/tests/fixtures/mock-acp.mjs
+  h_294d6cfcde7f02 1-848
+packages/harness-driver-kimi/tsconfig.json
+  h_294d6cfcde7f02 1-16
+packages/harness-driver-trae/README.md
+  h_294d6cfcde7f02 1-9
+packages/harness-driver-trae/package.json
+  h_294d6cfcde7f02 1-41
+packages/harness-driver-trae/src/adapters/trae.ts
+  h_294d6cfcde7f02 1-158
+packages/harness-driver-trae/src/build.ts
+  h_294d6cfcde7f02 1-8
+packages/harness-driver-trae/src/contract.ts
+  h_294d6cfcde7f02 1-10
+packages/harness-driver-trae/src/index.ts
+  h_294d6cfcde7f02 1-2
+packages/harness-driver-trae/src/native-plugins.ts
+  h_294d6cfcde7f02 1
+packages/harness-driver-trae/tests/driver.integration.test.mjs
+  h_294d6cfcde7f02 1-176
+packages/harness-driver-trae/tests/fixtures/mock-acp.mjs
+  h_294d6cfcde7f02 1-353
+packages/harness-driver-trae/tsconfig.json
+  h_294d6cfcde7f02 1-16
+packages/harness-driver-workbuddy/README.md
+  h_294d6cfcde7f02 1-13
+packages/harness-driver-workbuddy/package.json
+  h_294d6cfcde7f02 1-41
+packages/harness-driver-workbuddy/src/build.ts
+  h_294d6cfcde7f02 1-7
+packages/harness-driver-workbuddy/src/contract.ts
+  h_294d6cfcde7f02 1-20
+packages/harness-driver-workbuddy/src/http-client.ts
+  h_294d6cfcde7f02 1-469
+packages/harness-driver-workbuddy/src/index.ts
+  h_294d6cfcde7f02 1-326
+packages/harness-driver-workbuddy/src/native-plugins.ts
+  h_294d6cfcde7f02 1
+packages/harness-driver-workbuddy/src/server.ts
+  h_294d6cfcde7f02 1-98
+packages/harness-driver-workbuddy/tests/driver.integration.test.mjs
+  h_294d6cfcde7f02 1-342
+packages/harness-driver-workbuddy/tests/fixtures/codebuddy.mjs
+  h_294d6cfcde7f02 1-429
+packages/harness-driver-workbuddy/tsconfig.json
+  h_294d6cfcde7f02 1-16
+packages/memory/README.md
+  h_294d6cfcde7f02 3,23-24,70-72
+packages/memory/evals/longmemeval-s/README.md
+  h_294d6cfcde7f02 8-9
+packages/memory/evals/longmemeval-s/ablation/ALIGNED.md
+  h_294d6cfcde7f02 1-39
+packages/memory/evals/longmemeval-s/ablation/PROBE.md
+  h_294d6cfcde7f02 1-72
+packages/memory/evals/longmemeval-s/ablation/README.md
+  h_294d6cfcde7f02 1-150
+packages/memory/evals/longmemeval-s/ablation/RESULTS.md
+  h_294d6cfcde7f02 1-104
+packages/memory/evals/longmemeval-s/ablation/aligned-results.mjs
+  h_294d6cfcde7f02 1-165
+packages/memory/evals/longmemeval-s/ablation/aligned.jsonl
+  h_294d6cfcde7f02 1-20
+packages/memory/evals/longmemeval-s/ablation/aligned.mjs
+  h_294d6cfcde7f02 1-110
+packages/memory/evals/longmemeval-s/ablation/answer.mjs
+  h_294d6cfcde7f02 1-51
+packages/memory/evals/longmemeval-s/ablation/build.mjs
+  h_294d6cfcde7f02 1-30
+packages/memory/evals/longmemeval-s/ablation/common.mjs
+  h_294d6cfcde7f02 1-74
+packages/memory/evals/longmemeval-s/ablation/export-scores.mjs
+  h_294d6cfcde7f02 1-61
+packages/memory/evals/longmemeval-s/ablation/fixture.mjs
+  h_294d6cfcde7f02 1-126
+packages/memory/evals/longmemeval-s/ablation/generate.mjs
+  h_294d6cfcde7f02 1-83
+packages/memory/evals/longmemeval-s/ablation/ids.json
+  h_294d6cfcde7f02 1-22
+packages/memory/evals/longmemeval-s/ablation/inference.mjs
+  h_294d6cfcde7f02 1-27
+packages/memory/evals/longmemeval-s/ablation/observations.jsonl
+  h_294d6cfcde7f02 1-20
+packages/memory/evals/longmemeval-s/ablation/pack.mjs
+  h_294d6cfcde7f02 1-36
+packages/memory/evals/longmemeval-s/ablation/pair-chunks.mjs
+  h_294d6cfcde7f02 1-72
+packages/memory/evals/longmemeval-s/ablation/probe60.json
+  h_294d6cfcde7f02 1-62
+packages/memory/evals/longmemeval-s/ablation/prompts.py
+  h_294d6cfcde7f02 1-39
+packages/memory/evals/longmemeval-s/ablation/reader.mjs
+  h_294d6cfcde7f02 1-19
+packages/memory/evals/longmemeval-s/ablation/recall.mjs
+  h_294d6cfcde7f02 1-203
+packages/memory/evals/longmemeval-s/ablation/respond.mjs
+  h_294d6cfcde7f02 1-24
+packages/memory/evals/longmemeval-s/ablation/scorecard.mjs
+  h_294d6cfcde7f02 1-256
+packages/memory/evals/longmemeval-s/ablation/scores.jsonl
+  h_294d6cfcde7f02 1-60
+packages/memory/evals/longmemeval-s/ablation/snapshot.mjs
+  h_294d6cfcde7f02 1-120
+packages/memory/evals/longmemeval-s/ablation/subset.mjs
+  h_294d6cfcde7f02 1-15
+packages/memory/evals/longmemeval-s/ablation/summarize.mjs
+  h_294d6cfcde7f02 1-268
+packages/memory/evals/longmemeval-s/ablation/vote.mjs
+  h_294d6cfcde7f02 1-31
+packages/memory/evals/longmemeval-s/run.mjs
+  h_294d6cfcde7f02 272,1007-1024
+packages/memory/src/generation-api.ts
+  h_294d6cfcde7f02 245-246
+packages/memory/src/generation-projection.ts
+  h_294d6cfcde7f02 20,251-252,254-256
+packages/memory/src/generation-service.ts
+  h_294d6cfcde7f02 81-82,93-99,139-156,807,812,817-819,821,869-872,875,897-898,905,949,964,986-1022,1137-1166,2522,2999,3067
+packages/memory/src/graph-extraction.ts
+  h_294d6cfcde7f02 27,202-205,222,272,392-397,408-416,418-419,421-431,433-435,437,450-451,463-474,487-492
+packages/memory/src/memory-api.ts
+  h_294d6cfcde7f02 72-73,210-214
+packages/memory/src/ports.ts
+  h_294d6cfcde7f02 151-152
+packages/memory/src/retrieval.ts
+  h_294d6cfcde7f02 269-274
+packages/memory/src/service.ts
+  h_294d6cfcde7f02 156-157,160-162,165,231,287-288,343-344,638
+packages/memory/tests/graph-evidence.unit.test.mjs
+  h_294d6cfcde7f02 209-331,374-390
+packages/plugin-sdk/src/media-model-form.ts
+  h_294d6cfcde7f02 72,148,348-355,361,370,382,401,745-748,750,758
+packages/plugin-sdk/src/media-model-settings.ts
+  h_294d6cfcde7f02 6,9-10,30,65,70,78,84,100-101,105,138,143,152-159,168-169,181-182,185,233-239,242-243,251
+packages/runtime/src/model-settings.ts
+  h_294d6cfcde7f02 15,233-235,262-263
+packages/sqlite-store-shared/src/readers/memory-reader.ts
+  h_294d6cfcde7f02 43-59,632,635-636,639,692,702-703,707-714,1076-1081,1094
+packages/sqlite-store-shared/src/writer.ts
+  h_294d6cfcde7f02 628-653
+packages/storage/src/core/backend.ts
+  h_294d6cfcde7f02 368-369
+packages/storage/src/planners/memory-planner.ts
+  h_294d6cfcde7f02 175-179,450-454,466,1089,1117-1124,1164-1203,1222-1233,1235,1237-1238,1250,1252
+pnpm-lock.yaml
+  h_294d6cfcde7f02 204-206,1061-1070,1122-1141
+scripts/build/macos-collector.mjs
+  h_294d6cfcde7f02 106
+scripts/dev/desktop-native.mjs
+  h_294d6cfcde7f02 39
+tests/conversations/conversation-runtime.integration.test.mjs
+  h_294d6cfcde7f02 26,2072-2135
+tests/desktop/desktop-locale-switch.platform.test.mjs
+  h_294d6cfcde7f02 53-54,57-63,65
+tests/desktop/desktop-memory-settings.platform.test.mjs
+  h_294d6cfcde7f02 18-22,26,31,40,67
+tests/desktop/native-attachments.platform.test.mjs
+  h_294d6cfcde7f02 35-59,136
+tests/desktop/native-attachments.swift
+  h_294d6cfcde7f02 34-49,56-70,115-121
+tests/desktop/native-routes.swift
+  h_294d6cfcde7f02 9-14,16,18,20-23
+tests/desktop/native-workbuddy.platform.test.mjs
+  h_294d6cfcde7f02 1-129
+tests/desktop/native-workbuddy.swift
+  h_294d6cfcde7f02 1-117
+tests/desktop/windows-runtime.platform.test.mjs
+  h_294d6cfcde7f02 397,401-407
+tests/harness/acp-conversation.e2e.test.mjs
+  h_294d6cfcde7f02 73-130,145,756-757,764,777,784,1200-1514
+tests/harness/harness-installation-authorization.e2e.test.mjs
+  h_294d6cfcde7f02 349,352-353,369-373,375-377,382,693,697-698,701-702,709-714,716,722,724-725,730-733,742-749,815-821,886-936
+tests/harness/harness-installations.integration.test.mjs
+  h_294d6cfcde7f02 16,19-21,24-28,36,85,134-136,161-227,678-909,979,1594-1884
+tests/harness/kimi-conversation.e2e.test.mjs
+  h_294d6cfcde7f02 1-821
+tests/harness/kimi-runtime.integration.test.mjs
+  h_294d6cfcde7f02 1-619
+tests/memory/graph-maintenance.integration.test.mjs
+  h_294d6cfcde7f02 7-11,138-342
+tests/memory/memory-operations.integration.test.mjs
+  h_294d6cfcde7f02 1-6,1141-1342
+tests/models/image-model.e2e.test.mjs
+  h_294d6cfcde7f02 58,69,187-198,207
+tests/models/model-catalog.integration.test.mjs
+  h_294d6cfcde7f02 1-141
+tests/models/model-catalog.unit.test.mjs
+  h_294d6cfcde7f02 1-82
+tsconfig.json
+  h_294d6cfcde7f02 190-198
+website/README.md
+  h_294d6cfcde7f02 19,21
+website/assets/home.css
+  h_294d6cfcde7f02 1162-1166
+website/blog/personal-agent-year-one/en.md
+  h_294d6cfcde7f02 343
+website/blog/personal-agent-year-one/zh.md
+  h_294d6cfcde7f02 501
+website/blog/user-guide/en.md
+  h_294d6cfcde7f02 53,55,57,59,65,67,69,107,109,166,170,208,212-216,218,276,286,296,320
+website/blog/user-guide/zh.md
+  h_294d6cfcde7f02 15,39,59,61,63,65,71,73,75,113,115,176,180,218,228,304,314,316,336
+website/copy.json
+  h_294d6cfcde7f02 171-172,175-176,183-184,203-204,227-228,259-260,315-320,323-324
+website/index.html
+  h_294d6cfcde7f02 162,307-312,314
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0b7b30a636c7e7936b2b303b512e1eddd90252b0",
+  "prompts": {},
+  "humans": {
+    "h_294d6cfcde7f02": {
+      "author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
