@@ -1,0 +1,22 @@
+packages/gateway/tests/device-executors.integration.test.mjs
+  s_105fee665d1608::t_34374b768bab7b 192-206
+  s_105fee665d1608::t_c500024e13436b 212,214,223,225,229
+packages/gateway/src/device-executors.ts
+  s_105fee665d1608::t_21d7c907666a17 156-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b059c54ead1783af943a3027df84494fb2bb2d9b",
+  "prompts": {},
+  "sessions": {
+    "s_105fee665d1608": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b03d-dc8e-7071-95c0-e0e8d66ad5d3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
