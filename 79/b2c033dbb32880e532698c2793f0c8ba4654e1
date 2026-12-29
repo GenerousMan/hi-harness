@@ -1,0 +1,58 @@
+packages/client-sdk/src/cli/chat-send.ts
+  s_dd82f4afdca49f::t_b937591119f5ce 8,25-30,99-100,136-142,144,147-152,164-165
+  s_dd82f4afdca49f::t_d7824e807322db 145-146,166-169,178-182
+  s_dd82f4afdca49f::t_6ea2c276466a71 143,170-172
+packages/client-sdk/src/cli/chat-progress.ts
+  s_dd82f4afdca49f::t_b937591119f5ce 3,21-25,36-37,44
+packages/client-sdk/src/cli/chat.ts
+  s_dd82f4afdca49f::t_6ea2c276466a71 45-58
+apps/runtime-service/src/harnesses.ts
+  s_dd82f4afdca49f::t_f900eaba38d460 81-97,199
+  s_dd82f4afdca49f::t_46065f45ec1751 198
+tests/harness/runtime-cli.integration.test.mjs
+  s_dd82f4afdca49f::t_dc72d1fef58fdb 21-28,53,56-57,111-112,114,124,143-144,152-159
+  s_dd82f4afdca49f::t_34e10fc268183a 3,7,125-129,134-142,145,149-151
+  s_dd82f4afdca49f::t_d67247ebabb399 54-55
+  s_dd82f4afdca49f::t_a9fe176201fd04 70-76,130-133,146-148
+  s_dd82f4afdca49f::t_46cbd1472075e0 160-161
+packages/client-sdk/tests/cli.integration.test.mjs
+  s_dd82f4afdca49f::t_627a8d4a27e6b9 431,450,552-556,592,598-601,608-612,624-631,642-644,650-658
+  s_dd82f4afdca49f::t_d7824e807322db 593-597,602-607,613-620,623,632-641,645-649
+  s_dd82f4afdca49f::t_044829091374f8 621-622
+  s_dd82f4afdca49f::t_4562b5e53c1207 659
+docs/developers/source-dev.md
+  s_dd82f4afdca49f::t_41d4eadfba1b55 230-231,253
+  s_dd82f4afdca49f::t_7e7334ee975811 254
+packages/runtime/src/host.ts
+  s_dd82f4afdca49f::t_f900eaba38d460 149
+apps/runtime-service/src/launch/managed-harnesses.ts
+  s_dd82f4afdca49f::t_46065f45ec1751 217
+packages/runtime/src/api.ts
+  s_dd82f4afdca49f::t_f900eaba38d460 17-18
+docs/zh/developers/source-dev.md
+  s_dd82f4afdca49f::t_41d4eadfba1b55 230-231,253
+  s_dd82f4afdca49f::t_a17a35e5d531e1 254
+packages/contracts/src/chat.ts
+  s_dd82f4afdca49f::t_f900eaba38d460 9-10
+packages/client-sdk/src/cli/runtime.ts
+  s_dd82f4afdca49f::t_d67247ebabb399 65-68,71-76
+  s_dd82f4afdca49f::t_a9fe176201fd04 153-156
+  s_dd82f4afdca49f::t_a130f3bc5a2246 50-52,61-64,96-97
+  s_dd82f4afdca49f::t_46065f45ec1751 146-152,157-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "79b2c033dbb32880e532698c2793f0c8ba4654e1",
+  "prompts": {},
+  "sessions": {
+    "s_dd82f4afdca49f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c263-3158-74a0-843d-ef363f6e8384",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
