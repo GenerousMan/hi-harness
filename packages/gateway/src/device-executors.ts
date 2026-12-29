@@ -25,7 +25,7 @@ interface Endpoint {
   adapter: string;
   session: string;
   grantId?: string;
-  owner?: AbortSignal;
+  owner?: { lifetime: AbortSignal; runId?: string };
   releasing?: Promise<void>;
   info: { id: string; platform: string; name: string };
   authorized(): Promise<boolean>;
@@ -85,11 +85,12 @@ export function createDeviceExecutors(
         'abort',
         () => {
           for (const device of active.values()) {
-            if (device.owner !== lifetime) continue;
+            if (device.owner?.lifetime !== lifetime) continue;
+            const { runId } = device.owner;
             delete device.owner;
             // Allow cancellations to propagate before releasing, and fence the next activation.
             device.releasing = Promise.resolve()
-              .then(() => device.call({ type: 'release' }))
+              .then(() => device.call({ type: 'release', ...(runId !== undefined && { runId }) }))
               .then((result) => {
                 if (!result.ok) device.close();
               }, device.close)
@@ -139,15 +140,26 @@ export function createDeviceExecutors(
           if (!device || !matches(context, adapter, device)) return unavailable();
           if (device.releasing) await device.releasing;
           lifetime.throwIfAborted();
-          if (device.owner && device.owner !== lifetime)
-            throw new ApplicationError('conflict', 'Device is busy');
-          if (action.type !== 'status') device.owner = lifetime;
-          const result = await device.call(
-            action,
-            signal ? AbortSignal.any([lifetime, signal]) : lifetime,
-          );
-          if (action.type === 'release' && result.ok && device.owner === lifetime)
-            delete device.owner;
+          const owner = device.owner ?? { lifetime };
+          if (owner.lifetime !== lifetime) throw new ApplicationError('conflict', 'Device is busy');
+          const abort = signal ? AbortSignal.any([lifetime, signal]) : lifetime;
+          if (action.type === 'status') return device.call(action, abort);
+          device.owner = owner;
+          const runId = typeof action.runId === 'string' ? action.runId : undefined;
+          // The device can bind the first run before its reply reaches the gateway.
+          const claiming = action.type !== 'release' && !owner.runId && runId;
+          if (claiming) owner.runId = claiming;
+          let result;
+          try {
+            result = await device.call(action, abort);
+          } catch (error) {
+            if (claiming) delete owner.runId;
+            throw error;
+          }
+          if (!result.ok || device.owner !== owner) return result;
+          if (action.type === 'release') {
+            if (!owner.runId || owner.runId === runId) delete device.owner;
+          } else if (runId) owner.runId = runId;
           return result;
         },
       };

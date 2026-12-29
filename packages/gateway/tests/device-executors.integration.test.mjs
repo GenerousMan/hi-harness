@@ -145,7 +145,7 @@ test('loopback and Direct TLS share scoped routing, reject impersonation and sto
   const observer = devices.client(owner, auth.adapter, new AbortController().signal);
   const status = observer.invoke(id, { type: 'status' });
   const probe = await next(phone);
-  const request = client.invoke(id, { type: 'inspect' });
+  const request = client.invoke(id, { type: 'inspect', runId: 'active' });
   const incoming = next(phone);
   response(phone, probe.id);
   await status;
@@ -164,19 +164,29 @@ test('loopback and Direct TLS share scoped routing, reject impersonation and sto
     await assert.rejects(other.invoke(id, {}));
   }
   assert.equal(frame.action.type, 'inspect');
-  await assert.rejects(client.invoke(id, { type: 'duplicate' }), /busy/);
+  await assert.rejects(client.invoke(id, { type: 'duplicate', runId: 'other' }), /busy/);
   const result = { ok: true, data: 'x'.repeat(200000) };
   response(phone, frame.id, result);
   assert.deepEqual(await request, result);
-  const pending = client.invoke(id, { type: 'change' });
+  const refused = client.invoke(id, { type: 'inspect', runId: 'other' });
+  response(phone, (await next(phone)).id, { ok: false });
+  assert.deepEqual(await refused, { ok: false });
+  const query = client.invoke(id, { type: 'apps' });
+  response(phone, (await next(phone)).id);
+  await query;
+  lifetime.abort();
+  const release = await next(phone);
+  assert.deepEqual(release.action, { type: 'release', runId: 'active' });
+  response(phone, release.id);
+  const pending = observer.invoke(id, { type: 'change' });
   await next(phone);
   devices.revoke(owner.scope, paired.deviceId);
   await assert.rejects(pending, /unknown/);
   assert.deepEqual(
-    (await client.list()).map((d) => d.id),
+    (await observer.list()).map((d) => d.id),
     [localId],
   );
-  await assert.rejects(client.invoke(id, {}));
+  await assert.rejects(observer.invoke(id, {}));
 });
 
 test('cancellation cannot redirect a late response to another call, replacement or activation', async (t) => {
@@ -185,7 +195,7 @@ test('cancellation cannot redirect a late response to another call, replacement 
   await next(ws);
   const [{ id }] = await client.list();
   const controller = new AbortController();
-  const first = client.invoke(id, { type: 'first' }, controller.signal);
+  const first = client.invoke(id, { type: 'first', runId: 'cancelled' }, controller.signal);
   const frame = await next(ws);
   controller.abort();
   await assert.rejects(first, /unknown/);
@@ -199,7 +209,7 @@ test('cancellation cannot redirect a late response to another call, replacement 
   const fresh = devices.client(owner, auth.adapter, new AbortController().signal);
   const third = fresh.invoke(id, { type: 'third' });
   const release = await next(ws);
-  assert.equal(release.action.type, 'release');
+  assert.deepEqual(release.action, { type: 'release' });
   response(ws, release.id);
   const last = await next(ws);
   assert.equal(last.action.type, 'third');

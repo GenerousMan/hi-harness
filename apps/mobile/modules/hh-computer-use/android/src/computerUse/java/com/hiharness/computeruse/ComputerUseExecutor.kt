@@ -182,7 +182,7 @@ internal class ComputerUseExecutor(
     when (type) {
       "click", "double_click", "long_press", "swipe", "drag" -> gesture(type, action, frame)
       "type", "key" -> {
-        val node = inputField(id)
+        val node = inputField(frame)
         val done = if (type == "type") {
           val text = action.get("text") as String
           require(text.length in 1..1000 && text.none { it.isISOControl() })
@@ -274,13 +274,16 @@ internal class ComputerUseExecutor(
     fail("Foreground app changed")
   }
 
-  private suspend fun inputField(id: String): AccessibilityNodeInfo {
-    // When a click opens a search page, the old window can disappear before the new field gets focus.
+  private suspend fun inputField(frame: Target): AccessibilityNodeInfo {
+    val id = frame.appId
+    // Focus can settle after a click while the keyboard opens.
     repeat(9) { attempt ->
       if (attempt > 0) delay(50)
       verifyActive()
-      val root = frontWindow(windows())?.root ?: return@repeat
+      val window = frontWindow(windows()) ?: return@repeat
+      val root = window.root ?: return@repeat
       if (root.packageName?.toString() != id) fail("Foreground app changed")
+      if (window.id != frame.id) fail("observe_again")
       val node = if (background != null) {
         // A secondary display can have local focus without owning the system-wide input focus.
         root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.windowId == root.windowId }
@@ -290,7 +293,8 @@ internal class ComputerUseExecutor(
           ?.takeIf { it.packageName?.toString() == id && it.windowId == root.windowId }
           ?: root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
       } ?: return@repeat
-      if (node.packageName?.toString() != id) return@repeat
+      if (node.packageName?.toString() != id || node.windowId != frame.id) return@repeat
+      if (background != null && frontWindow(windows())?.id != frame.id) fail("observe_again")
       if (node.isEditable || node.actionList.any {
           it.id == AccessibilityNodeInfo.ACTION_SET_TEXT ||
             it.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id
@@ -395,6 +399,7 @@ internal class ComputerUseExecutor(
     val target = foreground(if (frame.screen) null else id, layers)?.first
     if (target == null || target.appId != id || frame.screen && target.bounds != frame.bounds)
       fail("Foreground app changed")
+    if (target.id != frame.id) fail("observe_again")
     if (!target.bounds.contains(point.x, point.y)) fail("Point outside the app window")
     // Android routes a stroke at touch-down. A display frame can include another app below a dialog.
     for (layer in layers) {
