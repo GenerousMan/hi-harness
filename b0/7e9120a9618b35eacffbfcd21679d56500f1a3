@@ -1,0 +1,197 @@
+apps/desktop/README.md
+  s_92d5d54f9a865a::t_54ffc98d064063 97-101,585,617
+apps/desktop/dev/accounts.mjs
+  s_92d5d54f9a865a::t_804fd9c3017c56 235,245,794,798,802
+apps/desktop/dev/windows-attachments.mjs
+  s_92d5d54f9a865a::t_5060bdadffaadd 10,36-69,91-95
+apps/desktop/native-windows/HH.Desktop.Windows/DesktopActions.cs
+  s_92d5d54f9a865a::t_ddfedc5aa59465 125,226-229,231
+apps/desktop/native-windows/HH.Desktop.Windows/InstalledTransport.cs
+  s_92d5d54f9a865a::t_2942deadd8baae 47,64,174
+apps/desktop/native-windows/HH.Desktop.Windows/OfficePreview.cs
+  s_92d5d54f9a865a::t_2b98c3478417e1 1-81
+apps/desktop/native-windows/HH.Desktop.Windows/PetQuota.cs
+  s_92d5d54f9a865a::t_7a0a62920007b1 10
+apps/desktop/native-windows/HH.Desktop.Windows/Program.cs
+  s_92d5d54f9a865a::t_3404e91100ca40 230,476-477,575,591-593,599-600
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsChatFiles.cs
+  s_92d5d54f9a865a::t_6a7db97b7a0eff 14-30,48,52,54-99,110-111
+apps/desktop/native-windows/HH.Desktop.Windows/WindowsPreview.cs
+  s_92d5d54f9a865a::t_7923aa45e43d8a 1-184
+apps/desktop/native/CompanionUsage.swift
+  s_92d5d54f9a865a::t_94313db04f33e9 45
+apps/desktop/native/DesktopAttachments.swift
+  s_92d5d54f9a865a::t_08876f1539ac77 199-208,227-237
+apps/desktop/native/DesktopLocation.swift
+  s_92d5d54f9a865a::t_e1fbf4f6fce209 108,112,245
+apps/desktop/native/DesktopPreview.swift
+  s_92d5d54f9a865a::t_9f64b4d0fb223d 1-209
+apps/desktop/native/DesktopWindow.swift
+  s_92d5d54f9a865a::t_2e63a4caf23626 153,625-628,633,635,647,653,909,1065-1124,1283-1319,1607-1611,1615,1618,1633,1635,1666,1807
+apps/desktop/public/source-trae.svg
+  s_92d5d54f9a865a::t_4b9617947f0d41 1-11
+apps/desktop/src/renderer/app/styles.css
+  s_92d5d54f9a865a::t_ed3dc560341653 1126,1133-1138
+apps/desktop/src/renderer/host/desktop-bridge.ts
+  s_92d5d54f9a865a::t_1ccae336cde00f 6
+apps/desktop/src/renderer/host/native-channels.ts
+  s_92d5d54f9a865a::t_4ef8b077c77e73 1,35-36,38-60
+apps/desktop/src/renderer/host/preview-policy.ts
+  s_92d5d54f9a865a::t_64a49855e76fd2 1-18
+apps/desktop/src/renderer/i18n/locale-messages.ts
+  s_92d5d54f9a865a::t_c529fa0cc7d6e3 1436-1441,3626,3721-3722,3789,3803,3805-3807,3809,3838,3843,5647-5652,8037,8140-8141,8209,8226,8228-8230,8232,8261,8266
+apps/desktop/src/renderer/pages/chat/cards/artifact-cards.tsx
+  s_92d5d54f9a865a::t_643d9b8f8ef8a4 1,3-4,7-13,15,52-62,70,78-83,90-95,197-201,204-215,227-234,236-249,252,259-276,280,284-312,320-323,325-334,345-346,350,352
+apps/desktop/src/renderer/pages/chat/cards/artifact-cards.unit.test.tsx
+  s_92d5d54f9a865a::t_d1df91888c5b75 8,64,71-72,100-101,121-122,158-166,168-261,291,375-710
+apps/desktop/src/renderer/pages/chat/cards/artifact-menu.tsx
+  s_92d5d54f9a865a::t_3b90ee4c6f3eb6 1,8,208-212
+apps/desktop/src/renderer/pages/chat/cards/artifacts.css
+  s_92d5d54f9a865a::t_70c3a48947f7c9 231-232,235-236,238-239
+apps/desktop/src/renderer/pages/chat/cards/native-preview.tsx
+  s_92d5d54f9a865a::t_594a041943b410 1-175
+apps/desktop/src/renderer/pages/chat/cards/preview-context.ts
+  s_92d5d54f9a865a::t_e8befe04d6499a 1-6
+apps/desktop/src/renderer/pages/chat/cards/preview-pane.tsx
+  s_92d5d54f9a865a::t_3524227d19d3ed 1-237
+apps/desktop/src/renderer/pages/chat/chat-image.tsx
+  s_92d5d54f9a865a::t_38d1805ae641fb 1-2,32-39,47,49,55-57,75-90,101,139-140
+apps/desktop/src/renderer/pages/chat/chat-layout.css
+  s_92d5d54f9a865a::t_eddb6ebd5f50ff 3,32-33,36-38,41-72,75-102,114-115,118,129,201-242,244-293,391-489
+apps/desktop/src/renderer/pages/chat/chat.tsx
+  s_92d5d54f9a865a::t_485bf3358744f4 59,63-64,987,1977-1981,3296,4101-4109,4128,4236-4241,4268
+apps/desktop/src/renderer/pages/chat/messages/message-markdown.tsx
+  s_92d5d54f9a865a::t_65d2afc21a9521 1-2,5,8-13,199,202,210-223,225,227-234,249-259,271,273,276,283,286-288,290,437-439,494-497,507-508,514,518
+apps/desktop/src/renderer/pages/chat/messages/message-reference-chips.tsx
+  s_92d5d54f9a865a::t_84eb2492e2c4fd 1-3,99,126-129,132-136
+apps/desktop/src/renderer/pages/harnesses/harness-settings.tsx
+  s_92d5d54f9a865a::t_16e425306ecd14 83,723-727,775,801,865,867,1661-1681
+apps/desktop/src/renderer/pages/harnesses/harness-sign-in-hint.unit.test.tsx
+  s_92d5d54f9a865a::t_3cfc66470ea76d 41-54
+apps/desktop/src/renderer/pages/harnesses/runtime-labels.ts
+  s_92d5d54f9a865a::t_17a8abac9778c3 12,27,41,51
+apps/desktop/src/renderer/pages/harnesses/runtime-labels.unit.test.ts
+  s_92d5d54f9a865a::t_0b546871dad429 17-24
+apps/desktop/src/renderer/pages/onboarding/onboarding-prewarm.unit.test.ts
+  s_92d5d54f9a865a::t_093aa0e0ba8dc3 70
+apps/desktop/src/renderer/pages/onboarding/onboarding.tsx
+  s_92d5d54f9a865a::t_5e3f5c9d34b3c0 111,661,959-966
+apps/desktop/src/renderer/ui/hover-states.css
+  s_92d5d54f9a865a::t_e1b816735a9dea 102
+apps/mobile/src/features/chat/sidechats.ts
+  s_92d5d54f9a865a::t_a76e16424bd7d5 49
+apps/runtime-service/src/bootstrap/application.ts
+  s_92d5d54f9a865a::t_08ff78d05f4385 12-14,2700-2702,2959,2973-2978,3000-3004
+apps/runtime-service/src/bootstrap/artifacts.ts
+  s_92d5d54f9a865a::t_1df741f8446843 6,119-120,127,146-163
+apps/runtime-service/src/bootstrap/current-runtime.ts
+  s_92d5d54f9a865a::t_47ec6c22a058f3 10
+apps/runtime-service/src/bootstrap/memory/memory-context.ts
+  s_92d5d54f9a865a::t_6ecd7b740829b9 6,110-115,117,151-154,171-172,178,180,209-248,257,312-330,338-344,526-533,538
+apps/runtime-service/src/bootstrap/runtime.ts
+  s_92d5d54f9a865a::t_f4070d1ebb4846 154-162,319,357-358,423,514-515,1210
+apps/runtime-service/src/harnesses-api.ts
+  s_92d5d54f9a865a::t_de5087e93a9976 50
+apps/runtime-service/src/harnesses.ts
+  s_92d5d54f9a865a::t_39f26fd8f729f9 106,124-126,158,193,201-202,206,211,224,239,340-341,366,550
+apps/runtime-service/src/install/harness-tools.ts
+  s_92d5d54f9a865a::t_41114c9910902b 110-121,133,148,167-171,183-185,196,207-223,269,523-545,682,693,1107
+apps/runtime-service/src/install/install-progress.ts
+  s_92d5d54f9a865a::t_b9699c1bed3d74 27
+apps/runtime-service/src/install/trae-setup.ts
+  s_92d5d54f9a865a::t_607bbb4bc80f86 1-57
+apps/runtime-service/src/session-reference-sources.ts
+  s_92d5d54f9a865a::t_f9e54dbeeed03f 235-242
+apps/runtime-service/tests/artifact-preview.unit.test.mjs
+  s_92d5d54f9a865a::t_02e5312503f3e0 3,43-46,50,72-136
+apps/runtime-service/tests/chat-memory-injection.unit.test.mjs
+  s_92d5d54f9a865a::t_b316726173784d 590-736
+apps/runtime-service/tests/delegation-guidance.unit.test.mjs
+  s_92d5d54f9a865a::t_3f2ce6b50f2727 45
+distributions/local-host/src/main.ts
+  s_92d5d54f9a865a::t_192a9ec80c39a7 58-60,76-81
+distributions/local-host/src/settings.ts
+  s_92d5d54f9a865a::t_059a842253da7f 414-425
+distributions/public/harness.build.json
+  s_92d5d54f9a865a::t_bf2cceebff407b 12
+docs/developers/request.md
+  s_92d5d54f9a865a::t_d4c4a454eb2149 54-60
+docs/guides/memory.md
+  s_92d5d54f9a865a::t_a797ad912256ca 41-42
+docs/guides/runtime-model.md
+  s_92d5d54f9a865a::t_860822bd77ca94 140-145
+docs/reference/runtimes.md
+  s_92d5d54f9a865a::t_ba77acc7677432 3,28,33-36
+docs/zh/developers/request.md
+  s_92d5d54f9a865a::t_5f0b2f857426b4 39-45
+docs/zh/guides/memory.md
+  s_92d5d54f9a865a::t_c4485009bb18b6 41-42
+docs/zh/guides/runtime-model.md
+  s_92d5d54f9a865a::t_752b4e4ef27b7c 142-147
+docs/zh/reference/runtimes.md
+  s_92d5d54f9a865a::t_2090b03a1e6815 3,28,33-36
+packages/contracts/src/conversation-artifact.ts
+  s_92d5d54f9a865a::t_9f8e5112ffe17f 62-132
+packages/contracts/src/domain.ts
+  s_92d5d54f9a865a::t_84a525b81b30a6 102-103
+packages/contracts/src/runtime.ts
+  s_92d5d54f9a865a::t_75ed9dade5def8 14,27,85-90
+packages/conversations/src/runtime.ts
+  s_92d5d54f9a865a::t_6df3333ce0ab12 298,2484-2485,3507-3508
+packages/harness-adapter/src/driver-acp.ts
+  s_92d5d54f9a865a::t_e20e0aa58beac2 155-156,165
+packages/harness-driver-trae/README.md
+  s_92d5d54f9a865a::t_4634910bf02a04 1-9
+packages/harness-driver-trae/package.json
+  s_92d5d54f9a865a::t_a25256e5f528ba 1-41
+packages/harness-driver-trae/src/adapters/trae.ts
+  s_92d5d54f9a865a::t_c2298906ddbaf8 1-158
+packages/harness-driver-trae/src/build.ts
+  s_92d5d54f9a865a::t_c97e799d42ce4c 1-8
+packages/harness-driver-trae/src/contract.ts
+  s_92d5d54f9a865a::t_ec07800d8613c0 1-10
+packages/harness-driver-trae/src/index.ts
+  s_92d5d54f9a865a::t_10330149dedde2 1-2
+packages/harness-driver-trae/src/native-plugins.ts
+  s_92d5d54f9a865a::t_5028709c9dff26 1
+packages/harness-driver-trae/tests/driver.integration.test.mjs
+  s_92d5d54f9a865a::t_8719e36b864d5e 1-176
+packages/harness-driver-trae/tests/fixtures/mock-acp.mjs
+  s_92d5d54f9a865a::t_48bd590427f822 1-353
+packages/harness-driver-trae/tsconfig.json
+  s_92d5d54f9a865a::t_93bf48b2c2687d 1-16
+pnpm-lock.yaml
+  s_92d5d54f9a865a::t_2e1427f771cde9 1122-1131
+scripts/build/macos-collector.mjs
+  s_92d5d54f9a865a::t_47cf4c8f645776 106
+scripts/dev/desktop-native.mjs
+  s_92d5d54f9a865a::t_603e3f261b29a5 39
+tests/desktop/native-attachments.platform.test.mjs
+  s_92d5d54f9a865a::t_c97c3c9dfd288a 35-59,136
+tests/desktop/native-attachments.swift
+  s_92d5d54f9a865a::t_29818115c4e0ac 34-49,56-70,115-121
+tests/desktop/native-routes.swift
+  s_92d5d54f9a865a::t_44db2d50a515ad 20-23
+tests/harness/harness-installation-authorization.e2e.test.mjs
+  s_92d5d54f9a865a::t_21d5afd9295a71 223,565,578,586,604-607,760-787
+tests/harness/harness-installations.integration.test.mjs
+  s_92d5d54f9a865a::t_550eb0957a2a82 19-20,80,129-131,156-222
+tsconfig.json
+  s_92d5d54f9a865a::t_a48a7157b05f77 190-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b07e9120a9618b35eacffbfcd21679d56500f1a3",
+  "prompts": {},
+  "sessions": {
+    "s_92d5d54f9a865a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bff3-cc71-7bc0-aefd-76d1e32c3444",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
