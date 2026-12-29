@@ -1,0 +1,25 @@
+packages/skills/builtin/hh-goal/playbooks/start.md
+  s_dd82f4afdca49f::t_2e730c35626539 39
+packages/tools/src/goal-definitions.ts
+  s_dd82f4afdca49f::t_33da454f5fa520 63-65,180-182,342-344,365
+packages/tools/src/goal-tool-service.ts
+  s_dd82f4afdca49f::t_f6073bb71c8806 31,358
+tests/goals/goal-persistence.integration.test.mjs
+  s_dd82f4afdca49f::t_aa63c40ffc0ca3 94-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1025f284e72f337088ebbd128b79ad13a3ee91bd",
+  "prompts": {},
+  "sessions": {
+    "s_dd82f4afdca49f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c263-3158-74a0-843d-ef363f6e8384",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
