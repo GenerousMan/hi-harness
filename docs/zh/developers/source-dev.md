@@ -227,6 +227,8 @@ pnpm --silent hh chat send --text "Hello"
 
 `setup` 是可选向导，和下面的独立命令调用同一组服务接口。如果执行器已登录，从 `runtime list` 取 `profileId`，用 `runtime models PROFILE_ID` 查看目录，再用 `runtime use PROFILE_ID --model MODEL_ID` 选择模型。使用托管的 OpenCode 或 OpenClaw 时，先用 `runtime connect opencode` 或 `runtime connect openclaw` 取得实际的配置档 ID。
 
+即使服务主机没有安装对应的托管程序，使用外部端点或指定了可执行文件路径的配置档仍可能可用。在 `setup` 中选择该配置档即可直接检查。对于 WorkBuddy，即使已经安装了旧版本，执行 `runtime install workbuddy` 也会检查最新版本。
+
 以下示例使用产物目录里的 `./hh` 和 `jq`。给默认 Pi 配置档添加兼容 Responses 的模型时，将 `BASE_URL`、`MODEL_ID` 和 `KEY_FILE` 分别设为服务地址、上游模型 ID 和只含一行密钥的私有文件路径。已有配置可以从 `./hh model list` 取得 ID，跳过创建步骤。
 
 ```sh
@@ -247,6 +249,8 @@ CFG=$(./hh model add --name Release --protocol responses \
 在交互终端运行 `chat send` 时，可以看到助手的阶段性回复和本轮调用的工具名称及状态。助手的消息以纯文本写入标准输出，工具状态和用时写入标准错误。默认最多等待 300 秒。用 `--wait-seconds 600` 可将等待上限改为 10 分钟，用 `--wait-seconds 0` 则在提交后立即返回 JSON 回执。
 
 在脚本中加上 `--json`，命令只输出一份 JSON 结果，不显示进度。只要标准输入、标准输出或标准错误有任意一个未连接终端，例如通过管道把输出交给 `jq`，命令就会自动采用这种格式。
+
+在主聊和目标会话中，`reply` 按顺序包含本轮的可见回复，多条消息用换行分隔。运行成功时，回复可能还没送达。如果 `reply` 为空，请先用 `chat history` 核对，再决定是否重发。
 
 ```sh
 RUN_ID=$(./hh chat send --json --text "请只回复：就绪" | jq -er '.runId') &&

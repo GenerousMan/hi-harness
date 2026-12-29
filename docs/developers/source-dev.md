@@ -227,6 +227,8 @@ pnpm --silent hh chat send --text "Hello"
 
 `setup` is optional. It uses the same service operations as the individual commands. For a signed-in runtime, find its `profileId` in `runtime list`, inspect `runtime models PROFILE_ID`, then run `runtime use PROFILE_ID --model MODEL_ID`. For managed OpenCode or OpenClaw, use the profile ID returned by `runtime connect opencode` or `runtime connect openclaw`.
 
+An external endpoint or a profile with its own executable can work even when the service host has no matching managed installation. Select the profile in `setup` to check it directly. For WorkBuddy, `runtime install workbuddy` checks for the latest release even if an earlier version is installed.
+
 The remaining examples use the Runtime product's `./hh` and `jq`. To use a Responses model with the default Pi profile, set `BASE_URL`, `MODEL_ID` and `KEY_FILE` to your endpoint, upstream model ID and private single-line key file. If the configuration already exists, take its ID from `./hh model list` and skip creation.
 
 ```sh
@@ -247,6 +249,8 @@ For a local single-account service, use the `url` and `token` fields in the serv
 In an interactive terminal, `chat send` shows the assistant’s interim replies and the name and status of each tool call in the current run. Assistant messages go to standard output as plain text. Tool status and elapsed time go to standard error. The command waits up to 300 seconds by default. Use `--wait-seconds 600` to wait up to ten minutes, or `--wait-seconds 0` to get a JSON receipt immediately after submission.
 
 For scripts, add `--json` to get a single JSON result without progress messages. The command automatically uses this format if any of the three standard streams is disconnected from the terminal, for example when piping output to `jq`.
+
+For main and goal chats, `reply` contains the visible messages from this run in order, separated by newlines. A run can succeed before a reply reaches the conversation. If `reply` is empty, check `chat history` before sending again.
 
 ```sh
 RUN_ID=$(./hh chat send --json --text "Reply with just Ready." | jq -er '.runId') &&

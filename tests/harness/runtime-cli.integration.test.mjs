@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { readConfig, startRuntimeService } from '../../apps/runtime-service/dist/index.js';
+import { createManagedHarnesses } from '../../apps/runtime-service/dist/launch/managed-harnesses.js';
 import { piInstallations } from '../fixtures/pi-cli.mjs';
 import { hh } from '../support/hh-cli.mjs';
 import { testDirectory } from '../support/test-directory.mjs';
@@ -17,6 +18,14 @@ async function fixture(t) {
       profiles: [
         { kind: 'pi', profileId: 'test-pi', cwd: root },
         { kind: 'antigravity', profileId: 'test-agy', cwd: root },
+        { kind: 'antigravity', profileId: 'pinned-agy', cwd: root, command: join(root, 'agy') },
+        {
+          kind: 'opencode',
+          profileId: 'remote-opencode',
+          scope: { tenantId: 'test', accountId: 'member', agentId: 'default' },
+          baseUrl: 'http://127.0.0.1:9800',
+          directory: root,
+        },
       ],
     }),
   );
@@ -41,7 +50,11 @@ async function fixture(t) {
     ),
     {
       harnessInstallations: {
-        ...piInstallations,
+        async discover(kind) {
+          if (kind === 'workbuddy')
+            return { command: join(root, kind), args: [], version: '1.0.0' };
+          return piInstallations.discover(kind);
+        },
         async install(kind) {
           installs.push(kind);
           return { command: join(root, kind), args: [], version: '1.2.3' };
@@ -54,7 +67,13 @@ async function fixture(t) {
   );
   t.after(() => service.stop());
   const run = (args, options) => hh(service.url, token, args, options);
-  return { run, installs, member: (args) => hh(service.url, memberToken, args) };
+  return {
+    root,
+    localRuntimes: service.localRuntimes,
+    run,
+    installs,
+    member: (args) => hh(service.url, memberToken, args),
+  };
 }
 
 test('hh directs new users to the service connection file without revealing provided credentials', async () => {
@@ -89,8 +108,10 @@ test('hh runtime install checks access and connect reports the account-scoped pr
   assert.match(agy.hint, /agy.*Runtime Service PATH/);
   await assert.rejects(member(['runtime', 'install', 'opencode']), /cannot install/);
   assert.equal((await run(['runtime', 'install', 'pi'])).status, 'already_installed');
+  assert.equal(directory.installations.find((item) => item.kind === 'workbuddy').installed, true);
+  assert.equal((await run(['runtime', 'install', 'workbuddy'])).version, '1.2.3');
   assert.equal((await run(['runtime', 'install', 'opencode'])).version, '1.2.3');
-  assert.deepEqual(installs, ['opencode']);
+  assert.deepEqual(installs, ['workbuddy', 'opencode']);
   assert.equal((await run(['runtime', 'connect', 'opencode'])).profileId, 'owner-default-opencode');
   assert.equal(
     (await member(['runtime', 'connect', 'openclaw'])).profileId,
@@ -98,6 +119,44 @@ test('hh runtime install checks access and connect reports the account-scoped pr
   );
   assert.deepEqual((await run(['status'])).main, main);
   await assert.rejects(run(['setup']), /requires a terminal/);
+});
+
+test('hh distinguishes external endpoints and pinned commands from missing host installations', async (t) => {
+  const { root, localRuntimes, member } = await fixture(t);
+  const scope = { tenantId: 'test', accountId: 'member', agentId: 'default' };
+  const plugin = join(root, 'harness-plugins', 'openclaw');
+  await mkdir(plugin, { recursive: true });
+  await writeFile(
+    join(plugin, 'openclaw.plugin.json'),
+    JSON.stringify({ contracts: { tools: [] } }),
+  );
+  await writeFile(
+    join(root, 'desktop-harnesses.json'),
+    JSON.stringify([
+      { kind: 'opencode', scope, port: 9801 },
+      { kind: 'openclaw', scope, port: 9802 },
+    ]),
+  );
+  const managed = createManagedHarnesses(root, root, piInstallations);
+  t.after(() => managed.close());
+  await managed.restore(localRuntimes);
+  const { items, installations, canManage } = await member(['runtime', 'list']);
+  assert.equal(canManage, false);
+  for (const kind of ['opencode', 'openclaw']) {
+    const restored = items.find(
+      (item) => item.kind === kind && item.profileId !== 'remote-opencode',
+    );
+    assert.equal(restored.installed, false);
+    assert.equal(restored.availability, 'not_installed');
+  }
+  for (const id of ['remote-opencode', 'pinned-agy']) {
+    const profile = items.find((item) => item.profileId === id);
+    assert.equal(installations.find((item) => item.kind === profile.kind).installed, false);
+    assert.equal(profile.installed, null);
+    assert.equal(profile.availability, 'unchecked');
+    assert.equal(profile.check, 'hh runtime models ' + id);
+    assert.equal(profile.hint, undefined);
+  }
 });
 
 test('hh selects an unambiguous Pi model and re-reads its provider after revision-safe edits', async (t) => {

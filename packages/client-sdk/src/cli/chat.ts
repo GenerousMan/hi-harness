@@ -42,19 +42,20 @@ export function isVisibleChatMessage(message: ChatMessage) {
   return !message.origin || message.origin === 'agent' || !!message.userInputRequest;
 }
 
-export function visibleReplies(snapshot: ChatSnapshot, runId: string, messageId: string) {
-  const index = snapshot.messages.findIndex((item) => item.id === messageId);
-  if (index < 0) return [];
-  return snapshot.messages
-    .slice(index + 1)
-    .filter(
-      (item) =>
-        item.role === 'assistant' &&
-        isVisibleChatMessage(item) &&
-        !item.userInputRequest &&
-        (item.source?.runId ?? item.runId) === runId &&
-        item.text.trim(),
-    );
+export function visibleReplies(snapshot: ChatSnapshot, runId: string, steerId?: string) {
+  // A direct run identifies its trigger even after it scrolls off the page.
+  // A steer shares the run with earlier replies, so it needs a message boundary.
+  const start = steerId ? snapshot.messages.findIndex((item) => item.id === steerId) + 1 : 0;
+  if (steerId && !start) return [];
+  return snapshot.messages.filter(
+    (item, index) =>
+      index >= start &&
+      item.role === 'assistant' &&
+      isVisibleChatMessage(item) &&
+      !item.userInputRequest &&
+      (item.source?.runId ?? item.runId) === runId &&
+      item.text.trim(),
+  );
 }
 
 export function chatSteering(delivery: SteeringDelivery | undefined) {

@@ -5,6 +5,7 @@ import {
   pluginInstallOptions,
   pluginUninstallCommand,
   pluginUpdateCommand,
+  stripSidechatSystemText,
   type ChatSnapshot,
   type ConversationRun,
 } from '@hi-harness/contracts';
@@ -21,27 +22,12 @@ import { interactive } from './prompt.js';
 
 export const defaultChatWaitSeconds = 300;
 
-function replyFor(
-  snapshot: ChatSnapshot,
-  run: ConversationRun,
-  messageId: string,
-  appended: boolean,
-) {
-  const reply = visibleReplies(snapshot, run.runId, messageId).at(-1);
-  // Main and Goal deliver answers through request_output. The native final
-  // text can be a private closing note, not the answer shown in chat.
-  if (reply?.source?.kind === 'speak') return reply.text;
-  // An internal run's final text is not a reply to a user who joined mid-run.
-  if (!appended && run.status === 'succeeded') {
-    const final = run.messages.find(
-      (item) => item.role === 'assistant' && item.phase === 'final_answer',
-    );
-    const text = final?.content
-      .flatMap((part) => (part.type === 'text' ? [part.text] : []))
-      .join('');
-    if (text?.trim()) return text;
-  }
-  return reply?.text ?? '';
+function sidechatFinal(run: ConversationRun) {
+  const final = run.messages.find(
+    (item) => item.role === 'assistant' && item.phase === 'final_answer',
+  );
+  const text = final?.content.flatMap((part) => (part.type === 'text' ? [part.text] : [])).join('');
+  return text && stripSidechatSystemText(text);
 }
 
 export async function send(args: string[]) {
@@ -110,6 +96,8 @@ async function waitForReply(
   const deadline = Date.now() + waitSeconds * 1000;
   let snapshot = accepted;
   let current = message;
+  let replyRunId: string | undefined;
+  const replies = new Map<string, string>();
   for (;;) {
     // A rejected steer can become a normal queued turn. A successful steer keeps
     // the original trigger, so follow its receipt instead of the latest run.
@@ -145,7 +133,23 @@ async function waitForReply(
       if (terminal && delivery.receipt.status === 'unknown')
         return { status: 'source_unconfirmed', ...result, runStatus: run.status, hint };
     } else if (run) {
-      if (!terminal || delivery) progress?.update(snapshot, run.runId, message.id, !!delivery);
+      if (replyRunId !== run.runId) {
+        replies.clear();
+        replyRunId = run.runId;
+      }
+      // A final poll can contain several new deliveries. Keep earlier pages too,
+      // and deduplicate by message ID so identical text can be sent twice.
+      const additions: string[] = [];
+      for (const item of visibleReplies(snapshot, run.runId, delivery ? message.id : undefined)) {
+        if (replies.has(item.id)) continue;
+        const text =
+          snapshot.purpose === 'history' ? stripSidechatSystemText(item.text) : item.text;
+        if (text.trim()) {
+          replies.set(item.id, text);
+          additions.push(text);
+        }
+      }
+      progress?.update(snapshot, run.runId, additions, !!delivery);
       if (
         run.status === 'awaiting_approval' ||
         snapshot.userInputRequests?.some(({ runId }) => runId === run.runId)
@@ -157,12 +161,25 @@ async function waitForReply(
         };
       if (terminal) {
         const detail = await chat.run(conversationId, run.runId);
-        const reply = replyFor(snapshot, detail, message.id, !!delivery);
+        // Only a directly started sidechat can use native final text. Main and
+        // Goal may still be recovering a missing delivery after the run ends.
+        const final =
+          snapshot.purpose === 'history' && !delivery && detail.status === 'succeeded'
+            ? sidechatFinal(detail)
+            : undefined;
+        const delivered = [...replies.values()];
+        const reply = final || delivered.join('\n');
+        if (final && !delivered.includes(final)) progress?.reply(final);
         const steps = chatRunSteps(detail);
         return {
           status: delivery && detail.status === 'succeeded' ? 'accepted' : detail.status,
           ...result,
           ...(delivery && { runStatus: detail.status, hint }),
+          ...(!delivery &&
+            !reply &&
+            detail.status === 'succeeded' && {
+              hint: 'No visible reply yet. ' + hint,
+            }),
           ...(detail.failureReason && { failureReason: detail.failureReason }),
           ...(steps.length && { steps }),
           reply,

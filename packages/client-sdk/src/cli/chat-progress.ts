@@ -1,6 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 import { stripSidechatSystemText, type ChatSnapshot } from '@hi-harness/contracts';
-import { visibleReplies, type chatRunSteps } from './chat.js';
+import type { chatRunSteps } from './chat.js';
 
 function safeText(text: string) {
   return stripVTControlCharacters(text).replace(/(?![\n\t])\p{Cc}/gu, '');
@@ -15,10 +15,13 @@ type Step = ReturnType<typeof chatRunSteps>[number];
 export function chatProgress() {
   const start = Date.now();
   const tools = new Map<string, string>();
-  const shown = new Set<string>();
   let active: string | undefined;
-  let lastReply = '';
   console.error('● Waiting for a reply…');
+
+  function reply(value: string) {
+    const text = safeText(stripSidechatSystemText(value)).trim();
+    if (text) console.log(text);
+  }
 
   function tool({ callId, name, status }: Step) {
     const previous = tools.get(callId);
@@ -30,24 +33,15 @@ export function chatProgress() {
   }
 
   return {
-    update(snapshot: ChatSnapshot, runId: string, messageId: string, appended: boolean) {
+    reply,
+    update(snapshot: ChatSnapshot, runId: string, additions: string[], appended: boolean) {
       const first = active !== runId;
       if (first) {
         active = runId;
         tools.clear();
         console.error((appended ? 'Joined run ' : 'Run ') + line(runId));
       }
-      // Never render raw model deltas or tool payloads. Only conversation messages
-      // have gone through the service's visibility rules.
-      for (const message of visibleReplies(snapshot, runId, messageId)) {
-        if (shown.has(message.id)) continue;
-        shown.add(message.id);
-        const text = safeText(stripSidechatSystemText(message.text)).trim();
-        if (text) {
-          console.log(text);
-          lastReply = text;
-        }
-      }
+      additions.forEach(reply);
       // A quick call can both start and finish between refreshes.
       const changes = new Map<string, Step>();
       for (const entry of snapshot.events) {
@@ -72,7 +66,6 @@ export function chatProgress() {
       requestId: string;
       runStatus?: string;
       runId?: string | undefined;
-      reply?: string;
       steps?: Step[];
       hint?: string;
       failureReason?: string;
@@ -81,8 +74,6 @@ export function chatProgress() {
       // The bounded event window can miss fast calls. A joined run's full
       // history also contains work unrelated to this message.
       if (!result.runStatus) result.steps?.forEach(tool);
-      const reply = safeText(stripSidechatSystemText(result.reply ?? '')).trim();
-      if (reply && reply !== lastReply) console.log(reply);
       const status = result.status === 'succeeded' ? '✓ Completed' : result.status;
       const detail = result.failureReason ?? result.runStatus;
       const seconds = Math.ceil((Date.now() - start) / 1000);

@@ -47,7 +47,9 @@ async function directory(chat: Chat) {
     optionalInstallation(chat.harnessInstallation()),
   ]);
   const codex =
-    status?.canManage && status.codex && profiles.some((p) => p.kind === 'codex')
+    status?.canManage &&
+    status.codex &&
+    profiles.some((p) => p.kind === 'codex' && p.usesHostInstallation)
       ? await optionalInstallation(chat.codexInstallation(true))
       : undefined;
   return {
@@ -56,11 +58,22 @@ async function directory(chat: Chat) {
       kind,
       installed: status?.[kind] ?? null,
     })),
-    items: profiles.map(({ kind, profileId, desktopDefaultConnection, availability }) => {
-      const installed = isInstallableHarnessKind(kind) ? (status?.[kind] ?? null) : null;
+    items: profiles.map((profile) => {
+      const { kind, profileId, desktopDefaultConnection, availability } = profile;
+      // An external endpoint or a pinned executable can work without a host installation.
+      // When older services omit the flag, check only the profile the user chooses.
+      const installed =
+        profile.usesHostInstallation && isInstallableHarnessKind(kind)
+          ? (status?.[kind] ?? null)
+          : null;
       // Selection entries are placeholders except for a live default connection.
       let state = desktopDefaultConnection && availability === 'ready' ? 'ready' : 'unchecked';
-      if (kind === 'codex' && codex?.requiresLocalLogin && codex.loginStatus === 'signedOut')
+      if (
+        kind === 'codex' &&
+        installed &&
+        codex?.requiresLocalLogin &&
+        codex.loginStatus === 'signedOut'
+      )
         state = 'login_required';
       if (installed === false) state = 'not_installed';
       return {
@@ -80,7 +93,8 @@ async function install(chat: Chat, kind: InstallableHarnessKind) {
   const status = await chat.harnessInstallation(kind);
   if (!status.canManage)
     throw new Error('This account cannot install runtimes on the service host');
-  if (status[kind]) return { kind, status: 'already_installed' };
+  // The service resolves npm's latest WorkBuddy release on each explicit install.
+  if (status[kind] && kind !== 'workbuddy') return { kind, status: 'already_installed' };
 
   // The POST waits for the host's probe. Progress is advisory and may be stale.
   process.stderr.write('Installing ' + kind + ' on the service host...\n');
@@ -129,14 +143,20 @@ async function readyProfile(chat: Chat, profileId: string) {
   if (!profile) throw new Error('Unknown runtime profile. Check hh runtime list');
   if (profile.desktopDefaultConnection && profile.availability !== 'ready')
     profile = await chat.startDesktopDefault(false);
-  if (profile.profileId !== profileId || profile.availability !== 'ready')
-    throw new Error(
-      'Runtime unavailable: ' +
-        (profile.connectionFailure ?? profile.unavailableReason ?? profileId) +
-        (profile.kind === 'antigravity' && !profile.unavailableReason && !profile.connectionFailure
-          ? '. ' + antigravityPathHint
-          : ''),
-    );
+  if (profile.profileId !== profileId || profile.availability !== 'ready') {
+    const reason = profile.connectionFailure ?? profile.unavailableReason;
+    let hint = '';
+    if (profile.usesHostInstallation) {
+      if (profile.kind === 'antigravity' && !reason) hint = '. ' + antigravityPathHint;
+      // Reconnecting can create a different OpenCode profile when the transport changes.
+      if (profile.kind === 'openclaw' || profile.kind === 'opencode')
+        hint =
+          '. Run hh runtime connect ' +
+          profile.kind +
+          ' and check the returned profile ID before selecting it.';
+    }
+    throw new Error('Runtime unavailable: ' + (reason ?? profileId) + hint);
+  }
   return profile;
 }
 

@@ -428,7 +428,7 @@ test('send keeps the original ID on a terminal run and never claims an uncertain
   );
 });
 
-test('send follows a requeued user turn and prefers its final answer over preliminary output', async (t) => {
+test('send follows a requeued sidechat turn and prefers its final answer over preliminary output', async (t) => {
   const turn = {
     runId: 'new',
     trigger: { kind: 'human', messageId: userMessage.id },
@@ -447,6 +447,7 @@ test('send follows a requeued user turn and prefers its final answer over prelim
       'GET',
       sourcePath + '?limit=50&events=0&paged=1&source=conversation',
       {
+        purpose: 'history',
         messages: [userMessage, { role: 'assistant', runId: 'new', text: 'I will check.' }],
         runs: [turn],
       },
@@ -548,7 +549,11 @@ test('terminal send shows live replies and tool transitions once before the run 
   function onProgress(chunk) {
     progress += chunk;
     if (progress.includes('Checking the task') && /✓\s+tasks_list/.test(progress))
-      finalPage.resolve({ messages, runs: [done], events: [] });
+      finalPage.resolve({
+        messages: [...messages, { id: 'answer', role: 'assistant', runId, text: 'Done.' }],
+        runs: [done],
+        events: [],
+      });
   }
   command.child.stdout.setEncoding('utf8').on('data', onProgress);
   command.child.stderr.setEncoding('utf8').on('data', onProgress);
@@ -582,6 +587,74 @@ test('terminal send prints an already delivered answer once and skips the privat
   const { stdout, stderr } = await terminalSend(env);
   assert.equal(stdout.trim(), message.text);
   assert.doesNotMatch(stderr, /Already delivered|Private closing note/);
+});
+
+test('a terminal snapshot delivers every visible reply in order, once per message ID', async (t) => {
+  const turn = {
+    runId: 'r',
+    status: 'succeeded',
+    trigger: { kind: 'human', messageId: userMessage.id },
+  };
+  const speak = { role: 'assistant', source: { kind: 'speak', runId: turn.runId } };
+  const first = { ...speak, id: 'first', text: 'Checking.' };
+  const page = {
+    purpose: 'main',
+    messages: [
+      userMessage,
+      first,
+      { ...speak, id: 'second', text: 'Done.' },
+      { ...speak, id: 'third', text: 'Done.' },
+    ],
+    runs: [turn],
+    events: [],
+  };
+  for (const json of [false, true]) {
+    const env = await gatewayEnv(t, [
+      [
+        'POST',
+        sourcePath + '/messages',
+        { ...page, messages: [userMessage, first], runs: [{ ...turn, status: 'running' }] },
+      ],
+      [
+        'GET',
+        sourcePath + '?limit=50&' + (json ? 'events=0&' : '') + 'paged=1&source=conversation',
+        // The original trigger can scroll off the latest page before the run ends.
+        json ? { ...page, messages: page.messages.slice(1) } : page,
+      ],
+      ['GET', sourcePath + '/runs/r', { ...turn, messages: [] }],
+    ]);
+    const { stdout } = await terminalSend(env, json ? 'stdout' : undefined);
+    assert.equal(json ? JSON.parse(stdout).reply : stdout.trim(), 'Checking.\nDone.\nDone.');
+  }
+});
+
+test('main and goal chat never use an undelivered native final as the public answer', async (t) => {
+  const turn = {
+    runId: 'r',
+    status: 'succeeded',
+    trigger: { kind: 'human', messageId: userMessage.id },
+  };
+  const note = {
+    role: 'assistant',
+    phase: 'final_answer',
+    content: [{ type: 'text', text: 'Internal note' }],
+  };
+  for (const purpose of ['main', 'goal']) {
+    for (const json of [false, true]) {
+      const env = await gatewayEnv(t, [
+        [
+          'POST',
+          sourcePath + '/messages',
+          { purpose, messages: [userMessage], runs: [turn], events: [] },
+        ],
+        ['GET', sourcePath + '/runs/r', { ...turn, messages: [note] }],
+      ]);
+      const { stdout, stderr } = await terminalSend(env, json ? 'stdout' : undefined);
+      assert.doesNotMatch(stdout + stderr, /Internal note/);
+      assert.equal(json ? JSON.parse(stdout).reply : stdout, '');
+      assert.match(json ? JSON.parse(stdout).hint : stderr, /chat history/);
+    }
+  }
 });
 
 test('send preserves a single JSON response for redirected streams, --json and immediate return', async (t) => {
