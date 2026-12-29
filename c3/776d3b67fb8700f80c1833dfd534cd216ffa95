@@ -1,0 +1,33 @@
+packages/gateway/src/device-executors.ts
+  s_105fee665d1608::t_bcf7e05adeaca0 151
+  s_105fee665d1608::t_7ca0cf4f9b0301 145-150,152-162
+  s_ee615e0476224f::t_a35041ea9dfb0b 28,88-89,93,143-144
+apps/mobile/modules/hh-computer-use/android/src/computerUse/java/com/hiharness/computeruse/ComputerUseExecutor.kt
+  s_105fee665d1608::t_a67b30038928a7 185,277-279,283-284,286,296-297,402
+packages/gateway/tests/device-executors.integration.test.mjs
+  s_105fee665d1608::t_798c070bfed4c4 148,167,171-181,186,189,198,212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c3776d3b67fb8700f80c1833dfd534cd216ffa95",
+  "prompts": {},
+  "sessions": {
+    "s_105fee665d1608": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b03d-dc8e-7071-95c0-e0e8d66ad5d3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    },
+    "s_ee615e0476224f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c111-f64b-7020-a1a8-0ef2486a7794",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
