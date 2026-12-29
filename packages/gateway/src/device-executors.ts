@@ -153,7 +153,9 @@ export function createDeviceExecutors(
           try {
             result = await device.call(action, abort);
           } catch (error) {
-            if (claiming) delete owner.runId;
+            // A lost reply can leave the device holding the run until teardown.
+            if (claiming && !(error instanceof ApplicationError && error.code === 'unavailable'))
+              delete owner.runId;
             throw error;
           }
           if (!result.ok || device.owner !== owner) return result;

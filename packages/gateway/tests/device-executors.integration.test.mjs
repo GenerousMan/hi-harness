@@ -189,14 +189,29 @@ test('loopback and Direct TLS share scoped routing, reject impersonation and sto
   await assert.rejects(observer.invoke(id, {}));
 });
 
-test('cancellation cannot redirect a late response to another call, replacement or activation', async (t) => {
+test('a command cancelled before dispatch does not claim a run for teardown', async (t) => {
+  const { connect, client, lifetime } = await setup(t);
+  const ws = await connect();
+  await next(ws);
+  const [{ id }] = await client.list();
+  await assert.rejects(client.invoke(id, { type: 'open', runId: 'unsent' }, AbortSignal.abort()), {
+    name: 'AbortError',
+  });
+  lifetime.abort();
+  const release = await next(ws);
+  assert.deepEqual(release.action, { type: 'release' });
+  response(ws, release.id);
+});
+
+test('a late reply stays isolated and teardown releases the run before the next activation', async (t) => {
   const { connect, client, devices, lifetime, expire } = await setup(t);
   const ws = await connect();
   await next(ws);
   const [{ id }] = await client.list();
   const controller = new AbortController();
-  const first = client.invoke(id, { type: 'first', runId: 'cancelled' }, controller.signal);
+  const first = client.invoke(id, { type: 'open', runId: 'active' }, controller.signal);
   const frame = await next(ws);
+  // The device completed the action, but its reply is still in flight.
   controller.abort();
   await assert.rejects(first, /unknown/);
   assert.equal((await next(ws)).cancel, frame.id);
@@ -205,11 +220,13 @@ test('cancellation cannot redirect a late response to another call, replacement 
   response(ws, frame.id, { ok: true, stale: true });
   response(ws, nextFrame.id);
   assert.deepEqual(await second, { ok: true });
+  const cleanup = client.invoke(id, { type: 'release', runId: 'active' });
   lifetime.abort();
+  await assert.rejects(cleanup, { name: 'AbortError' });
   const fresh = devices.client(owner, auth.adapter, new AbortController().signal);
   const third = fresh.invoke(id, { type: 'third' });
   const release = await next(ws);
-  assert.deepEqual(release.action, { type: 'release' });
+  assert.deepEqual(release.action, { type: 'release', runId: 'active' });
   response(ws, release.id);
   const last = await next(ws);
   assert.equal(last.action.type, 'third');
