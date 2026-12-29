@@ -1,0 +1,21 @@
+packages/tools/src/goal-definitions.ts
+  s_dd82f4afdca49f::t_ac43a1a456702d 63,178,358-359
+packages/tools/src/goal-tool-service.ts
+  s_dd82f4afdca49f::t_aa6483433d80c7 357
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7e4367733775cec1e8dfec56a84fee619d40ec7b",
+  "prompts": {},
+  "sessions": {
+    "s_dd82f4afdca49f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c263-3158-74a0-843d-ef363f6e8384",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
