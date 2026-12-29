@@ -213,7 +213,7 @@ export function deviceListener(deps: GatewayDependencies, options: GatewayOption
         pending?.finish();
         ws.close(1008);
       };
-      const deadline = setTimeout(reject, 5000);
+      const deadline = setTimeout(close, 5000);
       const heartbeat = setInterval(() => {
         if (!alive) return close();
         alive = false;

@@ -73,6 +73,25 @@ async function setup(t, listPaired) {
   };
 }
 
+test('executors can retry a slow handshake but stop on rejected credentials', async (t) => {
+  const { connect, deps, client } = await setup(t);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  t.mock.method(
+    deps,
+    'authenticate',
+    async () => {
+      t.mock.timers.tick(5000);
+      return owner;
+    },
+    { times: 1 },
+  );
+  const closed = async (ws) => (await once(ws, 'close', { signal: AbortSignal.timeout(2000) }))[0];
+  assert.notEqual(await closed(await connect()), 1008);
+  assert.deepEqual(await client.list(), []);
+  assert.equal((await next(await connect())).type, 'ready');
+  assert.equal(await closed(await connect(undefined, { token: 'invalid' })), 1008);
+});
+
 test('loopback and Direct TLS share scoped routing, reject impersonation and stop on revocation', async (t) => {
   const { devices, deps, connect, client, options, lifetime } = await setup(t, async () => [
     { ...paired, online: true },

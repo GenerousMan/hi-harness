@@ -159,8 +159,9 @@ export function ComputerUseSettings({ native }: { native: ComputerUseModule }) {
   const setup = step && steps[step];
   const primaryAction =
     step === 'usb' ? closeSetup : step === 'usbFailed' ? activateUsb : openSettings;
-  const enabled = mode === 'on';
+  const enabled = mode === 'on' || mode === 'disconnected';
   const toggle = () => void (enabled ? disable() : connect());
+  const pressRow = mode === 'disconnected' ? () => void connect() : toggle;
   const busy = !mode || mode === 'connecting' || mode === 'disabling' || mode === 'usb';
   return (
     <>
@@ -217,7 +218,7 @@ export function ComputerUseSettings({ native }: { native: ComputerUseModule }) {
             />
           )
         }
-        onPress={!busy && mode !== 'unknown' ? toggle : undefined}
+        onPress={!busy && mode !== 'unknown' ? pressRow : undefined}
       />
 
       {setup && (
