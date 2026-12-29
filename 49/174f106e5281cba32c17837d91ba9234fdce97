@@ -1,0 +1,19 @@
+apps/desktop/dev/kimi-acceptance.js
+  s_92d5d54f9a865a::t_4bc0bc28009e7f 123,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "49174f106e5281cba32c17837d91ba9234fdce97",
+  "prompts": {},
+  "sessions": {
+    "s_92d5d54f9a865a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bff3-cc71-7bc0-aefd-76d1e32c3444",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Juntao <jijuntao@xiaohongshu.com>"
+    }
+  }
+}
