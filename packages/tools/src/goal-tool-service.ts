@@ -28,7 +28,6 @@ import type {
 } from './api.js';
 import type { GoalToolStorage } from './ports.js';
 import {
-  goalTaskHandoff,
   goalToolDefinitions,
   goalToolInputs,
   type GoalToolInput,
@@ -355,7 +354,7 @@ async function run(
               goalSessionId: created.goalSessionId,
               goalCount,
               revision: created.revision,
-              note: `${goalTaskHandoff} Verify taskId and goalId with tasks_list(scope=all) before reporting task creation. If you skipped reviewing existing Goals or the relevant Skill, do it now. Report overlapping Goals and propose a merge. Merge only with user approval and preserve outstanding work. State known requirements in the Goal description. Use verified names and IDs for routing.`,
+              note: 'If you skipped reviewing existing Goals or reading the relevant Skill before creation, do so now. If Goals duplicate each other, report the overlap and proposed merge to the user. Merge only after the user approves, and preserve outstanding work. State known requirements explicitly in the Goal description. Use verified names and identifiers when needed for routing.',
             }),
         ...effects,
       });

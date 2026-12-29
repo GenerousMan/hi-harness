@@ -60,9 +60,7 @@ const pagination = {
     .optional()
     .describe('nextCursor from the previous page; keep the same filters when paging.'),
 };
-const taskId = text.describe(
-  'Copy taskId exactly from the latest task record. On not_found, recheck tasks_list.',
-);
+const taskId = text.describe('Task ID (not a Goal ID or conversation ID).');
 const dependsOnHint =
   'Prerequisite task IDs in the same Goal; must not form a cycle. This task cannot run while prerequisites are not done.';
 const dependsOn = strings.meta({ uniqueItems: true });
@@ -177,9 +175,7 @@ export const goalToolInputs = {
       ),
     taskId: taskId
       .optional()
-      .describe(
-        'Optional. Copy the exact taskId from tasks_list for this Goal. Omit if unverified. Progress remains visible across the Goal.',
-      ),
+      .describe('可选，关联当前目标下的具体任务 ID；仅限同目标已有任务，仍对全目标动态可见。'),
     summary: text
       .max(200)
       .describe(
@@ -339,9 +335,6 @@ export const goalToolInputs = {
 export type GoalToolName = keyof typeof goalToolInputs;
 export type GoalToolInput<Name extends GoalToolName> = z.output<(typeof goalToolInputs)[Name]>;
 
-export const goalTaskHandoff =
-  'For a Goal task, Main uses goals_advance(wake=now) to ask the Goal session to create or reuse the task even if work is blocked. The Goal session reports the taskId to Main via goals_notify. Never create a copy in Main.';
-
 const goalConversationIds =
   '返回的 homeConversationId、goalSessionId 是 hi harness 业务会话标识，不是 原生执行器的 sessionKey；不得传给 sessions_history 或 sessions_send。原生会话键只取自原生会话发现工具或可信原生运行时。hi harness 跨会话协作使用 goals_advance / goals_notify。';
 
@@ -362,7 +355,8 @@ const descriptions: Record<GoalToolName, string> = {
     '向用户发布面向异步阅读的进展，进入「动态」。对照最近已发布进展（不含 legacy，必要时按 progressId 回查），仅在有实质新结果、有价值发现、风险或待决事项时调用；时间经过、定时触发或例行检查完成不构成发布理由，无实质增量可静默。查询失败不等于无变化，排查写 note/；直接提问在原会话答复。每次决定发布后须主动显式传入 kind（update/insight/risk）与贴合具体主题的单个原生 emoji（risk 显式传 ⚠️，勿为换图标改变分类）。summary 为可独立读懂的单句核心结论（≤200 字），一句说清可省略 content；新发 content 最多 800 字，长文存为 Markdown 或静态 HTML 文件经 attachments 引用，禁止截断或拆条绕限，配图经 cover 或正文工作区图片引用，不额外发对话产物卡。每个目标每 3 小时（北京时间固定窗口）最多 2 次，超出拒绝且不写入；仅重大问题用 force。不通知主聊，紧急事项另用 goals_notify。已发布不可修改或删除。',
   goals_list_progress:
     '按时间倒序分页查看目标历史进展，或传 progressId 按 ID 精确回查本目标单条进展（含类型、任务与附件元信息）；legacy 为 true 的是迁移前的旧记录，只读。nextCursor 存在表示未读完。',
-  tasks_create: `Creates an open task in the current Goal or conversation without starting execution. In Main, use this tool only for independent tasks. ${goalTaskHandoff} Check tasks_list first and update or merge compatible items. Set worker to human or agent according to who performs the work. Align with the user before out-of-scope actions or unclear responsibility. checkAt/dueAt trigger a check in the owning session without auto-completion. Use Schedule for recurrence. Follow session rules and hh-goal guides for creation boundaries and batching.`,
+  tasks_create:
+    'Creates a lightweight task (initial state open; does not create a session or execute automatically) to track a concrete follow-up across turns, with worker (human or agent) set explicitly by who performs the work. Check for duplicates first (tasks_list) and update/merge compatible items instead of creating duplicates. Ownership is bound by the host; align with the user before out-of-scope actions or unclear responsibility. checkAt/dueAt deliver a check trigger to the owning session without auto-completing or scheduling the next cycle; use Schedule for recurrence. Follow session rules and hh-goal guides for creation boundaries and batching.',
   tasks_get: 'Reads full task details and current revision.',
   tasks_list:
     'Lists tasks with pagination, including done tasks. Defaults to the current Goal or conversation; scope=all lists all tasks (read-only across owners). Sorted by unfinished first, human-owned first, then newest first. open with empty blockedBy means no unfinished prerequisites. worker=human does not grant authorization to perform user-only actions on the user’s behalf. Does not include execution logs.',

@@ -91,31 +91,6 @@ test('stale updates cannot overwrite edits; only semantic edits advance generati
   assert.deepEqual(await first.goals.get(scope, original.goalId), revised.goal);
 });
 
-test('Goal tools guide Main to delegate task creation and check the stored task', async (t) => {
-  const db = await openSqliteStorage({ dataRoot: await fixture(t) });
-  t.after(() => db.close());
-  const { ownerPrincipalId, ...definition } = input;
-  const context = { scope, principalId: ownerPrincipalId, traceId: 't', requestId: 'r' };
-  const tools = createGoalToolService(db);
-  const origin = { conversationId: input.homeConversationId, runId: 'main' };
-  const result = await tools.invoke(context, {
-    name: 'goals_create',
-    callId: 'create',
-    runId: origin.runId,
-    origin,
-    input: definition,
-  });
-  assert.equal(result.isError, false);
-  assert.match(result.output.note, /goals_advance/);
-  assert.match(result.output.note, /goals_notify/);
-  assert.match(result.output.note, /tasks_list\(scope=all\)/);
-  const definitions = await tools.list(context, origin.runId);
-  const create = definitions.find((tool) => tool.name === 'tasks_create');
-  assert.match(create.description, /goals_advance/);
-  const publish = definitions.find((tool) => tool.name === 'goals_publish_progress');
-  assert.match(publish.inputSchema.properties.taskId.description, /tasks_list/);
-});
-
 test('an agent can finish only with settled work and a current update in the same Goal', async (t) => {
   const dataRoot = await fixture(t);
   let db = await openSqliteStorage({ dataRoot });
