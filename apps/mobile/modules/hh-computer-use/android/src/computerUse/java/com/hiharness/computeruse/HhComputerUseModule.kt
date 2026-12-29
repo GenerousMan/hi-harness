@@ -245,7 +245,8 @@ class HhComputerUseModule : Module() {
     try {
       val result = current.execute(type, action)
       if (!service.unlocked()) return failed("locked")
-      if (opened != null && id != null && result.optBoolean("ok")) {
+      // A system chooser can own the first window before the requested app receives focus.
+      if (opened != null && id != null && (result.optBoolean("ok") || !result.isNull("foregroundAppId"))) {
         run = id
         notifyPreview()
       }
